@@ -27,6 +27,12 @@ export default function ProjectHomePage({
 					key="desc"
 				/>
 				<link rel="canonical" href={`${SITE_URL}/projects`} key="canonical" />
+				<meta
+					property="og:title"
+					content="Projects | Rohan Jain"
+					key="ogtitle"
+				/>
+				<meta property="og:url" content={`${SITE_URL}/projects`} key="ogurl" />
 			</Head>
 			<div className="pt-20">
 				<ProjectSection projects={recent} title="Recent Work" />
