@@ -4,5 +4,7 @@
 	"images": ["/images/ResetMSM.webp"],
 	"website": "https://www.resetmsm.com",
 	"github": "",
-	"technologies": ["React", "Redux", "AWS Amplify", "Stripe"]
+	"technologies": ["React", "Redux", "AWS Amplify", "Stripe"],
+	"era": "earlier",
+	"docs": []
 }

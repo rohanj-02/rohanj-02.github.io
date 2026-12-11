@@ -4,5 +4,7 @@
 	"images": ["/images/Memboro/Memboro.webp"],
 	"website": "https://www.memboro.com",
 	"github": "",
-	"technologies": ["React", "Redux", "Razorpay", "Nextjs", "Django"]
+	"technologies": ["React", "Redux", "Razorpay", "Nextjs", "Django"],
+	"era": "earlier",
+	"docs": []
 }

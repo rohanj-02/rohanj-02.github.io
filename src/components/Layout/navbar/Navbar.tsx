@@ -2,10 +2,10 @@ import ToggleButton from '../../ToggleButton';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { useState } from 'react';
-import { motion, useAnimation } from 'framer-motion';
+import { motion, useAnimation } from 'motion/react';
 import styles from './Navbar.module.css';
 
-export default function Navbar(): JSX.Element {
+export default function Navbar() {
 	const [isOpen, setIsOpen] = useState(false);
 	const ref = useRef<HTMLButtonElement>(null);
 	const controls = useAnimation();
@@ -53,22 +53,11 @@ export default function Navbar(): JSX.Element {
 		};
 	}, []);
 	const navItems = [
-		{
-			link: '/#about-me',
-			name: 'About Me',
-		},
-		{
-			link: '/projects',
-			name: 'Projects',
-		},
-		// {
-		// 	link: '/#statistics',
-		// 	name: 'Statistics',
-		// },
-		{
-			link: '/#contact-me',
-			name: 'Contact',
-		},
+		{ link: '/#about-me', name: 'About' },
+		{ link: '/#projects', name: 'Work' },
+		{ link: '/#research', name: 'Research' },
+		{ link: '/#experience', name: 'Experience' },
+		{ link: '/#contact-me', name: 'Contact' },
 	];
 	const navClass = 'px-8 flex justify-between text-secondary';
 
@@ -81,7 +70,7 @@ export default function Navbar(): JSX.Element {
 							<img
 								src="/images/rj-logo.svg"
 								className="block h-12 w-auto"
-								alt="logo"
+								alt="Rohan Jain, home"
 							/>
 						</Link>
 					</div>
@@ -108,9 +97,10 @@ export default function Navbar(): JSX.Element {
 				<button
 					type="button"
 					className={`block sm:hidden ${styles.menuBtn} ${
-						isOpen ? `${styles.opened} aria-expanded` : ''
+						isOpen ? styles.opened : ''
 					}`}
-					aria-label="navbar expand"
+					aria-label="Menu"
+					aria-expanded={isOpen}
 					onClick={handleClick}
 					ref={ref}
 				>

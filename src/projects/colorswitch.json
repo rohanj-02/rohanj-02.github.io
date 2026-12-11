@@ -11,5 +11,7 @@
 		"/images/ColorSwitch/BonusGameplay.webm"
 	],
 	"github": "https://github.com/rohanj-02/ColorSwitch",
-	"technologies": ["Java", "JavaFX"]
+	"technologies": ["Java", "JavaFX"],
+	"era": "earlier",
+	"docs": []
 }

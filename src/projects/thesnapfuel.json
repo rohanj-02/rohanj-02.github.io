@@ -11,5 +11,7 @@
 		"/images/TheSnapFuel/SnapFuel5.jpg",
 		"/images/TheSnapFuel/SnapFuel6.jpg"
 	],
-	"technologies": ["Nextjs", "Tailwind"]
+	"technologies": ["Nextjs", "Tailwind"],
+	"era": "earlier",
+	"docs": []
 }

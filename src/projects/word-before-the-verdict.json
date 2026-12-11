@@ -1,0 +1,24 @@
+{
+	"name": "Word Before the Verdict",
+	"summary": "Do LLM judges change their verdict based on answer order, source or recency? A bias study across open models, with bias claimed only when it beats re-run noise.",
+	"description": "A CS 546 study of bias in LLM-as-a-judge setups across open models, built on a shared evaluation harness for a six-person team.",
+	"era": "recent",
+	"year": "Fall 2026",
+	"context": "CS 546 (Advanced Natural Language Processing), UIUC",
+	"team": "TODO: teammates' names (ask them before this page goes live)",
+	"role": "Built the shared evaluation harness: JudgeBench and RewardBench ingestion, overnight sweeps and a results dashboard. Top committer on the project.",
+	"tracks": ["nlp", "ai-engineering"],
+	"problem": "LLMs are increasingly used to grade other models' answers. If a judge prefers the first answer it sees, or answers that cite a source, its scores are not measuring quality.",
+	"approach": "Swap answer order and add or remove cues such as sources and recency across JudgeBench and RewardBench, then compare verdicts across open models. Test two fixes: a meta-judge that reviews the verdict, and a separate reviewer model.",
+	"evaluation": "A bias only counts if the effect is larger than the variation between repeated runs of the same judge on the same pairs.",
+	"result": "Clear position bias showed up mainly in older small models such as Llama 3.1 8B and Mistral 7B. The meta-judge overcorrected, and only a reviewer stronger than the judge reliably helped.",
+	"next": "TODO: link the write-up or repo once the team agrees to make it public.",
+	"images": [],
+	"technologies": [
+		"Python",
+		"PyTorch",
+		"Hugging Face",
+		"JudgeBench",
+		"RewardBench"
+	]
+}

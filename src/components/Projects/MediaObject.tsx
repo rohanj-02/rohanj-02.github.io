@@ -1,5 +1,5 @@
 import { isImagePath, isVideoPath, isDocsPath } from '@/lib/validation';
-import { MotionProps, motion } from 'framer-motion';
+import { MotionProps, motion } from 'motion/react';
 import React from 'react';
 
 interface Props {
@@ -12,7 +12,7 @@ export default function MediaObject({
 	mediaProps,
 	filePath,
 	objectFit,
-}: Props): JSX.Element {
+}: Props) {
 	const className = `${
 		objectFit == 'cover' ? 'object-cover' : 'object-contain'
 	} w-full min-h-64 h-full`;
@@ -47,7 +47,7 @@ export default function MediaObject({
 							download
 							whileHover={{ scale: 1.05 }}
 							whileTap={{ scale: 0.95 }}
-							className="bg-accent text-white px-6 py-2 rounded-lg hover:bg-opacity-90 transition-colors"
+							className="bg-accent-fill text-white px-6 py-2 rounded-lg hover:bg-accent-fill/90 transition-colors"
 						>
 							Download
 						</motion.a>
@@ -57,7 +57,7 @@ export default function MediaObject({
 							rel="noopener noreferrer"
 							whileHover={{ scale: 1.05 }}
 							whileTap={{ scale: 0.95 }}
-							className="bg-primary text-accent px-6 py-2 rounded-lg hover:bg-opacity-90 transition-colors"
+							className="bg-primary text-accent px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors"
 						>
 							Open in New Tab
 						</motion.a>

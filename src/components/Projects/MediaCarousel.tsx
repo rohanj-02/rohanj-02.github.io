@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useState } from 'react';
-import { AnimatePresence, MotionProps, PanInfo } from 'framer-motion';
-import { wrap } from 'popmotion';
+import { AnimatePresence, MotionProps, PanInfo } from 'motion/react';
 import styles from './MediaCarousel.module.css';
 import {
 	BsCaretRightFill,
@@ -39,6 +38,12 @@ const variants = {
 	},
 };
 
+// Wraps an index into [min, max), e.g. for looping through slides.
+const wrap = (min: number, max: number, v: number) => {
+	const range = max - min;
+	return ((((v - min) % range) + range) % range) + min;
+};
+
 const swipeConfidenceThreshold = 10000;
 const swipePower = (offset: number, velocity: number) => {
 	return Math.abs(offset) * velocity;
@@ -51,7 +56,7 @@ function MediaCarousel({
 	objectFit,
 	showFullScreenButton = false,
 	setOpen,
-}: Props): JSX.Element {
+}: Props) {
 	const [[page, direction], setPage] = useState([0, 0]);
 	const mediaIndex = wrap(0, media.length, page);
 
@@ -114,25 +119,31 @@ function MediaCarousel({
 						mediaProps={mediaProps as unknown as MotionProps}
 					/>
 				</AnimatePresence>
-				<div
+				<button
+					type="button"
+					aria-label="Next image"
 					className={`${styles.next} bg-secondary text-primary w-10 h-10 rounded-full transition duration-200 shadow-lg hover:bg-primary hover:text-accent`}
 					onClick={() => paginate(1)}
 				>
 					<BsCaretRightFill />
-				</div>
-				<div
+				</button>
+				<button
+					type="button"
+					aria-label="Previous image"
 					className={`${styles.prev} bg-secondary text-primary w-10 h-10 rounded-full transition duration-200 shadow-lg hover:bg-primary hover:text-accent`}
 					onClick={() => paginate(-1)}
 				>
 					<BsCaretLeftFill />
-				</div>
+				</button>
 				{showFullScreenButton && setOpen && (
-					<div
+					<button
+						type="button"
+						aria-label="Open full screen"
 						className={`${styles.fullscreen} bg-secondary text-primary w-10 h-10 rounded-md transition duration-200 shadow-md hover:text-accent`}
 						onClick={() => setOpen(true)}
 					>
 						<BsFullscreen style={{ opacity: 1 }} />
-					</div>
+					</button>
 				)}
 			</div>
 		</>

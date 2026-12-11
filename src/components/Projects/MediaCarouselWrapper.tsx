@@ -8,7 +8,7 @@ type Props = {
 	slug: string;
 };
 
-function MediaCarouselWrapper({ media, slug }: Props): JSX.Element {
+function MediaCarouselWrapper({ media, slug }: Props) {
 	const [open, setOpen] = useState(false);
 
 	return (

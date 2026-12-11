@@ -18,5 +18,7 @@
 		"Tensorflow",
 		"Keras",
 		"Django"
-	]
+	],
+	"era": "earlier",
+	"docs": []
 }

@@ -10,5 +10,7 @@
 	],
 	"website": "",
 	"github": "https://github.com/rohanj-02/Rummy",
-	"technologies": ["Python", "Pygame"]
+	"technologies": ["Python", "Pygame"],
+	"era": "earlier",
+	"docs": []
 }

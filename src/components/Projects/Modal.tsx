@@ -1,14 +1,14 @@
 import React from 'react';
-import { motion, useAnimation } from 'framer-motion';
+import { motion, useAnimation } from 'motion/react';
 import { useEffect } from 'react';
 
 interface Props {
-	children: JSX.Element;
+	children: React.ReactNode;
 	open: boolean;
 	setOpen: (param: boolean) => void;
 }
 
-export default function Modal({ open, setOpen, children }: Props): JSX.Element {
+export default function Modal({ open, setOpen, children }: Props) {
 	const controls = useAnimation();
 
 	useEffect(() => {
@@ -65,7 +65,7 @@ export default function Modal({ open, setOpen, children }: Props): JSX.Element {
 			--> */}
 				<div
 					onClick={() => setOpen(false)}
-					className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+					className="fixed inset-0 bg-gray-500/75 transition-opacity"
 					aria-hidden="true"
 				></div>
 				{/* <!-- This element is to trick the browser into centering the modal contents. --> */}
@@ -95,7 +95,7 @@ export default function Modal({ open, setOpen, children }: Props): JSX.Element {
 						},
 					}}
 					animate="visible"
-					className="inline-block bg-primary rounded-lg text-left overflow-hidden shadow-xl transform transition-all align-middle max-h-screen-4/5 w-4/5 p-12 md:p-16 lg:p-20"
+					className="inline-block bg-primary rounded-lg text-left overflow-hidden shadow-xl transform transition-all align-middle max-h-[80vh] w-4/5 p-12 md:p-16 lg:p-20"
 					style={{ height: '80vh' }}
 				>
 					<span

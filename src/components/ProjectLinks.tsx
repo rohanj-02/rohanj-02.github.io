@@ -9,7 +9,7 @@ type Props = {
 	github?: string;
 };
 
-function ProjectLinks(props: Props): JSX.Element {
+function ProjectLinks(props: Props) {
 	const { link, website, github } = props;
 	const iconStyle = { fontSize: 28 };
 	if (!link && !github && !website) {

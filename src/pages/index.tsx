@@ -1,40 +1,29 @@
-import ProjectSection from '../components/Projects/ProjectSection';
-import Hero from '../components/Hero/Hero';
-// import Statistics from '../components/Statistics/Statistics';
-import Contact from '../components/Contact/Contact';
-import AboutMe from '../components/AboutMe/AboutMe';
 import Head from 'next/head';
+import Hero from '@/components/Hero/Hero';
+import AboutMe from '@/components/AboutMe/AboutMe';
+import Experience from '@/components/Experience/Experience';
+import Research from '@/components/Research/Research';
+import ProjectSection from '@/components/Projects/ProjectSection';
+import Contact from '@/components/Contact/Contact';
 import { ProjectSlug } from '@/types/project';
 import { getFeaturedProjects } from '@/lib/projects';
+import { profile } from '@/data/site';
 
-export async function getStaticProps(): Promise<{
-	props: {
-		data: [ProjectSlug];
-	};
-}> {
-	const projects = getFeaturedProjects();
-	// const projectData = getProjectData(params.slug);
-	return {
-		props: {
-			data: projects,
-		},
-	};
+export async function getStaticProps() {
+	return { props: { data: getFeaturedProjects() } };
 }
 
-export default function Home({
-	data: projects,
-}: {
-	data: [ProjectSlug];
-}): JSX.Element {
+export default function Home({ data: projects }: { data: ProjectSlug[] }) {
 	return (
 		<>
 			<Head>
-				<title>Rohan Jain | Portfolio</title>
+				<title>{`${profile.name} | AI systems, NLP and software engineering`}</title>
 			</Head>
 			<Hero />
 			<AboutMe />
-			<ProjectSection projects={projects} seeAll />
-			{/* <Statistics /> */}
+			<ProjectSection projects={projects} seeAll title="Selected Work" />
+			<Research />
+			<Experience />
 			<Contact />
 		</>
 	);

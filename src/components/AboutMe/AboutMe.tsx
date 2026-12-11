@@ -1,111 +1,64 @@
 import React from 'react';
 import Section from '../Layout/Section';
-import { motion } from 'framer-motion';
-import AnimateWhenVisible from '../utils/AnimateWhenVisible';
 
-export default function AboutMe(): JSX.Element {
+const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
+	<a
+		href={href}
+		target="_blank"
+		rel="noreferrer"
+		className="text-accent underline-offset-4 hover:underline"
+	>
+		{children}
+	</a>
+);
+
+export default function AboutMe() {
 	return (
-		<Section id="about-me" title="About Me" inverted>
-			<div className="flex justify-center mr-0 sm:mr-4 mb-4 sm:mb-0 items-center">
-				<AnimateWhenVisible
-					variants={{
-						hidden: {
-							scale: 0,
-						},
-						visible: {
-							scale: [0, 1.2, 1],
-							transition: {
-								delay: 0.5,
-							},
-						},
-					}}
-				>
-					<motion.img
-						src="./images/profile_image.webp"
-						className="max-h-72"
-						alt="Rohan Jain"
-					/>
-				</AnimateWhenVisible>
+		<Section
+			id="about-me"
+			title="About Me"
+			inverted
+			className="max-w-4xl flex flex-col sm:flex-row items-center"
+		>
+			<div className="flex justify-center sm:mr-8 mb-6 sm:mb-0 shrink-0">
+				<img
+					src="/images/profile_image.webp"
+					className="max-h-72 w-auto"
+					alt="Rohan Jain"
+					width={288}
+					height={288}
+				/>
 			</div>
-			<div className="sm:container max-w-4xl mx-4 px-4 mb-10 pb-5 py-6 overflow-hidden">
-				<AnimateWhenVisible
-					variants={{
-						hidden: {
-							opacity: 0,
-							x: '8rem',
-						},
-						visible: {
-							opacity: 1,
-							x: '0rem',
-							transition: {
-								delay: 0.5,
-							},
-						},
-					}}
-				>
-					<motion.p>
-						I&apos;m a software engineer with a knack for learning—and for
-						capturing the world through my lens. At{' '}
-						<a
-							href="https://www.goldmansachs.com/"
-							target="_blank"
-							rel="noreferrer"
-							className="text-accent hover:underline"
-						>
-							Goldman Sachs
-						</a>
-						, I build and optimize high-performance{' '}
-						<a
-							href="https://spring.io/projects/spring-boot"
-							target="_blank"
-							rel="noreferrer"
-							className="text-accent hover:underline"
-						>
-							Spring Boot
-						</a>{' '}
-						microservices with resilient architectures deployed on{' '}
-						<a
-							href="https://aws.amazon.com/"
-							target="_blank"
-							rel="noreferrer"
-							className="text-accent hover:underline"
-						>
-							AWS
-						</a>{' '}
-						using{' '}
-						<a
-							href="https://www.terraform.io/"
-							target="_blank"
-							rel="noreferrer"
-							className="text-accent hover:underline"
-						>
-							Terraform
-						</a>
-						.<br></br>
-						<br></br>
-						Previously, as a founding engineer at{' '}
-						<a
-							href="https://thememboro.com"
-							target="_blank"
-							rel="noreferrer"
-							className="text-accent hover:underline"
-						>
-							Memboro
-						</a>
-						, I helped build a social media platform from the ground up. I hold
-						a BTech in Computer Science from{' '}
-						<a
-							href="https://www.iiitd.ac.in/"
-							target="_blank"
-							rel="noreferrer"
-							className="text-accent hover:underline"
-						>
-							IIITD
-						</a>{' '}
-						and have a passion for automating the mundane tasks, refining
-						workflows, and constantly expanding my knowledge.
-					</motion.p>
-				</AnimateWhenVisible>
+			<div className="space-y-4 leading-relaxed">
+				<p>
+					I&apos;m a software engineer moving into AI systems. I&apos;m doing my
+					Master of Computer Science at <A href="https://illinois.edu/">UIUC</A>
+					, focused on AI systems, after three years at{' '}
+					<A href="https://www.goldmansachs.com/">Goldman Sachs</A>, where I
+					worked as a Software Engineer II on a high-throughput platform built
+					with Spring Boot on AWS and prototyped a RAG system over internal
+					policies.
+				</p>
+				<p>
+					Most of what I build has the same move in it: build the measuring
+					stick before trusting the result. That runs from my{' '}
+					<A href="https://aclanthology.org/2024.lrec-main.551">
+						LREC-COLING 2024 paper
+					</A>{' '}
+					on privacy policy summarization, to a study of bias in LLM judges, to
+					a segmentation model whose evaluator had to reproduce published scores
+					before we compared anything.
+				</p>
+				<p>
+					This year I&apos;m working on LLM evaluation and NLP, and moving
+					toward robot learning, where I care most about making models work
+					reliably in real-world conditions. I also work with real railway
+					inspection data at RailTEC.
+				</p>
+				<p className="font-medium">
+					Looking for Summer 2027 internships in AI engineering, ML and software
+					engineering.
+				</p>
 			</div>
 		</Section>
 	);

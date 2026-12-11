@@ -1,28 +1,42 @@
-import { getAllProjects } from '@/lib/projects';
+import Head from 'next/head';
+import { getEarlierProjects, getRecentProjects } from '@/lib/projects';
 import { ProjectSlug } from '@/types/project';
-import React from 'react';
-import ProjectSection from '../../components/Projects/ProjectSection';
+import ProjectSection from '@/components/Projects/ProjectSection';
+import { SITE_URL } from '@/data/site';
 
-export async function getStaticProps(): Promise<{
-	props: {
-		data: [ProjectSlug];
-	};
-}> {
-	const projects = getAllProjects();
-	// const projectData = getProjectData(params.slug);
+export async function getStaticProps() {
 	return {
-		props: {
-			data: projects,
-		},
+		props: { recent: getRecentProjects(), earlier: getEarlierProjects() },
 	};
 }
 
-function ProjectHomePage({ data }: { data: [ProjectSlug] }): JSX.Element {
+export default function ProjectHomePage({
+	recent,
+	earlier,
+}: {
+	recent: ProjectSlug[];
+	earlier: ProjectSlug[];
+}) {
 	return (
-		<div className="">
-			<ProjectSection projects={data} />
-		</div>
+		<>
+			<Head>
+				<title>Projects | Rohan Jain</title>
+				<meta
+					name="description"
+					content="Projects by Rohan Jain: LLM evaluation, segmentation, document extraction and earlier full-stack work."
+					key="desc"
+				/>
+				<link rel="canonical" href={`${SITE_URL}/projects`} key="canonical" />
+			</Head>
+			<div className="pt-20">
+				<ProjectSection projects={recent} title="Recent Work" />
+				<ProjectSection
+					projects={earlier}
+					title="Earlier Work (2020–2021)"
+					inverted
+					compact
+				/>
+			</div>
+		</>
 	);
 }
-
-export default ProjectHomePage;

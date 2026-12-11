@@ -1,31 +1,24 @@
 import React from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
 
 interface BadgeProps {
 	link: string;
 	iconName: string;
-	icon: any;
+	icon: React.ReactNode;
 }
 
-export default function SocialBadge(props: BadgeProps): JSX.Element {
+export default function SocialBadge(props: BadgeProps) {
+	const external = props.link.startsWith('http');
 	return (
-		<motion.div
-			whileHover={{
-				y: '-0.25rem',
-				transition: { duration: 0.2 },
-			}}
-			className="m-2 rounded-full flex"
-		>
-			<Link
+		<div className="m-2 rounded-full flex transition-transform duration-200 hover:-translate-y-1">
+			<a
 				href={props.link}
-				target="_blank"
-				rel="noreferrer"
-				className="p-2 text-center h-10 w-10 hover:text-accent transition duration-200"
+				target={external ? '_blank' : undefined}
+				rel={external ? 'noreferrer' : undefined}
+				className="p-2 text-center h-11 w-11 hover:text-accent transition duration-200"
 			>
 				<span className="a11y-hidden">{props.iconName}</span>
 				{props.icon}
-			</Link>
-		</motion.div>
+			</a>
+		</div>
 	);
 }
