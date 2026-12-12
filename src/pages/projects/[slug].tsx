@@ -72,7 +72,9 @@ export default function Project({
 		const items: SectionNavItem[] = [];
 		if (hasMedia) items.push({ id: 'media', label: 'Media' });
 		if (caseFields.length > 0) {
-			caseFields.forEach(([k, label]) => items.push({ id: String(k), label }));
+			caseFields.forEach(([k, label]) =>
+				items.push({ id: `case-${String(k)}`, label })
+			);
 		} else {
 			items.push({ id: 'overview', label: 'Overview' });
 		}
@@ -235,7 +237,7 @@ export default function Project({
 										{caseFields.map(([k, label]) => (
 											<section
 												key={k}
-												id={String(k)}
+												id={`case-${String(k)}`}
 												className={`case-section ${k === 'result' ? 'is-result' : ''}`}
 											>
 												<h2>{label}</h2>
