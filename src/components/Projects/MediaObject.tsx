@@ -180,7 +180,7 @@ export default function MediaObject({
 					{...mediaProps}
 					className={`${className} bg-secondary flex flex-col items-center justify-center p-8 text-center`}
 				>
-					<h2 className="text-2xl font-semibold mb-4 text-primary">
+					<h2 className="doc-preview-title text-2xl font-semibold mb-4 text-primary">
 						Document Preview
 					</h2>
 					<p className="mb-6 text-primary">
@@ -192,7 +192,8 @@ export default function MediaObject({
 							download
 							whileHover={{ scale: 1.05 }}
 							whileTap={{ scale: 0.95 }}
-							className="bg-accent-fill text-white px-6 py-2 rounded-lg hover:bg-accent-fill/90 transition-colors"
+							className="bg-[var(--metal)] px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"
+							style={{ color: 'var(--on-metal, var(--ink))' }}
 						>
 							Download
 						</motion.a>
@@ -202,7 +203,8 @@ export default function MediaObject({
 							rel="noopener noreferrer"
 							whileHover={{ scale: 1.05 }}
 							whileTap={{ scale: 0.95 }}
-							className="bg-primary text-accent px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors"
+							className="bg-primary px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors"
+							style={{ color: 'var(--ink)' }}
 						>
 							Open in New Tab
 						</motion.a>
