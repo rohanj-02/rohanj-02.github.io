@@ -14,9 +14,17 @@ Fixes from the N1 critique: per-row "What I tested / What it showed / Where it s
 
 The page reads as a short paper: a margin stamp with availability, a title adapted from his tagline, an author block with photo and affiliations, Table 1 (every project and what it showed) right under the authors, an abstract with Keywords that filter the projects, Section 2 with Setup / Result / My part and a figure for each project, Table 2 for experience, and references. The pages sit on the green desk with contour lines, so the colour carries the page.
 
-## Scores
+## Scores (Impeccable critique, /28)
 
-See the end of this file once the critiques are in.
+| Page | First critique | After fixes |
+|---|---|---|
+| N1 (round 9, for reference) | 17 | |
+| N1b field book, new cover | 19 | 21 |
+| P1 preprint | 20 | 22 |
+
+The rescoring reviewer judged P1 the better fit for the brief: every width shows photo, name, title, availability and contact, and Table 1 puts results one scroll away. N1b's cover still reads as a styled hero card, and its findings fall below the fold on phone and tablet.
+
+Left open on N1b: Contents below the fold on phone and tablet; Contents doesn't mark the deep-linked track; the phone tab row cuts its last tab. On P1: superscripts, folios and uncited references are still costume; green is only a rim on phone; the photo is small; availability shows twice on desktop; "December 2026" is typed by hand.
 
 ## Still open for Rohan
 
@@ -25,4 +33,8 @@ See the end of this file once the critiques are in.
 - "Robotics and vision" holds Binocular and RailTEC; neither is a robot. Rename the track or keep it?
 - "robot learning" in the intro line is backed only by a Spring 2027 course.
 - P1's title rewords the tagline into a paper title. N1b uses the tagline as written.
-- Binocular now says "our evaluation code" instead of "our evaluator".
+- Binocular now says "our evaluation code" instead of "our evaluator", and keeps "from its released prediction maps".
+- The 0.57 S-measure gap has no run-to-run noise figure next to it.
+- CGPA shows as 9.26/10; site.ts has 9.26 only.
+- The project file calls RailTEC "Track alignment forecasting"; the mockups say "Railway track forecasting" so "track" doesn't clash with the career tracks.
+- "TypeScript" dropped from the tools line: no source lists it.

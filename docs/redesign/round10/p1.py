@@ -210,6 +210,7 @@ ol.refs a{white-space:nowrap}
  .corr .em{font-size:19px;overflow-wrap:anywhere}
  ol.refs a{white-space:normal}
 }
+@media (max-width:359px){.vbar .file{font-size:0}.vbar .file::before{content:"RJ";font-size:16px}.vbar .links{gap:0 10px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
 
