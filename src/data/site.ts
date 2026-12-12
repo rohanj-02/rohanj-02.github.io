@@ -95,7 +95,7 @@ export const experience: Role[] = [
 	{
 		org: 'Memboro',
 		title: 'Founding engineer',
-		place: 'Remote',
+		place: 'Delhi, India',
 		dates: 'Sep 2020 – Mar 2022',
 		points: [
 			'Helped build a social platform for the creator economy from the ground up, where creators offer paid subscription tiers to fans, much like Patreon (Django back end, Razorpay payments).',
