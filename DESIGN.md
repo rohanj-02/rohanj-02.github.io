@@ -253,6 +253,23 @@ The portrait clipped to the blob with four Brass contour rings, placed right of 
 
 Paddock Green Lifted, a Brass hairline on top, a Besley headline in Brass ("Hiring for Summer 2027?"), the email address in Besley as a link, then Copy address, LinkedIn, GitHub and Résumé (PDF).
 
+## Motion
+
+Motion explains what changed and otherwise stays out of the way. It lives in `styles/motion.css` and `src/lib/motion.ts`.
+
+- **Tokens.** One arrival curve, `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)), and `--ease-in` for exits. Durations: `--dur-press` 110ms (press, tab release), `--dur-hover` 180ms (link and button colour), `--dur-state` 260ms (small state changes), `--dur-enter` 420ms (arrivals). Exits are faster than entrances.
+- **Focal moment: the contour field.** Points of light walk along the hero's contour lines, on the same polylines as the SVG, and a nearby pointer lifts their brightness and pace. One canvas, at most 64 points (26 on phones), paused off screen and in hidden tabs.
+- **Hero entrance.** The opening text rises in 10px with a 40ms step; everything has arrived by about 580ms.
+- **Ledger.** Section heads rise while their double rule is ruled in from the left; rows below the fold rise in once; method diagrams draw their lines the first time they scroll into view. Changing the track filter fades out rows that no longer match, then slides the rest into place and fades new ones in.
+- **Top bar.** One crimson underline slides to the section in view; a 2px crimson line along the bar's bottom edge shows reading progress where scroll-driven animation is supported.
+- **Cursor.** On mouse and trackpad only: a crimson dot with a trailing ring that grows over links and buttons, a caret over text, and the system cursor over form fields.
+
+### Named Rules
+
+**The Visible By Default Rule.** Nothing is hidden before script runs. Reveal states are classes added by script, and only to content still below the fold.
+
+**The Reduced Motion Rule.** With `prefers-reduced-motion: reduce` there is no canvas, no custom cursor, no entrance or reveal, and filter changes are instant. Colour and state changes remain.
+
 ## Do's and Don'ts
 
 ### Do:
