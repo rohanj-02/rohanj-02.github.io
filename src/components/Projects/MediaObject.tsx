@@ -102,7 +102,7 @@ function AnimatedGif({
 			<button
 				type="button"
 				onClick={() => setUserPaused(!isPaused)}
-				className="absolute bottom-3 left-3 z-10 rounded-md bg-secondary/90 text-primary px-3 py-1.5 text-xs font-semibold shadow-md hover:bg-secondary cursor-pointer"
+				className="absolute bottom-3 left-3 z-10 min-h-[44px] min-w-[44px] rounded-md border border-primary/25 bg-secondary/95 text-primary px-4 py-2 text-xs font-semibold hover:bg-secondary cursor-pointer"
 			>
 				{isPaused ? 'Play animation' : 'Pause animation'}
 			</button>
@@ -124,6 +124,17 @@ export default function MediaObject({
 	} w-full min-h-64 h-full`;
 	const videoLabel =
 		meta?.label || meta?.alt || `${projectName} video ${slideIndex + 1}`;
+	const {
+		drag: _drag,
+		dragConstraints: _dragConstraints,
+		dragElastic: _dragElastic,
+		onDragEnd: _onDragEnd,
+		...videoMotionProps
+	} = mediaProps;
+	void _drag;
+	void _dragConstraints;
+	void _dragElastic;
+	void _onDragEnd;
 
 	return (
 		<div className="min-h-64 h-full w-full flex flex-col">
@@ -146,7 +157,7 @@ export default function MediaObject({
 			) : isVideoPath(filePath) ? (
 				<div className="flex flex-col w-full h-full min-h-64">
 					<motion.video
-						{...mediaProps}
+						{...videoMotionProps}
 						src={filePath}
 						aria-label={videoLabel}
 						controls

@@ -12,16 +12,30 @@ type Props = {
 
 function MediaCarouselWrapper({ media, slug, projectName, mediaMeta }: Props) {
 	const [open, setOpen] = useState(false);
+	const [placeholderHeight, setPlaceholderHeight] = useState<number | null>(
+		null
+	);
 	const [slideState, setSlideState] = useState<{
 		slug: string;
 		page: number;
 		direction: number;
 	}>({ slug, page: 0, direction: 0 });
+	const inlineContainerRef = useRef<HTMLDivElement>(null);
 	const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
 	const wasOpenRef = useRef(false);
 
 	const page = slideState.slug === slug ? slideState.page : 0;
 	const direction = slideState.slug === slug ? slideState.direction : 0;
+
+	const handleOpenChange = useCallback((nextOpen: boolean) => {
+		if (nextOpen) {
+			const measuredHeight = inlineContainerRef.current?.offsetHeight ?? 0;
+			setPlaceholderHeight(measuredHeight > 0 ? measuredHeight : null);
+		} else {
+			setPlaceholderHeight(null);
+		}
+		setOpen(nextOpen);
+	}, []);
 
 	useEffect(() => {
 		if (wasOpenRef.current && !open) {
@@ -48,10 +62,18 @@ function MediaCarouselWrapper({ media, slug, projectName, mediaMeta }: Props) {
 		<>
 			{open ? (
 				<>
-					<div className="min-h-64" aria-hidden="true" />
+					<div
+						className="min-h-64"
+						style={
+							placeholderHeight
+								? { height: `${placeholderHeight}px` }
+								: undefined
+						}
+						aria-hidden="true"
+					/>
 					<Modal
 						open={open}
-						setOpen={setOpen}
+						setOpen={handleOpenChange}
 						title={`${projectName} media viewer`}
 					>
 						<MediaCarousel
@@ -69,19 +91,21 @@ function MediaCarouselWrapper({ media, slug, projectName, mediaMeta }: Props) {
 					</Modal>
 				</>
 			) : (
-				<MediaCarousel
-					objectFit="cover"
-					showFullScreenButton={true}
-					setOpen={setOpen}
-					fullscreenButtonRef={fullscreenButtonRef}
-					media={media}
-					slug={slug}
-					projectName={projectName}
-					mediaMeta={mediaMeta}
-					page={page}
-					direction={direction}
-					paginate={paginate}
-				/>
+				<div ref={inlineContainerRef}>
+					<MediaCarousel
+						objectFit="cover"
+						showFullScreenButton={true}
+						setOpen={handleOpenChange}
+						fullscreenButtonRef={fullscreenButtonRef}
+						media={media}
+						slug={slug}
+						projectName={projectName}
+						mediaMeta={mediaMeta}
+						page={page}
+						direction={direction}
+						paginate={paginate}
+					/>
+				</div>
 			)}
 		</>
 	);
