@@ -220,6 +220,7 @@ h2{{font:700 34px/1.1 Onest;letter-spacing:-.025em;margin:0}}.work{{padding:40px
 <section class="xp wrap" id="xp"><h2>Experience</h2><ol>{xp}</ol></section>
 <section class="end"><div class="wrap"><h2>Want to talk about Summer 2027?</h2><div class="act"><a class="btn" href="mailto:rohan.jain02@gmail.com">rohan.jain02@gmail.com</a><a href="https://www.linkedin.com/in/rohanj02/">LinkedIn</a><a href="https://github.com/rohanj-02">GitHub</a></div></div></section></main></body></html>'''
 
-for name, fn in [('w1', w1), ('w2', w2), ('w3', w3)]:
-    pathlib.Path(__file__).with_name(name+'.html').write_text(fn())
-print('built')
+if __name__ == '__main__':
+    for name, fn in [('w1', w1), ('w2', w2), ('w3', w3)]:
+        pathlib.Path(__file__).with_name(name+'.html').write_text(fn())
+    print('built')
