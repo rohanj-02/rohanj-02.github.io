@@ -47,3 +47,7 @@ C2 with Rohan's picks after the C1 critique (built by `c3.py`):
 - "Résumé (PDF)" in the hero and contact band (links to `resume.pdf`, which Rohan still has to supply), and "Open to Summer 2027 AI/ML engineering internships".
 
 Checks: no sideways scroll at 1440 or 390. Detector across four themes and both sizes: grid-paper advisory (kept on purpose), racing's known gray-on-color false positive, and on brewster only a cream-palette advisory because the tan-tinted paper reads as cream.
+
+## C3 critique (approved design)
+
+26/36 (72%, Good), heuristic 10 n/a; 20/28 on the older basis. The same total as C1: the C1 issues that were fixed (no proof above the fold, accent dying at the fold, no résumé, mono costume) were replaced by new ones the fixes exposed. Top issues: tabs jump when clicked (the hero trackline appears above them), invisible focus ring in the top bar, placeholder résumé link, hero finding repeating row 1 word for word. Full report: `.impeccable/critique/` (c3 snapshot). DESIGN.md was written from C3.
