@@ -43,3 +43,21 @@ Open `light.html` (same colour dots, or `?theme=<name>`). `light.py` builds it f
 | L7 | Aubergine (`l-aubergine`) | `#6a2b62` | `#fcfafc` | 9.84:1 | 8.65:1 |
 
 All seven pass: white button text and accent text at 4.5:1 or better, body text above 15:1.
+
+## Neutral light theme (13c)
+
+Backgrounds carry no colour at all: white hero, top bar and contact band, and a plain light grey (`#f6f6f5`) for the grid paper. The contour lines and photo rings are neutral grey. The accent appears only on text and controls: the button, the selected tab, links, the "Latest finding" label, result lines, diagrams and the EROS numbers.
+
+Open `neutral.html` (same colour dots, or `?theme=<name>`). Built by `neutral.py`. Sheets: `shots/neutral-1.jpg` (N1 to N3), `shots/neutral-2.jpg` (N4 to N6), `shots/neutral-3.jpg` (N7).
+
+| | Accent | Hex | White text on button | Accent text on grey paper |
+|---|---|---|---|---|
+| N1 | Racing green (`n-racing`) | `#04392d` | 12.9:1 | 11.93:1 |
+| N2 | Jade (`n-jade`) | `#0b6e5a` | 6.19:1 | 5.72:1 |
+| N3 | Copper (`n-copper`) | `#b4552b` | 4.91:1 | 5.44:1 |
+| N4 | Petrol (`n-petrol`) | `#0b5c6e` | 7.58:1 | 7.01:1 |
+| N5 | Vermilion (`n-vermilion`) | `#c63f2c` | 5.06:1 | 5.64:1 |
+| N6 | Cobalt (`n-cobalt`) | `#2c4cc0` | 7.24:1 | 6.69:1 |
+| N7 | Aubergine (`n-aubergine`) | `#6a2b62` | 9.84:1 | 9.1:1 |
+
+All seven pass. Body text is 16.6:1 and muted text 6.9:1 on the grey paper.
