@@ -16,6 +16,7 @@ const VB_W = 1440;
 const VB_H = 760;
 
 type Line = {
+	level: number; // which contour (one SVG path); a path can hold several runs
 	x: Float32Array;
 	y: Float32Array;
 	cum: Float32Array;
@@ -26,19 +27,25 @@ let LINES: Line[] | null = null;
 function lines(): Line[] {
 	if (LINES) return LINES;
 	const out: Line[] = [];
-	for (const m of TOPO_INNER.matchAll(/d="M([^"]+)"/g)) {
-		const pairs = m[1].trim().split(/\s+/);
-		const n = pairs.length;
-		const x = new Float32Array(n);
-		const y = new Float32Array(n);
-		const cum = new Float32Array(n);
-		for (let i = 0; i < n; i++) {
-			const [a, b] = pairs[i].split(',');
-			x[i] = +a;
-			y[i] = +b;
-			if (i) cum[i] = cum[i - 1] + Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]);
+	let level = 0;
+	for (const m of TOPO_INNER.matchAll(/d="([^"]+)"/g)) {
+		for (const run of m[1].split('M')) {
+			const pairs = run.trim().split(/\s+/).filter(Boolean);
+			const n = pairs.length;
+			if (n < 2) continue;
+			const x = new Float32Array(n);
+			const y = new Float32Array(n);
+			const cum = new Float32Array(n);
+			for (let i = 0; i < n; i++) {
+				const [a, b] = pairs[i].split(',');
+				x[i] = +a;
+				y[i] = +b;
+				if (i)
+					cum[i] = cum[i - 1] + Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]);
+			}
+			if (cum[n - 1] > 40) out.push({ level, x, y, cum, len: cum[n - 1] });
 		}
-		if (n > 1 && cum[n - 1] > 40) out.push({ x, y, cum, len: cum[n - 1] });
+		level++;
 	}
 	LINES = out;
 	return out;
@@ -146,7 +153,8 @@ export default function ContourField() {
 				q.line = sp.line;
 				const room = sp.hi - sp.lo;
 				q.s = sp.lo + room * (0.1 + Math.random() * 0.8);
-				q.v = (Math.random() < 0.5 ? -1 : 1) * (14 + Math.random() * 26);
+				// Neighbouring lines flow in opposite directions; every point on a line goes the same way.
+				q.v = (L[sp.line].level % 2 ? -1 : 1) * (14 + Math.random() * 26);
 				q.trail = 26 + Math.random() * 46;
 				q.size = 1.1 + Math.random() * 0.9;
 				q.alpha = 0.45 + Math.random() * 0.4;
@@ -176,25 +184,37 @@ export default function ContourField() {
 				scale = Math.max(W / VB_W, H / VB_H);
 				ox = (W - VB_W * scale) / 2;
 				oy = (H - VB_H * scale) / 2;
-				// Which stretch of each line shows through the mask: right of the text on wide screens,
-				// the top of the hero on narrow ones (see .hero .topo in field-ledger.css).
+				// Points only go where you can see them: where the mask is at least half open (right of
+				// the text on wide screens, the top of the hero on narrow ones; see .hero .topo in
+				// field-ledger.css) and not behind the portrait. A line can break into several runs.
 				const wide = W > 860;
+				const hr = hero.getBoundingClientRect();
+				const pr = hero.querySelector('.portrait')?.getBoundingClientRect();
+				const pad = 14;
+				const px0 = pr && pr.width ? pr.left - hr.left - pad : 1e9;
+				const px1 = pr && pr.width ? pr.right - hr.left + pad : -1e9;
+				const py0 = pr && pr.height ? pr.top - hr.top - pad : 1e9;
+				const py1 = pr && pr.height ? pr.bottom - hr.top + pad : -1e9;
 				const seen = (x: number, y: number) => {
 					const sx = ox + x * scale;
 					const sy = oy + y * scale;
 					if (sx < 0 || sx > W || sy < 0 || sy > H) return false;
-					return wide ? sx > W * 0.3 : sy < H * 0.6;
+					if (sx > px0 && sx < px1 && sy > py0 && sy < py1) return false;
+					return wide ? sx > W * 0.47 : sy < H * 0.38;
 				};
 				const found: Span[] = [];
 				L.forEach((l, line) => {
 					let lo = -1;
-					let hi = -1;
+					const close = (hi: number) => {
+						if (lo >= 0 && hi - lo > 70) found.push({ line, lo, hi });
+						lo = -1;
+					};
 					for (let i = 0; i < l.cum.length; i++) {
-						if (!seen(l.x[i], l.y[i])) continue;
-						if (lo < 0) lo = l.cum[i];
-						hi = l.cum[i];
+						if (seen(l.x[i], l.y[i])) {
+							if (lo < 0) lo = l.cum[i];
+						} else close(l.cum[i - 1] ?? 0);
 					}
-					if (hi - lo > 60) found.push({ line, lo, hi });
+					close(l.len);
 				});
 				const key = found.map(f => `${f.line}:${f.lo | 0}:${f.hi | 0}`).join();
 				const changed = key !== spansKey;

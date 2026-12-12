@@ -316,7 +316,8 @@ nav.top .ind[data-on] {
  * The Two Changes Rule: anything you can click changes two things on hover, so it reads at a
  * glance. Text links turn crimson and a 2px crimson bar draws in under them from the left (it
  * leaves to the right). Filled and outlined buttons fill with chalk from the left and their text
- * turns navy. Tabs take a navy outline, a crimson base and a crimson glyph. Under reduced motion
+ * turns navy. Tabs rise 3px on a white face with a crimson outline, label and glyph: brighter
+ * than at rest and never greyer, so they read as picked up, not switched off. Under reduced motion
  * the same states apply at once.
  */
 .fl :is(.links a, .more a, .count a, .row a:not(.btn), .proof a, .contact .em),
@@ -382,10 +383,13 @@ nav.top .r a[aria-current]:hover {
 }
 
 .fl .tabs button:not([aria-pressed='true']):hover {
-	background-color: color-mix(in oklab, var(--ground) 7%, var(--pw));
-	border-color: var(--ground);
-	border-bottom-color: var(--metal);
-	color: var(--ground);
+	background-color: var(--paper);
+	border-color: var(--metal);
+	color: var(--accent-ink, var(--metal));
+	transform: translateY(-3px);
+}
+.fl .tabs button:not([aria-pressed='true']):hover:active {
+	transform: translateY(0);
 }
 .fl .tabs button:not([aria-pressed='true']):hover svg {
 	color: var(--accent-ink, var(--metal));
@@ -409,5 +413,37 @@ nav.top .r a[aria-current]:hover {
 	}
 	.fl .tabs button svg {
 		transition: color var(--dur-press) ease;
+	}
+}
+
+/*
+ * ---------- Cursor ----------
+ * Mouse and trackpad only. Plain image cursors drawn by the system, so they never lag behind the
+ * pointer: a navy arrow with a chalk edge (it reads on navy and on paper), which turns crimson
+ * over anything you can click. Form fields keep the text caret.
+ */
+@media (hover: hover) and (pointer: fine) {
+	:root {
+		--cursor: url('/cursors/arrow.svg') 4 3, default;
+		--cursor-link: url('/cursors/arrow-link.svg') 4 3, pointer;
+	}
+	html {
+		cursor: var(--cursor);
+	}
+	a[href],
+	button:not(:disabled),
+	summary,
+	label[for],
+	[role='button'] {
+		cursor: var(--cursor-link);
+	}
+	input:not(
+		[type='button'],
+		[type='submit'],
+		[type='checkbox'],
+		[type='radio']
+	),
+	textarea {
+		cursor: text;
 	}
 }

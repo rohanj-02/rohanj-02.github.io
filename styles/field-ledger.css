@@ -330,7 +330,7 @@ nav.top .r a[aria-current] {
 	background: var(--pw);
 	color: var(--ink);
 	font: 600 16px var(--sans);
-	cursor: pointer;
+	cursor: var(--cursor-link, pointer);
 	border-radius: 6px 6px 0 0;
 }
 .fl .tabs button[aria-pressed='true'] {
@@ -533,7 +533,7 @@ nav.top .r a[aria-current] {
 	border-radius: 4px;
 	font: 500 16px var(--sans);
 	color: var(--on);
-	cursor: pointer;
+	cursor: var(--cursor-link, pointer);
 }
 
 @media (max-width: 980px) {
