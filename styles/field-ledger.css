@@ -82,9 +82,6 @@ nav.top .r a {
 	padding: 12px 0;
 	border-bottom: 1px solid transparent;
 }
-nav.top .r a:hover {
-	color: var(--on);
-}
 nav.top .r a[aria-current] {
 	color: var(--on);
 	border-bottom-color: var(--metal);
@@ -239,19 +236,12 @@ nav.top .r a[aria-current] {
 	font-weight: 600;
 	border-radius: 4px;
 }
-.fl .btn:hover {
-	color: var(--on-metal, var(--ground));
-	filter: brightness(1.08);
-}
 .fl .btn:focus-visible {
 	outline-color: var(--on);
 }
 .fl .row a:not(.btn) {
 	color: var(--on);
 	padding: 12px 0;
-}
-.fl .row a:not(.btn):hover {
-	color: var(--metal-text, var(--metal));
 }
 .fl .avail {
 	color: var(--on);
@@ -351,9 +341,6 @@ nav.top .r a[aria-current] {
 }
 .fl .tabs button[aria-pressed='true'] svg {
 	color: var(--metal-text, var(--metal));
-}
-.fl .tabs button:hover:not([aria-pressed='true']) {
-	background: var(--pw2);
 }
 .fl .count {
 	margin: 12px 0 0;
@@ -493,9 +480,6 @@ nav.top .r a[aria-current] {
 .fl .links a.go {
 	color: var(--ground);
 }
-.fl .links a:hover {
-	text-decoration-thickness: 2px;
-}
 .fl .more {
 	margin: 26px 0 0;
 	color: var(--ink2);
@@ -550,10 +534,6 @@ nav.top .r a[aria-current] {
 	font: 500 16px var(--sans);
 	color: var(--on);
 	cursor: pointer;
-}
-.fl .copy:hover {
-	border-color: var(--metal-text, var(--metal));
-	color: var(--metal-text, var(--metal));
 }
 
 @media (max-width: 980px) {

@@ -38,9 +38,7 @@
 	}
 }
 .fl .btn {
-	transition:
-		filter var(--dur-hover) ease,
-		transform var(--dur-press) var(--ease-out);
+	transition: transform var(--dur-press) var(--ease-out);
 }
 .fl .btn:active {
 	transform: translateY(1px) scale(0.985);
@@ -61,10 +59,7 @@
 	transform: translateY(1px);
 }
 .fl .copy {
-	transition:
-		border-color var(--dur-hover) ease,
-		color var(--dur-hover) ease,
-		transform var(--dur-press) var(--ease-out);
+	transition: transform var(--dur-press) var(--ease-out);
 }
 .fl .copy:active {
 	transform: translateY(1px);
@@ -316,116 +311,103 @@ nav.top .ind[data-on] {
 	}
 }
 
-/* ---------- Custom cursor (Cursor.tsx) ---------- */
-.cursor {
-	display: none;
+/*
+ * ---------- Hover ----------
+ * The Two Changes Rule: anything you can click changes two things on hover, so it reads at a
+ * glance. Text links turn crimson and a 2px crimson bar draws in under them from the left (it
+ * leaves to the right). Filled and outlined buttons fill with chalk from the left and their text
+ * turns navy. Tabs take a navy outline, a crimson base and a crimson glyph. Under reduced motion
+ * the same states apply at once.
+ */
+.fl :is(.links a, .more a, .count a, .row a:not(.btn), .proof a, .contact .em),
+nav.top .r a {
+	--bar: var(--accent-ink, var(--metal));
+	background-image: linear-gradient(var(--bar), var(--bar));
+	background-repeat: no-repeat;
+	background-origin: content-box;
+	background-size: 0% 2px;
+	background-position: 100% 100%;
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	html.has-cursor,
-	html.has-cursor * {
-		cursor: none !important;
-	}
-	/* Form fields and embedded media keep the system cursor. */
-	html.has-cursor
-		:is(
-			input,
-			textarea,
-			select,
-			iframe,
-			video,
-			[contenteditable]:not([contenteditable='false'])
-		),
-	html.has-cursor
-		:is(
-			input,
-			textarea,
-			select,
-			[contenteditable]:not([contenteditable='false'])
-		)
-		* {
-		cursor: auto !important;
-	}
-	html.has-cursor .cursor {
-		display: block;
-	}
+.fl :is(.row a:not(.btn), .proof a, .contact .em),
+nav.top .r a {
+	--bar: var(--metal-text, var(--metal));
 }
-.cursor {
-	position: fixed;
-	left: 0;
-	top: 0;
-	z-index: 100;
-	pointer-events: none;
-	opacity: 0;
-	transition: opacity var(--dur-state) ease;
+/* The bar sits where the underline was; in the top bar it sits on the bar's bottom edge.
+   (.links.links matches the specificity of the :is() list above.) */
+.fl .links.links a {
+	background-origin: border-box;
+	background-position: 100% calc(50% + 0.8em);
 }
-.cursor[data-on] {
-	opacity: 1;
+nav.top .r a {
+	background-origin: border-box;
 }
-.cursor[data-on][data-mode='native'] {
-	opacity: 0;
+.fl
+	:is(
+		.links a,
+		.more a,
+		.count a,
+		.row a:not(.btn),
+		.proof a,
+		.contact .em
+	):hover,
+nav.top .r a:hover {
+	color: var(--bar);
+	text-decoration-color: transparent;
+	background-size: 100% 2px;
+	background-position: 0 100%;
 }
-.cursor > span {
-	position: fixed;
-	left: 0;
-	top: 0;
-	pointer-events: none;
-	will-change: transform;
-	transition: scale var(--dur-press) var(--ease-out);
+.fl .links.links a:hover {
+	background-position: 0 calc(50% + 0.8em);
 }
-.cursor[data-press] .cur-ring {
-	scale: 0.8;
+/* The current section's underline is already crimson; hover only brightens its text. */
+nav.top .r a[aria-current]:hover {
+	color: var(--on);
 }
-.cursor i {
-	position: absolute;
-	display: block;
-	border-radius: 50%;
+
+.fl :is(.btn, .copy) {
+	--fill: var(--on);
+	background-image: linear-gradient(var(--fill), var(--fill));
+	background-repeat: no-repeat;
+	background-size: 0% 100%;
+	background-position: 100% 0;
 }
-.cur-ring i {
-	left: -16px;
-	top: -16px;
-	width: 32px;
-	height: 32px;
-	border: 1px solid color-mix(in oklab, var(--ground) 45%, transparent);
-	transition:
-		transform var(--dur-state) var(--ease-out),
-		border-color var(--dur-hover) ease,
-		background-color var(--dur-hover) ease,
-		opacity var(--dur-hover) ease;
+.fl :is(.btn, .copy):hover {
+	color: var(--ground);
+	border-color: var(--fill);
+	background-size: 100% 100%;
+	background-position: 0 0;
 }
-.cur-dot i {
-	left: -3px;
-	top: -3px;
-	width: 6px;
-	height: 6px;
-	background: var(--metal);
-	transition:
-		transform var(--dur-hover) var(--ease-out),
-		border-radius var(--dur-hover) ease,
-		background-color var(--dur-hover) ease;
-}
-.cursor[data-tone='dark'] .cur-ring i {
-	border-color: color-mix(in oklab, var(--on) 50%, transparent);
-}
-.cursor[data-tone='dark'] .cur-dot i {
-	background: var(--metal-text, var(--metal));
-}
-.cursor[data-mode='link'] .cur-ring i {
-	transform: scale(1.5);
-	border-color: var(--metal);
-	background: color-mix(in oklab, var(--metal) 10%, transparent);
-}
-.cursor[data-mode='link'][data-tone='dark'] .cur-ring i {
+.fl .copy[data-state='done']:hover {
 	border-color: var(--metal-text, var(--metal));
 }
-.cursor[data-mode='link'] .cur-dot i {
-	transform: scale(0);
+
+.fl .tabs button:not([aria-pressed='true']):hover {
+	background-color: color-mix(in oklab, var(--ground) 7%, var(--pw));
+	border-color: var(--ground);
+	border-bottom-color: var(--metal);
+	color: var(--ground);
 }
-/* Over text the dot stretches into a caret and the ring steps back. */
-.cursor[data-mode='text'] .cur-ring i {
-	transform: scale(0.5);
-	opacity: 0;
+.fl .tabs button:not([aria-pressed='true']):hover svg {
+	color: var(--accent-ink, var(--metal));
 }
-.cursor[data-mode='text'] .cur-dot i {
-	transform: scale(0.34, 3.4);
-	border-radius: 1px;
+
+@media (prefers-reduced-motion: no-preference) {
+	.fl
+		:is(.links a, .more a, .count a, .row a:not(.btn), .proof a, .contact .em),
+	nav.top .r a {
+		transition:
+			color var(--dur-hover) ease,
+			text-decoration-color var(--dur-hover) ease,
+			background-size var(--dur-state) var(--ease-out);
+	}
+	.fl :is(.btn, .copy) {
+		transition:
+			color var(--dur-state) ease,
+			border-color var(--dur-state) ease,
+			background-size var(--dur-state) var(--ease-out),
+			transform var(--dur-press) var(--ease-out);
+	}
+	.fl .tabs button svg {
+		transition: color var(--dur-press) ease;
+	}
 }

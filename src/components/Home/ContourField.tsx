@@ -38,13 +38,17 @@ function lines(): Line[] {
 			y[i] = +b;
 			if (i) cum[i] = cum[i - 1] + Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]);
 		}
-		if (n > 1 && cum[n - 1] > 200) out.push({ x, y, cum, len: cum[n - 1] });
+		if (n > 1 && cum[n - 1] > 40) out.push({ x, y, cum, len: cum[n - 1] });
 	}
 	LINES = out;
 	return out;
 }
 
+/** The stretch of a line that is visible on screen, in viewBox units along the line. */
+type Span = { line: number; lo: number; hi: number };
+
 type P = {
+	span: number;
 	line: number;
 	s: number; // distance along the line, viewBox units
 	v: number; // signed speed, units per second
@@ -119,24 +123,30 @@ export default function ContourField() {
 				css.getPropertyValue('--metal').trim() ||
 				'#ff7385';
 
-			const weights = L.map(l => l.len);
-			const total = weights.reduce((a, b) => a + b, 0);
-			const pickLine = () => {
+			// Spans are recomputed on resize. Every visible line gets points: the first pass hands them
+			// out one per line, and respawns pick a line by the square root of its visible length, so
+			// long lines get more without starving the short ones.
+			let spans: Span[] = [];
+			let weights: number[] = [];
+			let total = 0;
+			let next = 0;
+			const pickSpan = () => {
+				if (next < spans.length) return next++;
 				let r = Math.random() * total;
-				for (let i = 0; i < L.length; i++) {
+				for (let i = 0; i < spans.length; i++) {
 					r -= weights[i];
 					if (r <= 0) return i;
 				}
-				return L.length - 1;
+				return spans.length - 1;
 			};
 			const spawn = (p?: P): P => {
-				const line = pickLine();
-				const l = L[line];
-				const dir = Math.random() < 0.5 ? -1 : 1;
 				const q: P = p ?? ({} as P);
-				q.line = line;
-				q.s = 40 + Math.random() * (l.len - 80);
-				q.v = dir * (14 + Math.random() * 26);
+				q.span = pickSpan();
+				const sp = spans[q.span];
+				q.line = sp.line;
+				const room = sp.hi - sp.lo;
+				q.s = sp.lo + room * (0.1 + Math.random() * 0.8);
+				q.v = (Math.random() < 0.5 ? -1 : 1) * (14 + Math.random() * 26);
 				q.trail = 26 + Math.random() * 46;
 				q.size = 1.1 + Math.random() * 0.9;
 				q.alpha = 0.45 + Math.random() * 0.4;
@@ -146,6 +156,7 @@ export default function ContourField() {
 				return q;
 			};
 
+			let spansKey = '';
 			let W = 0;
 			let H = 0;
 			let dpr = 1;
@@ -165,9 +176,41 @@ export default function ContourField() {
 				scale = Math.max(W / VB_W, H / VB_H);
 				ox = (W - VB_W * scale) / 2;
 				oy = (H - VB_H * scale) / 2;
-				// Fewer points on phones and small screens; the count never grows past 64.
-				const cap = coarse || W < 860 ? 26 : 64;
-				const want = Math.min(cap, Math.max(16, Math.round((W * H) / 15000)));
+				// Which stretch of each line shows through the mask: right of the text on wide screens,
+				// the top of the hero on narrow ones (see .hero .topo in field-ledger.css).
+				const wide = W > 860;
+				const seen = (x: number, y: number) => {
+					const sx = ox + x * scale;
+					const sy = oy + y * scale;
+					if (sx < 0 || sx > W || sy < 0 || sy > H) return false;
+					return wide ? sx > W * 0.3 : sy < H * 0.6;
+				};
+				const found: Span[] = [];
+				L.forEach((l, line) => {
+					let lo = -1;
+					let hi = -1;
+					for (let i = 0; i < l.cum.length; i++) {
+						if (!seen(l.x[i], l.y[i])) continue;
+						if (lo < 0) lo = l.cum[i];
+						hi = l.cum[i];
+					}
+					if (hi - lo > 60) found.push({ line, lo, hi });
+				});
+				const key = found.map(f => `${f.line}:${f.lo | 0}:${f.hi | 0}`).join();
+				const changed = key !== spansKey;
+				if (changed) {
+					spansKey = key;
+					spans = found.length
+						? found
+						: L.map((l, line) => ({ line, lo: 0, hi: l.len }));
+					weights = spans.map(f => Math.sqrt(f.hi - f.lo));
+					total = weights.reduce((a, b) => a + b, 0);
+					next = 0;
+				}
+				// Fewer points on phones and small screens; the count never grows past 72.
+				const cap = coarse || !wide ? 30 : 72;
+				const want = Math.min(cap, Math.max(20, Math.round((W * H) / 13000)));
+				if (changed) for (const p of ps) spawn(p);
 				while (ps.length < want) ps.push(spawn());
 				ps.length = want;
 			};
@@ -193,7 +236,8 @@ export default function ContourField() {
 					p.boost += (near * near - p.boost) * Math.min(1, dt * 6);
 					p.s += p.v * dt * (1 + p.boost * 1.6);
 					p.life = Math.min(1, p.life + dt * 1.2);
-					if (p.s < 0 || p.s > l.len) spawn(p);
+					const sp = spans[p.span];
+					if (p.s < sp.lo || p.s > sp.hi || p.s > l.len) spawn(p);
 				}
 			};
 
@@ -208,7 +252,8 @@ export default function ContourField() {
 					const l = L[p.line];
 					const dir = Math.sign(p.v);
 					// Fade in after spawning and out near either end of the line.
-					const edge = Math.min(1, Math.min(p.s, l.len - p.s) / 60);
+					const sp = spans[p.span];
+					const edge = Math.min(1, Math.min(p.s - sp.lo, sp.hi - p.s) / 60);
 					const a = p.alpha * p.life * edge * (1 + p.boost * 0.6);
 					if (a <= 0.01) continue;
 					ctx.strokeStyle = ctx.fillStyle = p.warm ? warm : cool;
