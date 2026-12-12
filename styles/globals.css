@@ -5,10 +5,30 @@
 @custom-variant dark (&:where(.theme-dark, .theme-dark *));
 
 /*
- * Colour themes (DESIGN.md, "The One Theme Block Rule"). Each theme sets only these eleven
- * roles; everything else is derived below. Racing green ships as the default.
+ * Colour themes (DESIGN.md, "The One Theme Block Rule"). Each theme sets these eleven roles;
+ * everything else is derived below. Midnight (navy and crimson, from the original site) ships as
+ * the default. A theme whose accent is darker than its ground also sets the optional roles:
+ * --metal-text (accent text on dark), --on-metal (text on an accent fill), --topo (contour lines)
+ * and --tint (how much the accent tints the paper).
  */
 :root,
+[data-theme='midnight'] {
+	--ground: #1a2331;
+	--g2: #222d3f;
+	--g3: #33425c;
+	--metal: #d23047;
+	--paper: #fcfbfb;
+	--paper2: #eff1f4;
+	--ink: #1a2331;
+	--ink2: #535a67;
+	--line: #d5dae2;
+	--on: #fcfbfb;
+	--on2: #b9c1ce;
+	--metal-text: #ff7385;
+	--on-metal: #ffffff;
+	--topo: #56688a;
+	--tint: 0%;
+}
 [data-theme='racing'] {
 	--ground: #04392d;
 	--g2: #0b4a3b;
@@ -62,13 +82,26 @@
 	--on2: #c3cdc6;
 }
 
-/* Derived from the theme: warm paper, grid lines and a darker accent that can sit on paper. */
+/* Derived from the theme: warm paper, grid lines and a darker accent that can sit on paper.
+   With --tint: 0% (midnight) the paper stays neutral and the accent ink is the accent itself. */
 :root,
 [data-theme] {
-	--pw: color-mix(in oklab, var(--paper) 90%, var(--metal));
-	--pw2: color-mix(in oklab, var(--paper2) 86%, var(--metal));
-	--lw: color-mix(in oklab, var(--line) 80%, var(--metal));
-	--accent-ink: color-mix(in oklab, var(--metal) 52%, var(--ink));
+	--pw: color-mix(in oklab, var(--paper), var(--metal) var(--tint, 10%));
+	--pw2: color-mix(
+		in oklab,
+		var(--paper2),
+		var(--metal) calc(var(--tint, 10%) * 1.4)
+	);
+	--lw: color-mix(
+		in oklab,
+		var(--line),
+		var(--metal) calc(var(--tint, 10%) * 2)
+	);
+	--accent-ink: color-mix(
+		in oklab,
+		var(--metal) calc(100% - var(--tint, 10%) * 4.8),
+		var(--ink)
+	);
 	--serif: var(--font-besley), Besley, Georgia, serif;
 	--sans: var(--font-franklin), 'Libre Franklin', system-ui, sans-serif;
 
@@ -112,7 +145,7 @@
 	}
 	::selection {
 		background: var(--metal);
-		color: var(--ground);
+		color: var(--on-metal, var(--ground));
 	}
 	a {
 		text-decoration-thickness: 1px;

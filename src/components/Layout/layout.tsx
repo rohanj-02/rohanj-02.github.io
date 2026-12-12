@@ -24,16 +24,16 @@ const franklin = Libre_Franklin({
 export default function Layout({ children }: { children: React.ReactNode }) {
 	const ogImage = `${SITE_URL}/images/og-image.png`;
 	return (
-		// The colour theme lives in styles/globals.css; racing green is the default.
+		// The colour theme lives in styles/globals.css; midnight (navy and crimson) is the default.
 		<div
 			className={`site ${besley.variable} ${franklin.variable}`}
-			data-theme="racing"
+			data-theme="midnight"
 		>
 			<Head>
 				<link rel="icon" href="/favicon.ico" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<meta charSet="utf-8" />
-				<meta name="theme-color" content="#04392d" />
+				<meta name="theme-color" content="#1a2331" />
 				<meta property="og:type" content="website" />
 				<meta property="og:site_name" content={profile.name} key="ogsitename" />
 				<meta property="og:image" content={ogImage} key="ogimage" />

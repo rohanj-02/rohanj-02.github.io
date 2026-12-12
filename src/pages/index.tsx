@@ -63,7 +63,7 @@ export default function Home() {
 			<SeoHead title={TITLE} description={profile.description} />
 			<JsonLd data={HOME_JSON_LD} />
 			<div className="fl">
-				<Hero track={track} />
+				<Hero />
 				<main>
 					<WorkLedger track={track} setTrack={setTrack} />
 					<ExperienceLedger />
