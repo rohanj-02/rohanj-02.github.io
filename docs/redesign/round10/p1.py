@@ -11,9 +11,9 @@ def table1():
     rows = ""
     for p in ENTRIES:
         if p["kind"] == "result":
-            res = E(p["lead"]) if p["art"] != "swap" else "Position bias mainly in older small models (Llama 3.1 8B, Mistral 7B); only a reviewer stronger than the judge reliably helped."
+            res = E(p["lead"]) + ((" " + E(p["rest"])) if p["art"] == "grid45" else "") if p["art"] != "swap" else "Position bias mainly in older small models (Llama 3.1 8B, Mistral 7B); only a reviewer stronger than the judge reliably helped."
         else:
-            res = '<span class="st">Results not public yet.</span> Method in §2.' + str(ENTRIES.index(p) + 1) if p["slug"] == "railtec" else '<span class="st">Built and in use.</span> Ground-truth set built before the features.'
+            res = '<span class="st">Results not public yet.</span> Method in <a href="#s-railtec">§2.3</a>.' if p["slug"] == "railtec" else '<span class="st">No public results yet.</span> Ground-truth set built before the features.'
         where = "LREC-COLING, Torino" if p["art"] == "paper" else p["where"]
         when = p["when"]
         rows += f'<tr data-key="{p["slug"]}" data-tracks="{" ".join(p["tracks"])}"><th scope="row"><a href="#s-{p["slug"]}">{E(p["name"].split(":")[0])}</a></th><td class="w">{E(where)}<span>{E(when)}</span></td><td>{res}</td></tr>'
@@ -31,7 +31,7 @@ def sections():
         if p["kind"] == "result":
             res = f'<p><b class="rh">Result.</b> <span class="lead">{E(p["lead"])}</span>{(" " + E(p["rest"])) if p["rest"] else ""}</p>'
         else:
-            res = f'<p><b class="rh">Status.</b> {E(p["rest"])}</p>'
+            res = f'<p><b class="rh">{"Status" if p["slug"] == "railtec" else "How it is checked"}.</b> {E(p["rest"])}</p>'
         cite = ' <a class="cite" href="#r1">[1]</a>' if p["art"] == "paper" else ""
         out += f'''<section class="sub" id="s-{p["slug"]}" data-key="{p["slug"]}" data-tracks="{" ".join(p["tracks"])}" aria-labelledby="h-{p["slug"]}">
 <h3 id="h-{p["slug"]}"><span class="no">2.{i}</span> {E(p["name"])}{cite}</h3>
@@ -56,7 +56,7 @@ def table2():
 def refs():
     items = [
         ("r1", f'{E(EROS_CITE)} <a href="{PAPER}">ACL Anthology {ICON_EXT}</a> <a href="{ARXIV}">arXiv:2403.00141 {ICON_EXT}</a>'),
-        ("r2", f'Word Before the Verdict. CS 546 team project, UIUC, 2026. Evaluation harness and experiments. <a href="{WBV["code"]}">GitHub {ICON_EXT}</a>'),
+        ("r2", f'Word Before the Verdict. CS 546 team project, UIUC, 2026. Evaluation harness. <a href="{WBV["code"]}">GitHub {ICON_EXT}</a>'),
         ("r3", f'Binocular. CS 444 team project with Kinjalk Parth and Yashwin Agrawal, UIUC, 2026. <a href="{BINO["code"]}">GitHub {ICON_EXT}</a>'),
         ("r4", f'Expense extractor. Personal project, 2026. <a href="{EXP["code"]}">GitHub {ICON_EXT}</a>'),
         ("r5", f'Other projects. <a href="{GH}">github.com/rohanj-02 {ICON_EXT}</a> · <a href="{LI}">LinkedIn {ICON_EXT}</a>'),
@@ -88,19 +88,20 @@ p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 .vbar .mail{background:var(--metal);color:var(--ground);padding:0 16px;border:0;border-radius:2px}
 .vbar .mail:hover{color:var(--ground);filter:brightness(1.1)}
 /* pages */
-.sheet{position:relative;max-width:1000px;margin:0 auto 28px;background:#fdfdfb;color:var(--ink);padding:84px 104px 64px;box-shadow:0 1px 2px rgba(0,0,0,.25),0 24px 60px rgba(0,0,0,.35)}
+.sheet{position:relative;max-width:1000px;margin:0 auto 28px;background:#fdfdfb;color:var(--ink);padding:60px 104px 64px;box-shadow:0 1px 2px rgba(0,0,0,.25),0 24px 60px rgba(0,0,0,.35)}
 .folio{margin:48px 0 0;text-align:center;font-size:16px;color:var(--ink2)}
-.stamp{position:absolute;left:30px;top:84px;height:820px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:400 17px/1.3 "STIX Two Text",serif;letter-spacing:.02em;color:var(--g3);white-space:nowrap}
+.stamp{position:absolute;left:30px;top:60px;height:820px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:400 17px/1.3 "STIX Two Text",serif;letter-spacing:.02em;color:var(--g3);white-space:nowrap}
 .stamp b{color:var(--ground);font-weight:700}
 header.title{text-align:center}
-h1{margin:0 auto;max-width:27ch;font:700 clamp(32px,3.4vw,44px)/1.15 "STIX Two Text",serif;color:var(--ink);letter-spacing:-.005em}
-.byline{display:flex;justify-content:center;align-items:center;gap:22px;margin:34px auto 0;text-align:left}
-.byline img{width:86px;height:108px;object-fit:cover;object-position:50% 28%;filter:saturate(.9)}
+h1{margin:0 auto;max-width:30ch;font:700 clamp(32px,3.2vw,42px)/1.15 "STIX Two Text",serif;color:var(--ink);letter-spacing:-.005em}
+.byline{display:flex;justify-content:center;align-items:center;gap:22px;margin:24px auto 0;text-align:left}
+.byline .crop{flex:none;width:120px;height:150px;overflow:hidden}
+.byline img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.9);transform-origin:56% 55%}
 .author{margin:0;font:400 28px/1.15 "STIX Two Text",serif;font-variant:small-caps;letter-spacing:.02em;color:var(--ink)}
 .author sup{font-size:.55em;letter-spacing:0;font-variant:normal;color:var(--ground)}
 .affil{margin:6px 0 0;font-size:17px;line-height:1.45;color:var(--ink2)}
 .affil sup{color:var(--ground)}
-.contact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;margin:22px 0 0;font:600 17px/1 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;margin:12px 0 0;font:600 17px/1 "Atkinson Hyperlegible Next",system-ui,sans-serif}
 .contact a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .contact .mail{background:var(--ground);color:#fff;padding:0 18px;border-radius:2px;text-decoration:none}
 .contact .mail:hover{filter:brightness(1.25)}
@@ -109,9 +110,9 @@ h1{margin:0 auto;max-width:27ch;font:700 clamp(32px,3.4vw,44px)/1.15 "STIX Two T
 .trackline{margin:12px 0 0;text-align:center;font-weight:700}
 .abstract{max-width:640px;margin:44px auto 0}
 .abstract h2{margin:0 0 8px;text-align:center;font:700 19px/1.2 "STIX Two Text",serif}
-.abstract p{margin:0;text-align:justify;hyphens:auto}
-.avail{margin:0 0 14px!important;text-align:center!important;font-weight:700;color:var(--ground)}
-.kw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 0}
+.abstract p{margin:0}
+.avail{margin:16px 0 0;text-align:center;font-weight:700;font-size:20px;color:var(--ground)}
+.kw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 .kw .k{font-weight:700;font-style:italic;margin-right:4px}
 .kwb{display:contents}
 .kwb button{min-height:40px;padding:0 12px;background:#fff;color:var(--ink);border:1px solid color-mix(in oklab,var(--ink) 45%,transparent);border-radius:3px;font:400 17px "STIX Two Text",serif;cursor:pointer}
@@ -123,7 +124,8 @@ h1{margin:0 auto;max-width:27ch;font:700 clamp(32px,3.4vw,44px)/1.15 "STIX Two T
 .count a{margin-left:8px;font-weight:700}
 /* booktabs tables */
 .tab{margin:40px 0 0}
-.title+.tab{margin-top:36px}
+.kw+.tab{margin-top:14px}
+[id]{scroll-margin-top:72px}
 .tab figcaption{margin-bottom:10px;font-size:17px;color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45}
 thead th{text-align:left;font-weight:700;padding:8px 14px 8px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
@@ -190,12 +192,12 @@ ol.refs a{white-space:nowrap}
  .stamp{position:static;height:auto;writing-mode:horizontal-tb;transform:none;display:block;white-space:normal;text-align:center;font-size:15px;line-height:1.4;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
  h1{font-size:29px}
  .byline{gap:14px;margin-top:22px}
- .byline img{width:68px;height:85px}
+ .byline .crop{width:88px;height:110px}
  .author{font-size:24px}
  .affil{font-size:15px}
  .contact{gap:4px 16px;margin-top:16px}
+ .avail{display:none}
  .abstract{margin-top:30px}
- .abstract p{text-align:left}
  table,thead,tbody,tr,th,td{display:block;width:auto!important}
  thead{position:absolute;width:1px!important;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  tbody tr{padding:12px 0;border-bottom:1px solid color-mix(in oklab,var(--ink) 35%,transparent)}
@@ -211,29 +213,29 @@ ol.refs a{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
 
-stamp = '<b>Open to Summer 2027 internships</b> · AI engineering, ML and software engineering · Urbana, IL · December 2026'
+stamp = '<b>Open to Summer 2027 internships</b>&nbsp;·&nbsp;AI engineering, ML and software engineering · Urbana, IL · December 2026'
 
 body = f'''<a class="skip" href="#work">Skip to work</a>
-<nav class="vbar" aria-label="Sections" data-spy><a class="file" href="#top">Rohan Jain<span>&ensp;·&ensp;CV as a preprint</span></a><span class="links"><a href="#abstract" class="hide-s">Abstract</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact" class="hide-s">Contact</a></span><a class="mail" href="mailto:{EMAIL}">Email me</a></nav>
+<nav class="vbar" aria-label="Sections" data-spy><a class="file" href="#top">Rohan Jain</a><span class="links"><a href="#abstract" class="hide-s">Abstract</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact" class="hide-s">Contact</a></span><a class="mail" href="mailto:{EMAIL}">Email me</a></nav>
 <div class="desk">{contour_svg("currentColor", 0.22, w=1440, h=1100, levels=16, cell=12, seed=7)}
 <article class="sheet" id="top" aria-labelledby="title">
 <p class="stamp">{stamp}</p>
 <header class="title">
-<h1 id="title">Building AI systems that still work on real data, not just on the benchmark</h1>
-<div class="byline"><img src="{PORTRAIT}" alt="Rohan Jain" width="1200" height="1600" decoding="async"><div>
-<p class="author">Rohan Jain<sup>1,2,*</sup></p>
+<h1 id="title">Testing whether AI systems still work on real data, not just on the benchmark</h1>
+<div class="byline"><div class="crop"><img src="{PORTRAIT}" alt="Rohan Jain" width="1200" height="1600" decoding="async"></div><div>
+<p class="author">Rohan Jain<sup>1,2</sup></p>
 <p class="affil"><sup>1</sup>University of Illinois Urbana-Champaign, MCS (AI systems), graduating May 2028<br><sup>2</sup>Previously Software Engineer II, Goldman Sachs, 2023 to 2026</p>
 </div></div>
+<p class="avail">Open to Summer 2027 internships · AI engineering, ML and software engineering</p>
 <p class="contact"><a class="mail" href="mailto:{EMAIL}">Email me</a>{copy_button()}<a href="{LI}">LinkedIn {ICON_EXT}</a><a href="{GH}">GitHub {ICON_EXT}</a></p>
 <p class="trackline" data-trackline hidden><a href="#work"></a></p>
 </header>
+<div class="kw"><span class="k">Keywords:</span><span class="kwb">{filter_buttons("work", "kwb").replace('<div class="kwb"', '<span class="kwb"').replace('</div>', '</span>')}</span><p class="count"><span data-count aria-live="polite">Showing all {total()} projects</span><a href="#" data-reset hidden>Show all</a></p></div>
 {table1()}
 <section class="abstract" id="abstract" aria-labelledby="abs-h"><h2 id="abs-h">Abstract</h2>
-<p class="avail">Open to Summer 2027 internships in AI engineering, ML and software engineering.</p>
-<p>{E(SUB)} {E(TAGLINE)} Table 1 lists each project and what it showed; Section 2 gives the setup, result and my part for each, and Section 3 lists education and work.</p>
-<div class="kw"><span class="k">Keywords:</span><span class="kwb">{filter_buttons("work", "kwb").replace('<div class="kwb"', '<span class="kwb"').replace('</div>', '</span>')}</span><p class="count"><span data-count aria-live="polite">Showing all {total()} projects</span><a href="#" data-reset hidden>Show all</a></p></div>
+<p>{E(SUB)} Table 1 lists each project and what it showed; Section 2 gives the setup, result and my part for each, and Section 3 lists education and work.</p>
+
 </section>
-<div class="fn"><p>* Correspondence: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <p class="folio">1</p>
 </article>
 <article class="sheet" id="work" aria-labelledby="work-h">

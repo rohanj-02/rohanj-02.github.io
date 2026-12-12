@@ -14,7 +14,7 @@ def contents():
     out = ""
     for p in ENTRIES:
         line = f'<span class="cl-find">{E(p["lead"])}</span>' if p["kind"] == "result" else ""
-        when = "2024" if p is ENTRIES[-1] else p["when"].replace(" to now", "–")
+        when = "2024" if p is ENTRIES[-1] else p["when"]
         out += f'<li><a href="#p-{p["slug"]}"><span class="cl-row"><span class="cl-name">{E(p["name"].split(":")[0])}</span><span class="cl-dots" aria-hidden="true"></span><span class="cl-when">{E(when)}</span></span>{line}</a></li>'
     return out
 
@@ -24,7 +24,7 @@ def rows():
         if p["kind"] == "result":
             show = f'<p class="lab">What it showed</p><p class="showed">{E(p["lead"])}</p>' + (f'<p class="rest">{E(p["rest"])}</p>' if p["rest"] else "")
         else:
-            show = f'<p class="lab">Where it stands</p><p class="rest">{E(p["rest"])}</p>'
+            show = f'<p class="lab">{p["status_label"]}</p><p class="rest">{E(p["rest"])}</p>'
         if p["art"] == "paper":
             fig = f'<figure class="art wide">{eros_nums()}</figure>'
         else:
@@ -32,7 +32,7 @@ def rows():
         where = "LREC-COLING 2024, Torino" if p["art"] == "paper" else p["where"]
         out += f'''<li id="p-{p["slug"]}" data-key="{p["slug"]}" data-tracks="{" ".join(p["tracks"])}">
 <div class="c-when"><span class="d">{E(p["when"])}</span><span>{E(where)}</span><span class="trk">{E(tracks_text(p))}</span></div>
-<div class="c-what"><h3>{E(p["name"])}</h3><p class="part"><strong>My part:</strong> {E(p["role"])}</p><p class="lab">What I tested</p><p>{E(p["tested"])}</p></div>
+<div class="c-what"><h3>{E(p["name"])}</h3><p class="part"><strong>My part:</strong> {E(p["role"])}</p><p class="lab">{p["tested_label"]}</p><p>{E(p["tested"])}</p></div>
 <div class="c-show">{show}{fig}{links10(p)}</div></li>'''
     return out
 
@@ -59,7 +59,7 @@ p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 .sbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px 28px;padding:0 32px;min-height:60px;background:var(--ground);color:var(--on);border-bottom:1px solid color-mix(in oklab,var(--metal) 40%,transparent)}
 .sbar a{display:inline-flex;align-items:center;min-height:44px;color:var(--on2);text-decoration:none;font-weight:700;font-size:16px;border-bottom:2px solid transparent}
 .sbar a:hover{color:var(--on)}
-.sbar .sb-name{font:400 22px/1 "Gloock",serif;color:var(--metal);margin-right:auto}
+.sbar .sb-name{font:400 22px/1 "Gloock",serif;color:var(--metal);margin-right:auto;border-bottom:0!important}
 .sbar .sb-name .s{display:none}
 .sbar .sb-links{display:flex;gap:0 24px}
 .sbar a[aria-current]{color:var(--on);border-bottom-color:var(--metal)}
@@ -70,29 +70,31 @@ p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 .cover .topo,.cover .weave,.back .topo,.back .weave{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .cover .topo.hi,.back .topo.hi{transform:translate(1px,1px)}
 .fillet{position:relative;margin:20px;border:1px solid color-mix(in oklab,var(--metal) 70%,transparent);outline:1px solid color-mix(in oklab,var(--metal) 35%,transparent);outline-offset:6px}
-.spread{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);gap:56px;align-items:start;max-width:1320px;margin:0 auto;padding:64px 56px 72px}
+.spread{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:start;max-width:1320px;margin:0 auto;padding:48px 56px 64px}
 .plate{position:relative;background:color-mix(in oklab,var(--ground) 80%,black);border:1px solid var(--metal);outline:1px solid color-mix(in oklab,var(--metal) 60%,transparent);outline-offset:5px;padding:12px 36px 28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.35)}
-.field{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid color-mix(in oklab,var(--metal) 32%,transparent)}
+.field{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid color-mix(in oklab,var(--metal) 32%,transparent)}
 .field:last-child{border-bottom:0}
 @media (max-width:640px){.plate .field{border-bottom:1px solid color-mix(in oklab,var(--metal) 32%,transparent)}.plate .f-now{border-bottom:0}}
 .fl{font:700 13px/1.2 "Atkinson Hyperlegible Next",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--metal)}
-.f-name{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:end}
+.f-name{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:end}
 h1{margin:0;font:400 clamp(56px,6.2vw,92px)/.95 "Gloock",serif;color:var(--metal);letter-spacing:-.01em;text-shadow:0 1px 0 rgba(0,0,0,.35),0 -1px 0 rgba(255,255,255,.1)}
 .photo{position:relative;margin:4px 0 0;width:150px;transform:rotate(1.4deg);background:#f5f4ee;padding:7px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
-.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.photo .crop{overflow:hidden;aspect-ratio:4/5}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.9);transform-origin:56% 55%}
 .photo::before,.photo::after{content:"";position:absolute;width:26px;height:26px;background:linear-gradient(135deg,var(--ink) 50%,transparent 50%);opacity:.8}
 .photo::before{left:-3px;top:-3px}
 .photo::after{right:-3px;bottom:-3px;transform:rotate(180deg)}
-.claim{margin:0;font:400 clamp(24px,2.2vw,31px)/1.32 "Gloock",serif;color:var(--on);max-width:30ch}
+.claim{margin:0;font:400 clamp(23px,2vw,28px)/1.32 "Gloock",serif;color:var(--on);max-width:30ch}
 .fv{margin:0;color:var(--on2);max-width:56ch}
 .fv strong{color:var(--on)}
 .status{margin:0;font-weight:700;color:var(--on);font-size:20px}
 .status span{display:block;font-weight:400;font-size:17px;color:var(--on2)}
 .trackline{margin:10px 0 0}.trackline a{color:var(--metal);font-weight:700}
-.act{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--metal);color:var(--ground);font-weight:700;text-decoration:none;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 2px 0 rgba(0,0,0,.25)}
+.act{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;background:var(--metal);color:var(--ground);font-weight:700;text-decoration:none;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),0 2px 0 rgba(0,0,0,.25)}
 .btn:hover{filter:brightness(1.12)}
-.copy{min-height:48px;padding:0 16px;background:transparent;color:var(--on);border:1px solid color-mix(in oklab,var(--metal) 70%,transparent);border-radius:2px;font:700 16px "Atkinson Hyperlegible Next",sans-serif;cursor:pointer}
+.btn:focus-visible,.sbar .sb-mail:focus-visible{outline-color:var(--on)}
+.copy{min-height:48px;padding:0 13px;background:transparent;color:var(--on);border:1px solid color-mix(in oklab,var(--metal) 70%,transparent);border-radius:2px;font:700 16px "Atkinson Hyperlegible Next",sans-serif;cursor:pointer}
 .copy:hover{background:color-mix(in oklab,var(--metal) 16%,transparent)}
 .act a:not(.btn){color:var(--on);font-weight:700;padding:12px 0}
 .act a:not(.btn):hover{color:var(--metal)}
@@ -144,6 +146,7 @@ h3{margin:0;font:400 30px/1.15 "Gloock",serif;color:var(--ink)}
 .nums dt{font-size:14px;color:var(--ink2)}.nums dd{margin:0;font:400 38px/1.1 "Gloock",serif;color:var(--ground);font-variant-numeric:tabular-nums}
 .links{display:flex;flex-wrap:wrap;gap:0 22px;margin:14px 0 0;font-weight:700}
 .links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink)}.links a.go{color:var(--ground)}
+#experience .page{padding-top:32px}
 .more{margin:28px 0 0;color:var(--ink2)}.more a{color:var(--ground);font-weight:700}
 ol.ledger.exp>li{padding:24px 0}ol.exp h3{font-size:26px}ol.exp ul{margin:0;padding-left:18px}ol.exp ul li+li{margin-top:4px}
 .tools{margin:28px 0 0;color:var(--ink2)}
@@ -157,6 +160,7 @@ ol.ledger.exp>li{padding:24px 0}ol.exp h3{font-size:26px}ol.exp ul{margin:0;padd
 .back .act{margin-top:18px}
 @media (max-width:1100px){
  .spread{grid-template-columns:1fr;gap:40px;padding:48px 40px 56px}
+ .f-name{align-items:start}
  .contents{max-width:720px}
 }
 @media (max-width:860px){
@@ -167,9 +171,16 @@ ol.ledger.exp>li{padding:24px 0}ol.exp h3{font-size:26px}ol.exp ul{margin:0;padd
 @media (max-width:640px){
  .sbar{padding:0 14px;gap:0 14px}.sbar .sb-name .l{display:none}.sbar .sb-name .s{display:inline}
  .sbar .sb-links{gap:0 14px}.sbar .sb-mail{padding:0 12px}
- .fillet{margin:10px;outline-offset:4px}
+ .fillet{margin:0;border:0;outline:0}
+ .cover .topo.hi,.back .topo.hi{display:none}
+ .plate{outline:0}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}
+ .tabbar{min-width:0;max-width:100%}
+ .tabs button{flex:none}
+ .tabbar{flex-direction:column;align-items:stretch}
+ .tabbar .count{order:-1;margin:0 0 6px}
  .spread{padding:22px 14px 36px;gap:32px}
- .plate{padding:4px 18px 18px;outline-offset:4px}
+ .plate{padding:4px 18px 18px}
  .field{grid-template-columns:1fr;gap:6px;padding:14px 0}
  .f-name{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
  .f-name .fl{display:none}
@@ -184,6 +195,7 @@ ol.ledger.exp>li{padding:24px 0}ol.exp h3{font-size:26px}ol.exp ul{margin:0;padd
  .plate .f-now{order:5}
  .status span{font-size:16px}
 }
+@media (max-width:359px){.sbar .sb-mail{display:none}h1{font-size:42px!important}.photo{width:72px!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
 
@@ -191,9 +203,9 @@ body = f'''<a class="skip" href="#work">Skip to work</a>
 <nav class="sbar" aria-label="Sections" data-spy><a class="sb-name" href="#top" aria-label="Rohan Jain, top of page"><span class="l">Rohan Jain</span><span class="s">RJ</span></a><span class="sb-links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span><a class="sb-mail" href="mailto:{EMAIL}">Email me</a></nav>
 <header class="cover" id="top">{cloth("wv1")}<div class="fillet"><div class="spread">
 <div class="plate">
- <div class="field f-name"><span class="fl" aria-hidden="true"></span><h1>Rohan Jain</h1><figure class="photo"><img src="{PORTRAIT}" alt="Rohan Jain" width="1200" height="1600" decoding="async"></figure></div>
- <div class="field"><span class="fl">Works on</span><p class="claim">{E(TAGLINE)}</p></div>
- <div class="field f-now"><span class="fl">Now</span><p class="fv">{E(SUB)}</p></div>
+ <div class="field f-name"><span class="fl" aria-hidden="true"></span><h1>Rohan Jain</h1><figure class="photo"><div class="crop"><img src="{PORTRAIT}" alt="Rohan Jain" width="1200" height="1600" decoding="async"></div></figure></div>
+ <div class="field"><span class="fl">What I do</span><p class="claim">{E(TAGLINE)}</p></div>
+ <div class="field f-now"><span class="fl">Background</span><p class="fv">{E(SUB)}</p></div>
  <div class="field"><span class="fl">Status</span><div><p class="status">Open to Summer 2027 internships<span>AI engineering, ML and software engineering · MCS, graduating May 2028 · Urbana, IL</span></p><p class="trackline" data-trackline hidden><a href="#work"></a></p></div></div>
  <div class="field"><span class="fl">Contact</span><div class="act"><a class="btn" href="mailto:{EMAIL}">Email me</a>{copy_button()}<a href="{LI}">LinkedIn</a><a href="{GH}">GitHub</a></div></div>
 </div>

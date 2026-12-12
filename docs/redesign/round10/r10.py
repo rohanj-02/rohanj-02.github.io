@@ -11,13 +11,13 @@ EROS = PAPER_ITEM
 # Date order, newest first (critique F7). Each entry says whether its third cell is a
 # result or a status (F3), and which sentence of it leads in display type (F12).
 ENTRIES = [
-    dict(WBV, kind="result", lead=WBV["showed"].split(". ")[0] + ".", rest=WBV["showed"].split(". ", 1)[1]),
-    dict(BINO, kind="result",
-         lead="Before comparing anything, our evaluation code reproduced SAM2-UNeXT's published scores on 45 of 45 dataset and metric pairs.",
+    dict(WBV, role="Built the shared evaluation harness for a six-person team: JudgeBench and RewardBench ingestion, overnight sweeps and a results dashboard.", tested_label="What I tested", kind="result", lead=WBV["showed"].split(". ")[0] + ".", rest=WBV["showed"].split(". ", 1)[1]),
+    dict(BINO, tested_label="What I tested", kind="result",
+         lead="Before trusting any comparison, our evaluation code reproduced SAM2-UNeXT's published scores from its released prediction maps on 45 of 45 dataset and metric pairs.",
          rest="In controlled swaps, DINOv3 beat ViT-L by 0.57 S-measure points on a 0 to 100 scale."),
-    dict(RAIL, name="Railway track forecasting", kind="status", lead="", rest=RAIL["showed"]),
-    dict(EXP, kind="status", lead="", rest=EXP["showed"]),
-    dict(EROS, kind="result", lead=EROS["showed"], rest="",
+    dict(RAIL, name="Railway track forecasting", tested_label="The problem", status_label="Where it stands", kind="status", lead="", rest=RAIL["showed"]),
+    dict(EXP, tested_label="What I built", status_label="How it's checked", kind="status", lead="", rest=EXP["showed"]),
+    dict(EROS, tested_label="What we built", kind="result", lead=EROS["showed"], rest="",
          tested="Privacy policies bury the details people care about. We built PD-Sum, a dataset of labelled privacy entities, and steered summaries toward those entities with PPO."),
 ]
 
@@ -134,19 +134,20 @@ JS10 = """<script>
     document.querySelectorAll('[data-tracks]').forEach(function(item){var show=t==='all'||item.dataset.tracks.split(' ').indexOf(t)!==-1;item.hidden=!show;var k=item.dataset.key;if(k&&!seen[k]){seen[k]=1;total++;if(show)n++}});
     document.querySelectorAll('[data-count]').forEach(function(c){c.textContent=t==='all'?'Showing all '+total+' projects':'Showing '+n+' of '+total+' projects: '+LABEL[t]});
     document.querySelectorAll('[data-reset]').forEach(function(r){r.hidden=(t==='all')});
-    document.querySelectorAll('[data-trackline]').forEach(function(el){el.hidden=(t==='all');var a=el.querySelector('a');if(a)a.textContent='Showing '+LABEL[t]+' work first: '+n+' of '+total+' projects'});
+    document.querySelectorAll('[data-trackline]').forEach(function(el){el.hidden=(t==='all');var a=el.querySelector('a');if(a)a.textContent='Showing '+n+' '+LABEL[t]+' projects of '+total+'. Jump to them'});
     return t;
   }
   function fromHash(){var m=location.hash.match(/track=([\\w-]+)/);apply(m?m[1]:'all')}
   groups.forEach(function(group){group.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var t=apply(b.dataset.track);history.replaceState(null,'',t==='all'?location.pathname+location.search:'#track='+t)})})});
   document.querySelectorAll('[data-reset]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();apply('all');history.replaceState(null,'',location.pathname+location.search);var b=document.querySelector('[data-filter] button[data-track=all]');if(b)b.focus()})});
-  window.addEventListener('hashchange',fromHash);
+  window.addEventListener('hashchange',function(){if(/track=/.test(location.hash))fromHash()});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||/track=/.test(id))return;var el=document.getElementById(id);if(!el)return;if(el.hidden||el.closest('[hidden]')){e.preventDefault();apply('all');history.replaceState(null,'',location.pathname+location.search);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});var h=el.querySelector('h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}});
   if(/track=/.test(location.hash))fromHash();
-  document.querySelectorAll('[data-copy]').forEach(function(b){var s=b.querySelector('span'),orig=s.textContent;b.addEventListener('click',function(){var done=function(){s.textContent='Copied';setTimeout(function(){s.textContent=orig},2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(b.dataset.copy).then(done,function(){s.textContent=b.dataset.copy})}else{s.textContent=b.dataset.copy}})});
+  document.querySelectorAll('[data-copy]').forEach(function(b){var s=b.querySelector('span'),orig=s.textContent;b.addEventListener('click',function(){var live=document.getElementById('live');var done=function(){s.textContent='Copied';if(live)live.textContent='Address copied';setTimeout(function(){s.textContent=orig},2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(b.dataset.copy).then(done,function(){s.textContent=b.dataset.copy;if(live)live.textContent='Copy failed. The address is '+b.dataset.copy})}else{s.textContent=b.dataset.copy}})});
   var spy=document.querySelectorAll('[data-spy] a[href^="#"]');
   if(spy.length&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){spy.forEach(function(a){a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
-    spy.forEach(function(a){var h=a.getAttribute('href');if(h.length>1){var s=document.querySelector(h);if(s)io.observe(s)}});
+    spy.forEach(function(a){var h=a.getAttribute('href');if(h.length>1&&h!=='#top'){var s=document.querySelector(h);if(s)io.observe(s)}});
   }
 })();
 </script>"""
@@ -167,3 +168,5 @@ def filter_buttons(listid, cls, counts=True):
         c = f' <span class="n">{tcount(k)}</span>' if counts else ""
         b += f'<button type="button" data-track="{k}" aria-pressed="{str(k=="all").lower()}">{v}{c}</button>'
     return f'<div class="{cls}" role="group" aria-label="Show projects for one track" data-filter="{listid}">{b}</div>'
+
+TOOLS = "Python, PyTorch, Hugging Face, React and Java."  # TypeScript dropped: not in any source
