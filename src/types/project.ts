@@ -9,10 +9,12 @@ export const TRACK_LABELS: Record<Track, string> = {
 export type MediaMeta = {
 	/** Descriptive alt text for images, or fallback label for videos. */
 	alt?: string;
+	/** Static first-frame poster image path for animated GIFs when paused. */
+	poster?: string;
 	/** Accessible aria-label for video elements. */
 	label?: string;
-	/** Collapsible text transcript or visual description for video slides. */
-	transcript?: string;
+	/** Collapsible visual description for video slides. */
+	description?: string;
 };
 
 export type Project = {

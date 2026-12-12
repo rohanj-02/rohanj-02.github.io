@@ -20,11 +20,13 @@ interface Props {
 
 function AnimatedGif({
 	filePath,
+	poster,
 	alt,
 	className,
 	mediaProps,
 }: {
 	filePath: string;
+	poster?: string;
 	alt: string;
 	className: string;
 	mediaProps: MotionProps;
@@ -39,6 +41,7 @@ function AnimatedGif({
 	const frameCaptured = capturedSrc === filePath;
 
 	const captureFirstFrame = useCallback(() => {
+		if (poster) return;
 		const img = imgRef.current;
 		const canvas = canvasRef.current;
 		if (!img || !canvas || img.naturalWidth === 0 || img.naturalHeight === 0) {
@@ -51,49 +54,54 @@ function AnimatedGif({
 			ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 			setCapturedSrc(filePath);
 		}
-	}, [filePath]);
+	}, [filePath, poster]);
 
 	useEffect(() => {
+		if (poster) return;
 		const img = imgRef.current;
 		if (!img || !img.complete || img.naturalWidth === 0) return;
 		const id = window.requestAnimationFrame(captureFirstFrame);
 		return () => window.cancelAnimationFrame(id);
-	}, [captureFirstFrame]);
+	}, [captureFirstFrame, poster]);
 
-	const showStaticCanvas = isPaused && frameCaptured;
+	const showStaticCanvas = !poster && isPaused && frameCaptured;
 
 	return (
 		<motion.div
 			{...mediaProps}
 			className="relative w-full min-h-64 h-full flex items-center justify-center"
 		>
-			<img
-				ref={imgRef}
-				src={filePath}
-				alt={showStaticCanvas ? '' : alt}
-				aria-hidden={showStaticCanvas || undefined}
-				loading="lazy"
-				onLoad={captureFirstFrame}
-				className={
-					showStaticCanvas
-						? 'sr-only'
-						: isPaused
-							? `${className} opacity-0`
-							: className
-				}
-			/>
-			<canvas
-				ref={canvasRef}
-				role={showStaticCanvas ? 'img' : undefined}
-				aria-label={showStaticCanvas ? alt : undefined}
-				aria-hidden={!showStaticCanvas || undefined}
-				className={showStaticCanvas ? className : 'hidden'}
-			/>
+			{poster ? (
+				<img
+					src={isPaused ? poster : filePath}
+					alt={alt}
+					loading="lazy"
+					className={className}
+				/>
+			) : (
+				<>
+					{!showStaticCanvas && (
+						<img
+							ref={imgRef}
+							src={filePath}
+							alt={alt}
+							loading="lazy"
+							onLoad={captureFirstFrame}
+							className={isPaused ? `${className} opacity-0` : className}
+						/>
+					)}
+					<canvas
+						ref={canvasRef}
+						role={showStaticCanvas ? 'img' : undefined}
+						aria-label={showStaticCanvas ? alt : undefined}
+						aria-hidden={!showStaticCanvas || undefined}
+						className={showStaticCanvas ? className : 'hidden'}
+					/>
+				</>
+			)}
 			<button
 				type="button"
 				onClick={() => setUserPaused(!isPaused)}
-				aria-pressed={isPaused}
-				aria-label={isPaused ? 'Play animation' : 'Pause animation'}
 				className="absolute bottom-3 left-3 z-10 rounded-md bg-secondary/90 text-primary px-3 py-1.5 text-xs font-semibold shadow-md hover:bg-secondary cursor-pointer"
 			>
 				{isPaused ? 'Play animation' : 'Pause animation'}
@@ -122,6 +130,7 @@ export default function MediaObject({
 			{isGifPath(filePath) ? (
 				<AnimatedGif
 					filePath={filePath}
+					poster={meta?.poster}
 					alt={alt}
 					className={className}
 					mediaProps={mediaProps}
@@ -144,13 +153,13 @@ export default function MediaObject({
 						preload="metadata"
 						className={`${className} flex-1 min-h-0`}
 					/>
-					{meta?.transcript && (
+					{meta?.description && (
 						<details className="mt-3 rounded-md border border-secondary/20 bg-primary text-secondary text-sm">
 							<summary className="cursor-pointer select-none px-4 py-2.5 font-semibold hover:bg-hoverCol rounded-md">
-								Video transcript &amp; description
+								Video description
 							</summary>
 							<div className="px-4 pb-3 pt-1 max-h-40 overflow-y-auto leading-relaxed border-t border-secondary/10">
-								{meta.transcript}
+								{meta.description}
 							</div>
 						</details>
 					)}

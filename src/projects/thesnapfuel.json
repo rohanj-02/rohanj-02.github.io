@@ -13,10 +13,12 @@
 	],
 	"mediaMeta": {
 		"/images/TheSnapFuel/LandingAnimation.gif": {
-			"alt": "The Snap Fuel landing animation"
+			"alt": "The Snap Fuel landing animation",
+			"poster": "/images/TheSnapFuel/LandingAnimation-poster.webp"
 		},
 		"/images/TheSnapFuel/HowItWorksAnimation.gif": {
-			"alt": "The Snap Fuel how it works animation"
+			"alt": "The Snap Fuel how it works animation",
+			"poster": "/images/TheSnapFuel/HowItWorksAnimation-poster.webp"
 		},
 		"/images/TheSnapFuel/SnapFuel1.jpg": {
 			"alt": "The Snap Fuel Next.js web application screenshot 1"

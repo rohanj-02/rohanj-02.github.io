@@ -28,11 +28,11 @@
 		},
 		"/images/ColorSwitch/NormalGameplay.webm": {
 			"label": "Color Switch normal gameplay video",
-			"transcript": "Silent gameplay recording of Color Switch, a Java and JavaFX clone of Color Switch built for an Advanced Programming course."
+			"description": "Gameplay recording of the Color Switch JavaFX clone. Starts on the title screen (New Game, Load Game, Exit Game), moves into active play navigating a colored ball through rotating geometric obstacles (diamond, ring, and triangle) while collecting stars toward the top-right score counter, opens the PAUSE overlay with resume, restart, save, and exit buttons, and returns to the title screen."
 		},
 		"/images/ColorSwitch/BonusGameplay.webm": {
 			"label": "Color Switch bonus gameplay video",
-			"transcript": "Silent bonus gameplay recording of Color Switch, a Java and JavaFX clone of Color Switch built for an Advanced Programming course."
+			"description": "Gameplay recording of the Color Switch JavaFX clone showing the colored ball moving through rotating multi-color rings and obstacles while collecting stars and color-switch orbs, ending on the CONTINUE? overlay with a 10-second countdown, star cost, restart, and exit options."
 		}
 	},
 	"github": "https://github.com/rohanj-02/ColorSwitch",
