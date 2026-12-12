@@ -2,108 +2,115 @@
 name: Rohan Jain
 description: Portfolio of an AI/ML engineer who tests whether systems still work on real data.
 colors:
-  paddock-green: "#04392d"
-  paddock-green-lifted: "#0b4a3b"
-  contour-green: "#155c4a"
-  brass: "#d9c287"
-  tarnished-brass: "#716f50"
-  field-paper: "#eceee4"
-  field-paper-deep: "#dfe4d6"
-  grid-line: "#cad1bd"
-  ledger-ink: "#10201a"
-  pencil: "#43544b"
-  chalk: "#f4f2e8"
-  sage-mist: "#b9ccc1"
+  midnight: '#1a2331'
+  midnight-lifted: '#222d3f'
+  midnight-slate: '#33425c'
+  crimson: '#d23047'
+  crimson-light: '#ff7385'
+  off-white: '#fcfbfb'
+  contour-slate: '#56688a'
+  paddock-green: '#04392d'
+  paddock-green-lifted: '#0b4a3b'
+  contour-green: '#155c4a'
+  brass: '#d9c287'
+  tarnished-brass: '#716f50'
+  field-paper: '#eceee4'
+  field-paper-deep: '#dfe4d6'
+  grid-line: '#cad1bd'
+  ledger-ink: '#10201a'
+  pencil: '#43544b'
+  chalk: '#f4f2e8'
+  sage-mist: '#b9ccc1'
 typography:
   display:
-    fontFamily: "Besley, Georgia, serif"
-    fontSize: "clamp(38px, 4.3vw, 60px)"
+    fontFamily: 'Besley, Georgia, serif'
+    fontSize: 'clamp(38px, 4.3vw, 60px)'
     fontWeight: 400
     lineHeight: 1.1
-    letterSpacing: "-0.02em"
+    letterSpacing: '-0.02em'
   headline:
-    fontFamily: "Besley, Georgia, serif"
-    fontSize: "clamp(38px, 4.2vw, 56px)"
+    fontFamily: 'Besley, Georgia, serif'
+    fontSize: 'clamp(38px, 4.2vw, 56px)'
     fontWeight: 400
     lineHeight: 1.05
-    letterSpacing: "-0.01em"
+    letterSpacing: '-0.01em'
   result:
-    fontFamily: "Besley, Georgia, serif"
-    fontSize: "26px"
+    fontFamily: 'Besley, Georgia, serif'
+    fontSize: '26px'
     fontWeight: 400
     lineHeight: 1.3
   figure:
-    fontFamily: "Besley, Georgia, serif"
-    fontSize: "40px"
+    fontFamily: 'Besley, Georgia, serif'
+    fontSize: '40px'
     fontWeight: 400
     lineHeight: 1.1
-    fontFeature: "\"tnum\" 1"
+    fontFeature: '"tnum" 1'
   title:
-    fontFamily: "Libre Franklin, system-ui, sans-serif"
-    fontSize: "21px"
+    fontFamily: 'Libre Franklin, system-ui, sans-serif'
+    fontSize: '21px'
     fontWeight: 600
     lineHeight: 1.25
   body:
-    fontFamily: "Libre Franklin, system-ui, sans-serif"
-    fontSize: "18px"
+    fontFamily: 'Libre Franklin, system-ui, sans-serif'
+    fontSize: '18px'
     fontWeight: 400
     lineHeight: 1.6
   body-small:
-    fontFamily: "Libre Franklin, system-ui, sans-serif"
-    fontSize: "16px"
+    fontFamily: 'Libre Franklin, system-ui, sans-serif'
+    fontSize: '16px'
     fontWeight: 400
     lineHeight: 1.6
   date:
-    fontFamily: "Libre Franklin, system-ui, sans-serif"
-    fontSize: "14px"
+    fontFamily: 'Libre Franklin, system-ui, sans-serif'
+    fontSize: '14px'
     fontWeight: 400
     lineHeight: 1.45
-    fontFeature: "\"tnum\" 1"
+    fontFeature: '"tnum" 1'
   label:
-    fontFamily: "Libre Franklin, system-ui, sans-serif"
-    fontSize: "15px"
+    fontFamily: 'Libre Franklin, system-ui, sans-serif'
+    fontSize: '15px'
     fontWeight: 600
     lineHeight: 1.6
-    letterSpacing: "0.04em"
+    letterSpacing: '0.04em'
   caption:
-    fontFamily: "Libre Franklin, system-ui, sans-serif"
-    fontSize: "13px"
+    fontFamily: 'Libre Franklin, system-ui, sans-serif'
+    fontSize: '13px'
     fontWeight: 400
     lineHeight: 1.4
 rounded:
-  sm: "4px"
-  tab: "6px 6px 0 0"
+  sm: '4px'
+  tab: '6px 6px 0 0'
 spacing:
-  xs: "8px"
-  sm: "14px"
-  md: "24px"
-  lg: "32px"
-  xl: "56px"
-  xxl: "88px"
+  xs: '8px'
+  sm: '14px'
+  md: '24px'
+  lg: '32px'
+  xl: '56px'
+  xxl: '88px'
 components:
   button-primary:
-    backgroundColor: "{colors.brass}"
-    textColor: "{colors.paddock-green}"
-    typography: "{typography.body}"
-    rounded: "{rounded.sm}"
-    padding: "0 24px"
-    height: "50px"
+    backgroundColor: '{colors.brass}'
+    textColor: '{colors.paddock-green}'
+    typography: '{typography.body}'
+    rounded: '{rounded.sm}'
+    padding: '0 24px'
+    height: '50px'
   tab:
-    backgroundColor: "{colors.field-paper}"
-    textColor: "{colors.ledger-ink}"
-    rounded: "{rounded.tab}"
-    padding: "0 16px"
-    height: "46px"
+    backgroundColor: '{colors.field-paper}'
+    textColor: '{colors.ledger-ink}'
+    rounded: '{rounded.tab}'
+    padding: '0 16px'
+    height: '46px'
   tab-hover:
-    backgroundColor: "{colors.field-paper-deep}"
+    backgroundColor: '{colors.field-paper-deep}'
   tab-active:
-    backgroundColor: "{colors.paddock-green}"
-    textColor: "{colors.chalk}"
+    backgroundColor: '{colors.paddock-green}'
+    textColor: '{colors.chalk}'
   nav-link:
-    textColor: "{colors.sage-mist}"
-    padding: "12px 0"
+    textColor: '{colors.sage-mist}'
+    padding: '12px 0'
   nav-link-active:
-    textColor: "{colors.chalk}"
+    textColor: '{colors.chalk}'
 ---
 
 # Design System: Rohan Jain
@@ -119,6 +126,7 @@ Two materials carry the whole system. Paddock Green is the cover: the opening sc
 Confirmed rejections: templated heroes that fill the screen with claims and no evidence; gimmicks that upstage the work; layouts that get hard on a phone; anything that reads bland or "no taste"; monospace worn as a developer costume; the overused AI-site faces (Inter, Geist, Space Grotesk, Fraunces and the like).
 
 **Key Characteristics:**
+
 - A green cover over a gridded paper ledger, joined by a shared Brass accent.
 - One serif result line per project, always the loudest thing in its row.
 - Contour lines as quiet landscape, and once as the frame around the portrait.
@@ -127,18 +135,35 @@ Confirmed rejections: templated heroes that fill the screen with claims and no e
 
 ## Colors
 
+### Default theme: Midnight (round 15)
+
+Rohan's own colours from the original site: midnight navy with a crimson accent over off-white paper. Midnight is now the default theme; the green themes below stay available and every role keeps its name.
+
+- **Midnight** (#1a2331): the cover (`--ground`) and the ink on paper. **Midnight Lifted** (#222d3f) and **Midnight Slate** (#33425c) are the second and third layers.
+- **Crimson** (#d23047): the accent (`--metal`). Filled button with white text (4.9:1), the name in "Hello, I am Rohan Jain!", the availability dot, nav underline, section rules and the EROS figures on paper (4.9:1 on Off-white).
+- **Crimson Light** (#ff7385): crimson text on navy (`--metal-text`, 5.7:1), because plain crimson is only 3.2:1 there: the "Latest finding" label, link hovers, the contact headline and focus rings on dark.
+- **Off-white** (#fcfbfb) paper with #eff1f4 fills and #d5dae2 grid lines. With `--tint: 0%` the paper is not tinted toward the accent.
+- **Contour Slate** (#56688a): the contour lines (`--topo`), so they stay quiet instead of turning red.
+
+The RJ monogram from the original site sits in the top bar. The portrait is the blob cutout without contour rings.
+
+### Green themes
+
 Deep motor-racing green with brass fittings, over warm surveyor's paper.
 
 ### Primary
+
 - **Paddock Green** (#04392d): the cover colour. Top bar, opening screen (top of its gradient), footer, the selected tab, and the result lines on paper.
 - **Paddock Green Lifted** (#0b4a3b): the second green layer. Bottom of the opening-screen gradient and the whole contact band, so the cover has depth without shadows.
 - **Contour Green** (#155c4a): the third layer, used only for small track glyphs on paper.
 
 ### Secondary
+
 - **Brass** (#d9c287): the accent on green. The primary button, the availability dot, the "Latest finding" label, the active nav underline, the contour rings around the portrait, the contact headline and focus rings on dark.
 - **Tarnished Brass** (#716f50): Brass darkened toward Ledger Ink so it can live on paper. Section double rules and large figures (40px EROS numbers). It is 4.4:1 on Field Paper, so it is for large text and lines only.
 
 ### Neutral
+
 - **Field Paper** (#eceee4): the body background, Paddock paper tinted about 10% toward Brass so it reads as the same object as the cover.
 - **Field Paper Deep** (#dfe4d6): tab hover and quiet fills on paper.
 - **Grid Line** (#cad1bd): the 32px grid on paper, drawn at 50% strength.
@@ -148,9 +173,10 @@ Deep motor-racing green with brass fittings, over warm surveyor's paper.
 - **Sage Mist** (#b9ccc1): secondary text on green (7.7:1 on Paddock Green).
 
 ### Named Rules
+
 **The Brass Is Hardware Rule.** Brass appears as lines, one button, one dot and numbers, never as body text on paper and never as a fill bigger than a button.
 
-**The One Theme Block Rule.** Each theme defines only `--ground --g2 --g3 --metal --paper --paper2 --ink --ink2 --line --on --on2`. Field Paper, Field Paper Deep, Grid Line and Tarnished Brass are derived from them (`color-mix(in oklab, var(--paper) 90%, var(--metal))`, `color-mix(in oklab, var(--paper2) 86%, var(--metal))`, `color-mix(in oklab, var(--line) 80%, var(--metal))`, `color-mix(in oklab, var(--metal) 52%, var(--ink))`), so swapping the green never needs a second edit. Paddock Green (racing) ships as the default; the brewster, jade and highland themes are kept as alternatives.
+**The One Theme Block Rule.** Each theme defines only `--ground --g2 --g3 --metal --paper --paper2 --ink --ink2 --line --on --on2`. Field Paper, Field Paper Deep, Grid Line and Tarnished Brass are derived from them (`color-mix(in oklab, var(--paper) 90%, var(--metal))`, `color-mix(in oklab, var(--paper2) 86%, var(--metal))`, `color-mix(in oklab, var(--line) 80%, var(--metal))`, `color-mix(in oklab, var(--metal) 52%, var(--ink))`), so swapping the green never needs a second edit. A theme whose accent is darker than its ground (Midnight) also sets four optional roles: `--metal-text` for accent text on dark, `--on-metal` for text on an accent fill, `--topo` for the contour lines and `--tint` for how much the accent tints the paper (default 10%). Midnight ships as the default; racing, brewster, jade and highland are kept as alternatives.
 
 ## Typography
 
@@ -158,6 +184,7 @@ Deep motor-racing green with brass fittings, over warm surveyor's paper.
 **Body Font:** Libre Franklin (fallback system-ui, sans-serif). Franklin Gothic's plain, civic voice for everything that isn't a finding, with tabular figures for dates.
 
 ### Hierarchy
+
 - **Display** (400, clamp(38px, 4.3vw, 60px), 1.1, -0.02em, max 21ch): the one opening statement.
 - **Headline** (400, clamp(38px, 4.2vw, 56px), 1.05, -0.01em): section heads ("Work, and what it showed", "Experience", the contact question).
 - **Result** (400, 26px, 1.3, max 32ch, Paddock Green): what a project showed. One sentence, the loudest line in its row.
@@ -169,6 +196,7 @@ Deep motor-racing green with brass fittings, over warm surveyor's paper.
 - **Caption** (400, 13px, 1.4): figure captions; the smallest text on the page.
 
 ### Named Rules
+
 **The Serif Means Found Rule.** Besley sets headlines, results and figures, nothing else. If a line is not a finding or a heading, it is Libre Franklin.
 
 **The No Costume Rule.** No monospace anywhere. Dates and numbers line up with tabular figures, not a code font.
@@ -186,6 +214,7 @@ Flat. Depth comes from tonal layers: Paddock Green for the bar, a vertical gradi
 **Shadow Vocabulary:** none. The only floating element is the mockup theme switcher, which does not ship.
 
 ### Named Rules
+
 **The Flat Ledger Rule.** No box-shadow, glow or blur on anything that ships. If something needs to stand out, give it a different green or a Brass line.
 
 ## Shapes
@@ -197,29 +226,37 @@ The one organic shape is the portrait: an irregular eight-point blob (SVG `clipP
 ## Components
 
 ### Buttons
+
 Solid, quiet and singular: one per screen.
+
 - **Primary** ("Email me"): Brass fill, Paddock Green text, 600 weight, 50px tall, 24px side padding, 4px radius. Hover brightens about 8%. Focus ring: 2px Brass on green.
 - **Secondary actions** (LinkedIn, GitHub, Résumé (PDF)) are underlined text links in Chalk with 12px vertical padding for a 44px+ target; hover turns them Brass.
 - **Copy address** (contact band): outlined in Chalk at low strength, 50px tall; announces "Address copied" to screen readers.
 
 ### Filter tabs
+
 Folder tabs for tracks (All work, AI engineering, NLP, Robotics and vision). 46px tall, 1px Ledger Ink border with a 3px bottom edge, Field Paper fill. Hover: Field Paper Deep. Selected: Paddock Green fill, Chalk text, Brass bottom edge and Brass glyph. A polite live line under them says "Showing n of total projects".
 
 ### Navigation
+
 A sticky 68px Paddock Green bar (60px on phones) with the name on the left and Work / Experience / Contact on the right in Sage Mist; the current section is Chalk with a 1px Brass underline (scroll-spy). Brass hairline below.
 
 ### Ledger row (signature component)
+
 When | What I did | What it showed. The When column has the date (600, Ledger Ink), place, and track glyphs in Contour Green. The middle column has the title, a plain description and "My part: …" in Pencil at 16px. The right column leads with one Result line in Besley, then supporting text, an optional method diagram drawn in Paddock Green line art with a caption, and links ("Read the write-up →", "Code ↗") at 44px tall. Rows without a result yet say "Where it stands" instead.
 
 ### Blob portrait (signature component)
+
 The portrait clipped to the blob with four Brass contour rings, placed right of the opening statement. Its alt text is the name; on phones the avatar version beside the name uses empty alt.
 
 ### Contact band
+
 Paddock Green Lifted, a Brass hairline on top, a Besley headline in Brass ("Hiring for Summer 2027?"), the email address in Besley as a link, then Copy address, LinkedIn, GitHub and Résumé (PDF).
 
 ## Do's and Don'ts
 
 ### Do:
+
 - **Do** keep exactly one Besley result line per project and make it the loudest text in the row (26px, Paddock Green).
 - **Do** take every colour from the theme block and the four derived mixes; change the green by editing one theme, nothing else.
 - **Do** keep Brass to lines, the one primary button, the availability dot, numbers and the contact headline.
@@ -229,6 +266,7 @@ Paddock Green Lifted, a Brass hairline on top, a Besley headline in Brass ("Hiri
 - **Do** keep the blob shape for the portrait and its phone avatar only.
 
 ### Don't:
+
 - **Don't** use monospace, or any of Inter, Roboto, Geist, Space Grotesk, Fraunces, Instrument Sans or Plus Jakarta Sans.
 - **Don't** add drop shadows, glows, gradients on text, or a radial spotlight behind the portrait.
 - **Don't** set Brass (#d9c287) as text on Field Paper; use Tarnished Brass (#716f50) at 24px or larger.

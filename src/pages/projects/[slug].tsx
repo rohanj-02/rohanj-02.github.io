@@ -127,7 +127,7 @@ export default function Project({
 		const isNearBottom = () =>
 			window.scrollY > 0 &&
 			window.innerHeight + window.scrollY >=
-				document.documentElement.scrollHeight - 48;
+				document.documentElement.scrollHeight - 20;
 
 		const io = new IntersectionObserver(
 			entries => {

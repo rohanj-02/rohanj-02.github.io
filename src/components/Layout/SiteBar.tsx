@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -5,7 +6,7 @@ import { profile } from '@/data/site';
 
 const SECTION_IDS = ['work', 'experience', 'contact'] as const;
 
-/** Sticky green bar. On the home page it highlights the section in view. */
+/** Sticky top bar with the RJ monogram. On the home page it highlights the section in view. */
 export default function SiteBar() {
 	const { pathname } = useRouter();
 	const isHome = pathname === '/';
@@ -25,7 +26,19 @@ export default function SiteBar() {
 			const el = document.getElementById(id);
 			if (el) io.observe(el);
 		});
-		return () => io.disconnect();
+		// The contact band is short, so it never reaches the observer's band: mark it at the bottom.
+		const atBottom = () => {
+			if (
+				window.innerHeight + window.scrollY >=
+				document.documentElement.scrollHeight - 4
+			)
+				setCurrent('contact');
+		};
+		window.addEventListener('scroll', atBottom, { passive: true });
+		return () => {
+			io.disconnect();
+			window.removeEventListener('scroll', atBottom);
+		};
 	}, [isHome]);
 
 	const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
@@ -49,6 +62,15 @@ export default function SiteBar() {
 							href={isHome ? '#top' : '/'}
 							aria-label={`${profile.name}, home`}
 						>
+							<Image
+								className="rj"
+								src="/images/rj-logo.svg"
+								alt=""
+								width={34}
+								height={34}
+								unoptimized
+								priority
+							/>
 							<strong>{profile.name}</strong>
 						</Link>
 						<span className="r">

@@ -4,6 +4,8 @@
 import { Track } from '@/types/project';
 
 export const hero = {
+	// The greeting from the original site; the name follows in the accent colour.
+	greeting: 'Hello, I am',
 	credential: 'MCS at UIUC · 3 years at Goldman Sachs',
 	findingLabel: 'Latest finding',
 	finding:

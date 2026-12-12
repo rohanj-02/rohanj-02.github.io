@@ -1,13 +1,12 @@
 import Image from 'next/image';
 import { hero } from '@/data/home';
 import { profile, socials, hasResume, RESUME_PATH } from '@/data/site';
-import { BLOB_PATH, RINGS, TOPO_INNER, TOPO_VIEWBOX } from './art';
-import { TrackFilter, filterLabel, countFor, TOTAL } from './tracks';
+import { BLOB_PATH, TOPO_INNER, TOPO_VIEWBOX } from './art';
 
 const linkedin = socials.find(s => s.kind === 'linkedin');
 const github = socials.find(s => s.kind === 'github');
 
-export default function Hero({ track }: { track: TrackFilter }) {
+export default function Hero() {
 	return (
 		<header className="hero dark" id="top">
 			<svg
@@ -38,12 +37,12 @@ export default function Hero({ track }: { track: TrackFilter }) {
 							height={480}
 							priority
 						/>
-						<div>
-							<p className="n">{profile.name}</p>
-							<p className="s">{hero.credential}</p>
-						</div>
 					</div>
-					<h1>{profile.tagline}</h1>
+					<h1 className="hello">
+						{hero.greeting} <span>{profile.name}!</span>
+					</h1>
+					<p className="cred">{hero.credential}</p>
+					<p className="lead">{profile.tagline}</p>
 					<p className="proof">
 						<b>{hero.findingLabel}</b>
 						{hero.finding}{' '}
@@ -58,30 +57,8 @@ export default function Hero({ track }: { track: TrackFilter }) {
 						{hasResume && <a href={RESUME_PATH}>Résumé (PDF)</a>}
 						<p className="avail">{hero.availability}</p>
 					</div>
-					{track !== 'all' && (
-						<p className="trackline">
-							<a href="#work">
-								{`Showing ${countFor(track)} ${filterLabel(track)} projects of ${TOTAL}. Jump to them`}
-							</a>
-						</p>
-					)}
 				</div>
 				<figure className="portrait">
-					<svg
-						className="rings"
-						viewBox="-0.25 -0.25 1.5 1.5"
-						aria-hidden="true"
-						preserveAspectRatio="none"
-					>
-						{RINGS.map(r => (
-							<path
-								key={r.opacity}
-								d={r.d}
-								vectorEffect="non-scaling-stroke"
-								style={{ opacity: r.opacity }}
-							/>
-						))}
-					</svg>
 					<Image
 						src="/images/rohan-portrait-crop.jpg"
 						alt={profile.name}
