@@ -63,7 +63,7 @@ const nextConfig = {
 			},
 			{
 				source: '/images/:path*',
-				headers: staticAssetCacheHeader,
+				headers: mutableAssetCacheHeader,
 			},
 			{
 				source: '/docs/:path*',
