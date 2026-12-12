@@ -8,4 +8,6 @@ Not part of the live site. Main is untouched; nothing here is merged.
 - `generators/*.py`: the Python that writes the boards. `jcommon.py` holds the shared content and filter logic.
 - Photos: `public/images/rohan-portrait.jpg` (1200x1600) and `public/images/rohan-wide.jpg` (1500x1000). Alt text: "Rohan Jain in the Scottish Highlands".
 
+- `round9/`: N1 field book, N2 summit, N3 map sheet, with scores, colour themes and screenshots. See round9/README.md.
+
 Rohan picks a board before any redesign code is written.
