@@ -15,7 +15,6 @@ import JsonLd from '@/components/SEO/JsonLd';
 import { visible } from '@/lib/placeholder';
 import { truncateMetaDescription } from '@/lib/seo';
 import { buildProjectDetailJsonLd } from '@/lib/schema';
-import { hasResume, profile, RESUME_PATH } from '@/data/site';
 
 export const getStaticPaths: GetStaticPaths = async () => ({
 	paths: getAllProjectSlugs(),
@@ -73,7 +72,10 @@ export default function Project({
 				<nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
 					<ol className="flex flex-wrap items-center gap-2">
 						<li>
-							<Link href="/" className="hover:text-accent hover:underline">
+							<Link
+								href="/"
+								className="inline-flex items-center min-h-[44px] hover:text-accent hover:underline"
+							>
 								Home
 							</Link>
 						</li>
@@ -81,7 +83,7 @@ export default function Project({
 						<li>
 							<Link
 								href="/projects"
-								className="hover:text-accent hover:underline"
+								className="inline-flex items-center min-h-[44px] hover:text-accent hover:underline"
 							>
 								Projects
 							</Link>
@@ -160,7 +162,7 @@ export default function Project({
 						aria-labelledby="related-projects-heading"
 						className="mt-16 pt-10 border-t border-current/15"
 					>
-						<div className="flex flex-wrap items-baseline justify-between gap-4 mb-5">
+						<div className="flex flex-wrap items-center justify-between gap-4 mb-5">
 							<h2
 								id="related-projects-heading"
 								className="text-xl font-semibold text-secondary"
@@ -169,7 +171,7 @@ export default function Project({
 							</h2>
 							<Link
 								href="/projects"
-								className="text-sm font-medium text-accent hover:underline"
+								className="inline-flex items-center min-h-[44px] text-sm font-medium text-accent hover:underline"
 							>
 								View all projects &rarr;
 							</Link>
@@ -192,43 +194,6 @@ export default function Project({
 						</div>
 					</section>
 				)}
-
-				<aside
-					aria-labelledby="project-cta-heading"
-					className="mt-12 rounded-lg border border-current/15 bg-hoverCol p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
-				>
-					<div>
-						<h2
-							id="project-cta-heading"
-							className="text-lg font-semibold text-secondary"
-						>
-							Interested in working together?
-						</h2>
-						<p className="text-sm text-muted mt-1">{profile.seeking}</p>
-					</div>
-					<div className="flex flex-wrap items-center gap-3 shrink-0 text-sm font-medium">
-						<Link
-							href="/#contact"
-							className="inline-flex items-center rounded-md bg-accent-fill px-4 py-2 text-primary hover:opacity-90 transition"
-						>
-							Get in touch
-						</Link>
-						<a
-							href={`mailto:${profile.email}`}
-							className="text-accent hover:underline px-2 py-1"
-						>
-							Email me
-						</a>
-						{hasResume && (
-							<a
-								href={RESUME_PATH}
-								className="text-accent hover:underline px-2 py-1"
-							>
-								Résumé (PDF)
-							</a>
-						)}
-					</div>
-				</aside>
 			</article>
 		</>
 	);

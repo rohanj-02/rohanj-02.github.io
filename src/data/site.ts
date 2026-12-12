@@ -1,4 +1,5 @@
 // Single source of truth for profile copy, links and dates used across the site.
+// Also read at build time by scripts/llms.mjs to generate public/llms.txt.
 // Anything marked TODO is a fact that still needs to be filled in.
 
 export const SITE_URL = 'https://rohan-jain.com';

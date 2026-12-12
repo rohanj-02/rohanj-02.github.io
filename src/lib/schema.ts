@@ -35,14 +35,23 @@ function buildPersonNode(): Record<string, unknown> {
 	const goldman = experience.find(e => e.org.includes('Goldman Sachs'));
 	const railtec = experience.find(e => e.org.includes('RailTEC'));
 
-	const alumniOf: Record<string, unknown>[] = [];
+	const affiliation: Record<string, unknown>[] = [];
 	if (uiuc) {
-		alumniOf.push({
+		affiliation.push({
 			'@type': 'CollegeOrUniversity',
 			name: uiuc.org,
 			...(uiuc.orgUrl ? { url: uiuc.orgUrl } : {}),
 		});
 	}
+	if (railtec) {
+		affiliation.push({
+			'@type': 'Organization',
+			name: railtec.org,
+			...(railtec.orgUrl ? { url: railtec.orgUrl } : {}),
+		});
+	}
+
+	const alumniOf: Record<string, unknown>[] = [];
 	if (iiitd) {
 		alumniOf.push({
 			'@type': 'CollegeOrUniversity',
@@ -73,15 +82,8 @@ function buildPersonNode(): Record<string, unknown> {
 			addressRegion: 'IL',
 			addressCountry: 'US',
 		},
-		...(railtec
-			? {
-					worksFor: {
-						'@type': 'Organization',
-						name: railtec.org,
-					},
-				}
-			: {}),
-		alumniOf,
+		...(affiliation.length > 0 ? { affiliation } : {}),
+		...(alumniOf.length > 0 ? { alumniOf } : {}),
 		knowsAbout: [
 			'AI Systems',
 			'LLM Evaluation',
@@ -248,11 +250,7 @@ export function buildProjectDetailJsonLd(project: ProjectSlug): JsonLdObject {
 			: validImages.length > 1
 				? { image: validImages }
 				: {}),
-		...(technologies.length > 0
-			? github
-				? { programmingLanguage: technologies, keywords: technologies }
-				: { keywords: technologies }
-			: {}),
+		...(technologies.length > 0 ? { keywords: technologies } : {}),
 		...(docs.length > 0 ? { associatedMedia: docs } : {}),
 	};
 
