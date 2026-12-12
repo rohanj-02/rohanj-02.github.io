@@ -33,6 +33,7 @@ export default function SiteBar() {
 	}, [isHome]);
 
 	const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+	const isProjects = pathname.startsWith('/projects');
 
 	return (
 		<>
@@ -49,15 +50,35 @@ export default function SiteBar() {
 							<strong>{profile.name}</strong>
 						</Link>
 						<span className="r">
-							{ITEMS.map(({ id, label }) => (
-								<a
-									key={id}
-									href={href(id)}
-									aria-current={isHome && current === id ? 'true' : undefined}
-								>
-									{label}
-								</a>
-							))}
+							<a
+								href={href('work')}
+								aria-current={isHome && current === 'work' ? 'true' : undefined}
+							>
+								Work
+							</a>
+							<Link
+								href="/projects"
+								aria-current={isProjects ? 'page' : undefined}
+							>
+								Projects
+							</Link>
+							<a
+								className="nav-exp"
+								href={href('experience')}
+								aria-current={
+									isHome && current === 'experience' ? 'true' : undefined
+								}
+							>
+								Experience
+							</a>
+							<a
+								href={href('contact')}
+								aria-current={
+									isHome && current === 'contact' ? 'true' : undefined
+								}
+							>
+								Contact
+							</a>
 						</span>
 					</nav>
 				</div>

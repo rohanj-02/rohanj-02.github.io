@@ -56,3 +56,27 @@ export function getRecentProjects(): ProjectSlug[] {
 export function getEarlierProjects(): ProjectSlug[] {
 	return load(EARLIER);
 }
+
+export type AdjacentProject = {
+	slug: string;
+	name: string;
+};
+
+export function getAdjacentProjects(slug: string): {
+	prev: AdjacentProject | null;
+	next: AdjacentProject | null;
+} {
+	const ordered = [...RECENT, ...EARLIER];
+	const idx = ordered.indexOf(slug);
+	if (idx === -1) return { prev: null, next: null };
+
+	const toRef = (s: string): AdjacentProject => {
+		const data = getProjectData(s);
+		return { slug: data.slug, name: data.name };
+	};
+
+	return {
+		prev: idx > 0 ? toRef(ordered[idx - 1]) : null,
+		next: idx < ordered.length - 1 ? toRef(ordered[idx + 1]) : null,
+	};
+}

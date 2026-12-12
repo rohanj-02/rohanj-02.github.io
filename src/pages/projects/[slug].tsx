@@ -1,6 +1,13 @@
 import Head from 'next/head';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
 import { GetStaticPaths, GetStaticProps } from 'next';
-import { getAllProjectSlugs, getProjectData } from '@/lib/projects';
+import {
+	AdjacentProject,
+	getAdjacentProjects,
+	getAllProjectSlugs,
+	getProjectData,
+} from '@/lib/projects';
 import { ProjectSlug, TRACK_LABELS } from '@/types/project';
 import Technologies from '@/components/Projects/Technologies';
 import MediaCarouselWrapper from '@/components/Projects/MediaCarouselWrapper';
@@ -14,9 +21,13 @@ export const getStaticPaths: GetStaticPaths = async () => ({
 	fallback: false,
 });
 
-export const getStaticProps: GetStaticProps = async ({ params }) => ({
-	props: { data: getProjectData(String(params?.slug)) },
-});
+export const getStaticProps: GetStaticProps = async ({ params }) => {
+	const slug = String(params?.slug);
+	const { prev, next } = getAdjacentProjects(slug);
+	return {
+		props: { data: getProjectData(slug), prev, next },
+	};
+};
 
 const CASE_FIELDS: [keyof ProjectSlug, string][] = [
 	['problem', 'Problem'],
@@ -26,7 +37,20 @@ const CASE_FIELDS: [keyof ProjectSlug, string][] = [
 	['next', 'What I would do next'],
 ];
 
-export default function Project({ data }: { data: ProjectSlug }) {
+type SectionNavItem = {
+	id: string;
+	label: string;
+};
+
+export default function Project({
+	data,
+	prev,
+	next,
+}: {
+	data: ProjectSlug;
+	prev: AdjacentProject | null;
+	next: AdjacentProject | null;
+}) {
 	const media = [...data.images, ...(data.docs || [])];
 	const metaDesc = visible(data.summary) || data.description.slice(0, 160);
 	const url = `${SITE_URL}/projects/${data.slug}`;
@@ -37,6 +61,50 @@ export default function Project({ data }: { data: ProjectSlug }) {
 		['Context', data.context],
 	].filter(([, v]) => visible(v as string));
 	const caseFields = CASE_FIELDS.filter(([k]) => visible(data[k] as string));
+	const hasTech = Boolean(data.technologies && data.technologies.length > 0);
+	const hasLinks = Boolean(data.link || data.website || visible(data.github));
+
+	const sections = useMemo<SectionNavItem[]>(() => {
+		const items: SectionNavItem[] = [];
+		if (caseFields.length > 0) {
+			caseFields.forEach(([k, label]) => items.push({ id: String(k), label }));
+		} else {
+			items.push({ id: 'overview', label: 'Overview' });
+		}
+		if (media.length > 0) items.push({ id: 'media', label: 'Media' });
+		if (hasTech) items.push({ id: 'technologies', label: 'Technologies' });
+		if (hasLinks) items.push({ id: 'links', label: 'Links' });
+		return items;
+	}, [caseFields, media.length, hasTech, hasLinks]);
+
+	const [activeState, setActiveState] = useState<{ slug: string; id: string }>(
+		() => ({ slug: data.slug, id: sections[0]?.id ?? '' })
+	);
+
+	const activeSection =
+		activeState.slug === data.slug &&
+		sections.some(s => s.id === activeState.id)
+			? activeState.id
+			: (sections[0]?.id ?? '');
+
+	useEffect(() => {
+		if (!('IntersectionObserver' in window) || sections.length === 0) return;
+		const io = new IntersectionObserver(
+			entries => {
+				entries.forEach(entry => {
+					if (entry.isIntersecting) {
+						setActiveState({ slug: data.slug, id: entry.target.id });
+					}
+				});
+			},
+			{ rootMargin: '-25% 0px -60% 0px' }
+		);
+		sections.forEach(({ id }) => {
+			const el = document.getElementById(id);
+			if (el) io.observe(el);
+		});
+		return () => io.disconnect();
+	}, [data.slug, sections]);
 
 	return (
 		<>
@@ -52,70 +120,148 @@ export default function Project({ data }: { data: ProjectSlug }) {
 				<meta property="og:url" content={url} key="ogurl" />
 				<link rel="canonical" href={url} key="canonical" />
 			</Head>
-			<article className="max-w-5xl mx-auto px-6 pt-32 pb-16">
-				<header className="mb-10">
-					{data.tracks && data.tracks.length > 0 && (
-						<p className="text-sm font-medium text-accent mb-2">
-							{data.tracks.map(t => TRACK_LABELS[t]).join(' · ')}
-						</p>
-					)}
-					<h1 className="text-4xl sm:text-5xl font-semibold">{data.name}</h1>
-					<Text
-						as="p"
-						value={data.summary}
-						className="text-xl mt-4 text-muted block"
-					/>
-					{meta.length > 0 && (
-						<dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
-							{meta.map(([k, v]) => (
-								<div key={k} className="flex gap-2">
-									<dt className="font-semibold">{k}:</dt>
-									<dd>
-										<Text value={v as string} />
-									</dd>
-								</div>
-							))}
-						</dl>
-					)}
-				</header>
-				<div
-					className={`flex flex-col ${media.length ? 'md:flex-row' : ''} gap-10`}
-				>
-					{media.length > 0 && (
-						<div className="md:w-1/2">
-							<MediaCarouselWrapper media={media} slug={data.slug} />
-						</div>
-					)}
-					<div className={media.length ? 'md:w-1/2' : 'max-w-3xl'}>
-						{caseFields.length > 0 ? (
-							<div className="space-y-6">
-								{caseFields.map(([k, label]) => (
-									<section key={k}>
-										<h2 className="text-lg font-semibold mb-1">{label}</h2>
-										<Text
-											as="p"
-											value={data[k] as string}
-											className="leading-relaxed block"
-										/>
-									</section>
-								))}
-							</div>
-						) : (
-							<p className="leading-relaxed">{data.description}</p>
+			<div className="fl">
+				<main className="paper">
+					<article className="page case-page">
+						<nav className="case-crumb" aria-label="Breadcrumb">
+							<Link href="/projects">&larr; All projects</Link>
+						</nav>
+
+						<header className="case-header">
+							{data.tracks && data.tracks.length > 0 && (
+								<p className="case-tracks">
+									{data.tracks.map(t => TRACK_LABELS[t]).join(' · ')}
+								</p>
+							)}
+							<h1 className="case-title">{data.name}</h1>
+							<Text as="p" value={data.summary} className="case-summary" />
+							{meta.length > 0 && (
+								<dl className="case-meta">
+									{meta.map(([k, v]) => (
+										<div key={k} className="case-meta-item">
+											<dt>{k}</dt>
+											<dd>
+												<Text value={v as string} />
+											</dd>
+										</div>
+									))}
+								</dl>
+							)}
+						</header>
+
+						{sections.length > 1 && (
+							<nav className="case-toc" aria-label="On this page">
+								<span className="case-toc-label">Jump to</span>
+								<ul className="case-toc-list">
+									{sections.map(s => (
+										<li key={s.id}>
+											<a
+												href={`#${s.id}`}
+												aria-current={
+													activeSection === s.id ? 'location' : undefined
+												}
+												onClick={() =>
+													setActiveState({ slug: data.slug, id: s.id })
+												}
+											>
+												{s.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							</nav>
 						)}
-						<div className="mt-8">
-							<Technologies tech={data.technologies || []} inverted />
+
+						<div className={`case-body ${media.length > 0 ? 'has-media' : ''}`}>
+							{media.length > 0 && (
+								<section
+									id="media"
+									aria-label="Project media"
+									className="case-media case-section"
+								>
+									<MediaCarouselWrapper media={media} slug={data.slug} />
+								</section>
+							)}
+
+							<div className="case-main">
+								{caseFields.length > 0 ? (
+									<div className="case-sections">
+										{caseFields.map(([k, label]) => (
+											<section
+												key={k}
+												id={String(k)}
+												className={`case-section ${k === 'result' ? 'is-result' : ''}`}
+											>
+												<h2>{label}</h2>
+												<Text
+													as="p"
+													value={data[k] as string}
+													className="case-prose"
+												/>
+											</section>
+										))}
+									</div>
+								) : (
+									<section id="overview" className="case-section">
+										<h2>Overview</h2>
+										<p className="case-prose">{data.description}</p>
+									</section>
+								)}
+
+								{hasTech && (
+									<section id="technologies" className="case-section">
+										<h2>Technologies</h2>
+										<div className="case-tech-wrap">
+											<Technologies tech={data.technologies || []} inverted />
+										</div>
+									</section>
+								)}
+
+								{hasLinks && (
+									<section id="links" className="case-section">
+										<h2>Links</h2>
+										<div className="case-links-wrap">
+											<ProjectLinks
+												link={data.link}
+												website={data.website}
+												github={visible(data.github)}
+											/>
+										</div>
+									</section>
+								)}
+							</div>
 						</div>
-						<div className="mt-6">
-							<ProjectLinks
-								link={data.link}
-								website={data.website}
-								github={visible(data.github)}
-							/>
-						</div>
-					</div>
-				</div>
-			</article>
+
+						<nav className="case-pager" aria-label="Case study navigation">
+							<div className="case-pager-slot">
+								{prev && (
+									<Link
+										href={`/projects/${prev.slug}`}
+										className="case-pager-link"
+									>
+										<span className="case-pager-dir">&larr; Previous</span>
+										<span className="case-pager-name">{prev.name}</span>
+									</Link>
+								)}
+							</div>
+							<Link href="/projects" className="case-pager-all">
+								All projects
+							</Link>
+							<div className="case-pager-slot is-next">
+								{next && (
+									<Link
+										href={`/projects/${next.slug}`}
+										className="case-pager-link"
+									>
+										<span className="case-pager-dir">Next &rarr;</span>
+										<span className="case-pager-name">{next.name}</span>
+									</Link>
+								)}
+							</div>
+						</nav>
+					</article>
+				</main>
+			</div>
 		</>
 	);
 }
