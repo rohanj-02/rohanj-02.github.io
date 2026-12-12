@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { GetStaticPaths, GetStaticProps } from 'next';
@@ -7,14 +6,18 @@ import {
 	getAdjacentProjects,
 	getAllProjectSlugs,
 	getProjectData,
+	getRelatedProjects,
 } from '@/lib/projects';
 import { ProjectSlug, TRACK_LABELS } from '@/types/project';
 import Technologies from '@/components/Projects/Technologies';
 import MediaCarouselWrapper from '@/components/Projects/MediaCarouselWrapper';
 import ProjectLinks from '@/components/ProjectLinks';
 import Text from '@/components/utils/Placeholder';
+import SeoHead from '@/components/SEO/SeoHead';
+import JsonLd from '@/components/SEO/JsonLd';
 import { visible } from '@/lib/placeholder';
-import { SITE_URL } from '@/data/site';
+import { truncateMetaDescription } from '@/lib/seo';
+import { buildProjectDetailJsonLd } from '@/lib/schema';
 
 export const getStaticPaths: GetStaticPaths = async () => ({
 	paths: getAllProjectSlugs(),
@@ -25,7 +28,12 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 	const slug = String(params?.slug);
 	const { prev, next } = getAdjacentProjects(slug);
 	return {
-		props: { data: getProjectData(slug), prev, next },
+		props: {
+			data: getProjectData(slug),
+			prev,
+			next,
+			related: getRelatedProjects(slug, 3),
+		},
 	};
 };
 
@@ -46,14 +54,19 @@ export default function Project({
 	data,
 	prev,
 	next,
+	related,
 }: {
 	data: ProjectSlug;
 	prev: AdjacentProject | null;
 	next: AdjacentProject | null;
+	related: ProjectSlug[];
 }) {
 	const media = [...data.images, ...(data.docs || [])];
-	const metaDesc = visible(data.summary) || data.description.slice(0, 160);
-	const url = `${SITE_URL}/projects/${data.slug}`;
+	const title = `${data.name} | Rohan Jain`;
+	const metaDesc = truncateMetaDescription(
+		visible(data.summary) || data.description
+	);
+	const jsonLd = buildProjectDetailJsonLd(data);
 	const meta = [
 		['Role', data.role],
 		['Team', data.team],
@@ -152,23 +165,29 @@ export default function Project({
 
 	return (
 		<>
-			<Head>
-				<title>{`${data.name} | Rohan Jain`}</title>
-				<meta name="description" content={metaDesc} key="desc" />
-				<meta
-					property="og:title"
-					content={`${data.name} | Rohan Jain`}
-					key="ogtitle"
-				/>
-				<meta property="og:description" content={metaDesc} key="ogdesc" />
-				<meta property="og:url" content={url} key="ogurl" />
-				<link rel="canonical" href={url} key="canonical" />
-			</Head>
+			<SeoHead
+				title={title}
+				description={metaDesc}
+				path={`/projects/${data.slug}`}
+			/>
+			<JsonLd data={jsonLd} />
 			<div className="fl">
 				<main className="paper">
 					<article className="page case-page">
 						<nav className="case-crumb" aria-label="Breadcrumb">
-							<Link href="/projects">&larr; All projects</Link>
+							<ol>
+								<li>
+									<Link href="/">Home</Link>
+								</li>
+								<li aria-hidden="true">/</li>
+								<li>
+									<Link href="/projects">Projects</Link>
+								</li>
+								<li aria-hidden="true">/</li>
+								<li aria-current="page" className="case-crumb-current">
+									{data.name}
+								</li>
+							</ol>
 						</nav>
 
 						<header className="case-header">
@@ -279,6 +298,32 @@ export default function Project({
 								)}
 							</div>
 						</div>
+						{related.length > 0 && (
+							<section
+								aria-labelledby="related-projects-heading"
+								className="case-related"
+							>
+								<div className="case-related-head">
+									<h2 id="related-projects-heading">More projects</h2>
+									<Link href="/projects" className="case-related-all">
+										View all projects &rarr;
+									</Link>
+								</div>
+								<ul className="case-related-grid">
+									{related.map(item => (
+										<li key={item.slug}>
+											<Link
+												href={`/projects/${item.slug}`}
+												className="case-related-card"
+											>
+												<h3>{item.name}</h3>
+												<p>{visible(item.summary) || item.description}</p>
+											</Link>
+										</li>
+									))}
+								</ul>
+							</section>
+						)}
 
 						<nav className="case-pager" aria-label="Case study navigation">
 							<div className="case-pager-slot">

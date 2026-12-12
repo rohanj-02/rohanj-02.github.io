@@ -10,7 +10,7 @@
     "format": "prettier --write \"{,!(node_modules)/**/}*.{js,jsx,ts,tsx,html,css,json}\"",
     "lint": "eslint . --fix",
     "prepare": "husky",
-    "prebuild": "node scripts/sitemap.mjs"
+    "prebuild": "node scripts/sitemap.mjs && node scripts/llms.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

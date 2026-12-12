@@ -1,11 +1,16 @@
-import Head from 'next/head';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getEarlierProjects, getRecentProjects } from '@/lib/projects';
 import { ProjectSlug, Track, TRACK_LABELS } from '@/types/project';
 import { ArrowIcon, TrackIcon } from '@/components/Home/icons';
 import { visible } from '@/lib/placeholder';
-import { SITE_URL } from '@/data/site';
+import SeoHead from '@/components/SEO/SeoHead';
+import JsonLd from '@/components/SEO/JsonLd';
+import { buildProjectsJsonLd } from '@/lib/schema';
+
+const TITLE = 'Projects | Rohan Jain';
+const DESCRIPTION =
+	'Projects by Rohan Jain: LLM evaluation, segmentation, document extraction and earlier full-stack work.';
 
 type ArchiveFilter = 'all' | Track | 'earlier';
 
@@ -162,24 +167,16 @@ export default function ProjectHomePage({
 	const visibleCount = filteredRecent.length + filteredEarlier.length;
 	const activeLabel =
 		ARCHIVE_FILTERS.find(f => f.id === filter)?.label ?? 'All projects';
+	const jsonLd = buildProjectsJsonLd(
+		[...recent, ...earlier],
+		TITLE,
+		DESCRIPTION
+	);
 
 	return (
 		<>
-			<Head>
-				<title>Projects | Rohan Jain</title>
-				<meta
-					name="description"
-					content="Projects by Rohan Jain: LLM evaluation, segmentation, document extraction and earlier full-stack work."
-					key="desc"
-				/>
-				<link rel="canonical" href={`${SITE_URL}/projects`} key="canonical" />
-				<meta
-					property="og:title"
-					content="Projects | Rohan Jain"
-					key="ogtitle"
-				/>
-				<meta property="og:url" content={`${SITE_URL}/projects`} key="ogurl" />
-			</Head>
+			<SeoHead title={TITLE} description={DESCRIPTION} path="/projects" />
+			<JsonLd data={jsonLd} />
 			<div className="fl">
 				<main className="paper">
 					<div className="page archive-page">

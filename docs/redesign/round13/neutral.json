@@ -1,0 +1,142 @@
+[
+ {
+  "name": "n-racing",
+  "label": "N1 \u00b7 Racing green",
+  "accent": "#04392d",
+  "text": "#04392d",
+  "page": "#ffffff",
+  "paper": "#f6f6f5",
+  "paper2": "#efefee",
+  "line": "#dededc",
+  "ink": "#171717",
+  "ink2": "#555553",
+  "checks": {
+   "button text": 12.9,
+   "accent text on page": 12.9,
+   "accent text on paper": 11.93,
+   "body text": 16.58,
+   "muted text": 6.91
+  },
+  "fails": []
+ },
+ {
+  "name": "n-jade",
+  "label": "N2 \u00b7 Jade",
+  "accent": "#0b6e5a",
+  "text": "#0b6e5a",
+  "page": "#ffffff",
+  "paper": "#f6f6f5",
+  "paper2": "#efefee",
+  "line": "#dededc",
+  "ink": "#171717",
+  "ink2": "#555553",
+  "checks": {
+   "button text": 6.19,
+   "accent text on page": 6.19,
+   "accent text on paper": 5.72,
+   "body text": 16.58,
+   "muted text": 6.91
+  },
+  "fails": []
+ },
+ {
+  "name": "n-copper",
+  "label": "N3 \u00b7 Copper",
+  "accent": "#b4552b",
+  "text": "#a24b24",
+  "page": "#ffffff",
+  "paper": "#f6f6f5",
+  "paper2": "#efefee",
+  "line": "#dededc",
+  "ink": "#171717",
+  "ink2": "#555553",
+  "checks": {
+   "button text": 4.91,
+   "accent text on page": 5.89,
+   "accent text on paper": 5.44,
+   "body text": 16.58,
+   "muted text": 6.91
+  },
+  "fails": []
+ },
+ {
+  "name": "n-petrol",
+  "label": "N4 \u00b7 Petrol",
+  "accent": "#0b5c6e",
+  "text": "#0b5c6e",
+  "page": "#ffffff",
+  "paper": "#f6f6f5",
+  "paper2": "#efefee",
+  "line": "#dededc",
+  "ink": "#171717",
+  "ink2": "#555553",
+  "checks": {
+   "button text": 7.58,
+   "accent text on page": 7.58,
+   "accent text on paper": 7.01,
+   "body text": 16.58,
+   "muted text": 6.91
+  },
+  "fails": []
+ },
+ {
+  "name": "n-vermilion",
+  "label": "N5 \u00b7 Vermilion",
+  "accent": "#c63f2c",
+  "text": "#b23624",
+  "page": "#ffffff",
+  "paper": "#f6f6f5",
+  "paper2": "#efefee",
+  "line": "#dededc",
+  "ink": "#171717",
+  "ink2": "#555553",
+  "checks": {
+   "button text": 5.06,
+   "accent text on page": 6.09,
+   "accent text on paper": 5.64,
+   "body text": 16.58,
+   "muted text": 6.91
+  },
+  "fails": []
+ },
+ {
+  "name": "n-cobalt",
+  "label": "N6 \u00b7 Cobalt",
+  "accent": "#2c4cc0",
+  "text": "#2c4cc0",
+  "page": "#ffffff",
+  "paper": "#f6f6f5",
+  "paper2": "#efefee",
+  "line": "#dededc",
+  "ink": "#171717",
+  "ink2": "#555553",
+  "checks": {
+   "button text": 7.24,
+   "accent text on page": 7.24,
+   "accent text on paper": 6.69,
+   "body text": 16.58,
+   "muted text": 6.91
+  },
+  "fails": []
+ },
+ {
+  "name": "n-aubergine",
+  "label": "N7 \u00b7 Aubergine",
+  "accent": "#6a2b62",
+  "text": "#6a2b62",
+  "page": "#ffffff",
+  "paper": "#f6f6f5",
+  "paper2": "#efefee",
+  "line": "#dededc",
+  "ink": "#171717",
+  "ink2": "#555553",
+  "checks": {
+   "button text": 9.84,
+   "accent text on page": 9.84,
+   "accent text on paper": 9.1,
+   "body text": 16.58,
+   "muted text": 6.91
+  },
+  "fails": []
+ }
+]
