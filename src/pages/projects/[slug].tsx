@@ -60,22 +60,26 @@ export default function Project({
 		['When', data.year],
 		['Context', data.context],
 	].filter(([, v]) => visible(v as string));
-	const caseFields = CASE_FIELDS.filter(([k]) => visible(data[k] as string));
+	const caseFields = useMemo(
+		() => CASE_FIELDS.filter(([k]) => visible(data[k] as string)),
+		[data]
+	);
 	const hasTech = Boolean(data.technologies && data.technologies.length > 0);
 	const hasLinks = Boolean(data.link || data.website || visible(data.github));
+	const hasMedia = media.length > 0;
 
 	const sections = useMemo<SectionNavItem[]>(() => {
 		const items: SectionNavItem[] = [];
+		if (hasMedia) items.push({ id: 'media', label: 'Media' });
 		if (caseFields.length > 0) {
 			caseFields.forEach(([k, label]) => items.push({ id: String(k), label }));
 		} else {
 			items.push({ id: 'overview', label: 'Overview' });
 		}
-		if (media.length > 0) items.push({ id: 'media', label: 'Media' });
 		if (hasTech) items.push({ id: 'technologies', label: 'Technologies' });
 		if (hasLinks) items.push({ id: 'links', label: 'Links' });
 		return items;
-	}, [caseFields, media.length, hasTech, hasLinks]);
+	}, [caseFields, hasMedia, hasTech, hasLinks]);
 
 	const [activeState, setActiveState] = useState<{ slug: string; id: string }>(
 		() => ({ slug: data.slug, id: sections[0]?.id ?? '' })
@@ -91,11 +95,14 @@ export default function Project({
 		if (!('IntersectionObserver' in window) || sections.length === 0) return;
 		const io = new IntersectionObserver(
 			entries => {
-				entries.forEach(entry => {
-					if (entry.isIntersecting) {
-						setActiveState({ slug: data.slug, id: entry.target.id });
-					}
-				});
+				const topVisible = entries
+					.filter(entry => entry.isIntersecting)
+					.sort(
+						(a, b) => a.boundingClientRect.top - b.boundingClientRect.top
+					)[0];
+				if (topVisible) {
+					setActiveState({ slug: data.slug, id: topVisible.target.id });
+				}
 			},
 			{ rootMargin: '-25% 0px -60% 0px' }
 		);

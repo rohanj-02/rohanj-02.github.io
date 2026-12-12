@@ -349,11 +349,14 @@ nav.top .r a[aria-current] {
 .fl .count a,
 .fl .count .count-reset {
 	margin-left: 12px;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
 	font-weight: 600;
 	color: var(--ground);
 	background: none;
 	border: none;
-	padding: 6px 2px;
+	padding: 0 2px;
 	font-family: inherit;
 	font-size: inherit;
 	text-decoration: underline;
@@ -797,7 +800,7 @@ nav.top .r a[aria-current] {
 .fl .case-toc-list a {
 	display: inline-flex;
 	align-items: center;
-	min-height: 40px;
+	min-height: 44px;
 	padding: 0 12px;
 	font: 600 14px/1.2 var(--sans);
 	color: var(--ink);
@@ -972,6 +975,16 @@ nav.top .r a[aria-current] {
 	}
 	.fl .case-toc {
 		top: 60px;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	.fl .case-toc-label,
+	.fl .case-toc-list a {
+		white-space: nowrap;
+	}
+	.fl .case-toc-list {
+		flex-wrap: nowrap;
 	}
 	.fl .archive-grid,
 	.fl .archive-grid.is-compact {

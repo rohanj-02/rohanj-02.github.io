@@ -133,7 +133,12 @@ export default function ProjectHomePage({
 
 	useEffect(() => {
 		const syncHash = () => {
-			const parsed = filterFromHash(window.location.hash);
+			const hash = window.location.hash;
+			if (!hash) {
+				setFilterState('all');
+				return;
+			}
+			const parsed = filterFromHash(hash);
 			if (parsed) setFilterState(parsed);
 		};
 		syncHash();

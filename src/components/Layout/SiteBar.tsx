@@ -3,11 +3,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { profile } from '@/data/site';
 
-const ITEMS = [
-	{ id: 'work', label: 'Work' },
-	{ id: 'experience', label: 'Experience' },
-	{ id: 'contact', label: 'Contact' },
-];
+const SECTION_IDS = ['work', 'experience', 'contact'] as const;
 
 /** Sticky green bar. On the home page it highlights the section in view. */
 export default function SiteBar() {
@@ -25,7 +21,7 @@ export default function SiteBar() {
 			},
 			{ rootMargin: '-40% 0px -55% 0px' }
 		);
-		ITEMS.forEach(({ id }) => {
+		SECTION_IDS.forEach(id => {
 			const el = document.getElementById(id);
 			if (el) io.observe(el);
 		});
