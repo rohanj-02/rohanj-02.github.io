@@ -4,7 +4,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>:root,[data-theme="master"]{--ground:#1a2331;--g2:#222d3f;--g3:#33425c;--metal:#d23047;--metalt:#ff7385;--onm:#ffffff;--paper:#fcfbfb;--paper2:#eff1f4;--ink:#1a2331;--ink2:#535a67;--line:#d5dae2;--on:#fcfbfb;--on2:#b9c1ce;--moon:#0a7bff;--topo:#56688a;--ring:#1a2331;--hero:none;--grain:0;--grid:30%}
 [data-theme="graded"]{--ground:#18202e;--g2:#212b3c;--g3:#33425c;--metal:#d23047;--metalt:#ff7385;--onm:#ffffff;--paper:#f8f6f2;--paper2:#eeebe5;--ink:#1a2331;--ink2:#545862;--line:#dcd7ce;--on:#fbf8f3;--on2:#bcc3cf;--moon:#0a7bff;--topo:#56688a;--ring:#232f45;--hero:radial-gradient(70% 70% at 80% 55%,#27344d 0%,transparent 65%),radial-gradient(50% 50% at 0% 100%,#2c1f2a 0%,transparent 70%),linear-gradient(180deg,#18202e,#131a25);--grain:0.12;--grid:26%}
-[data-theme="one"]{--ground:#18202e;--g2:#212b3c;--g3:#33425c;--metal:#d23047;--metalt:#ff7385;--onm:#ffffff;--paper:#f8f6f2;--paper2:#eeebe5;--ink:#1a2331;--ink2:#545862;--line:#dcd7ce;--on:#fbf8f3;--on2:#bcc3cf;--moon:#d23047;--topo:#6b5263;--ring:#232f45;--hero:radial-gradient(70% 70% at 80% 55%,#27344d 0%,transparent 65%),linear-gradient(180deg,#18202e,#131a25);--grain:0.12;--grid:26%}
 
 .themer{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 6px 24px rgba(0,0,0,.18);font:600 13px/1 system-ui,sans-serif;color:#222}
 .themer span{padding:0 4px}
@@ -122,15 +121,14 @@ body{font-family:Poppins,system-ui,sans-serif;font-size:17px}
 .hero .topo{color:var(--topo)}
 .paper{background-image:linear-gradient(color-mix(in oklab,var(--line) var(--grid),transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in oklab,var(--line) var(--grid),transparent) 1px,transparent 1px)}
 nav.top>a{display:inline-flex;align-items:center;gap:12px}.rj{flex:none;border-radius:7px}
-.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:72px;align-items:center}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:72px;align-items:center}
 h1.hello{margin:0;max-width:none;font:600 clamp(38px,4.6vw,62px)/1.1 Poppins,sans-serif;letter-spacing:-.02em;color:var(--on)}h1.hello span{color:var(--metal)}
 .lead{margin:26px 0 0;max-width:30ch;font:500 clamp(22px,2.2vw,29px)/1.35 Poppins,sans-serif;color:var(--on);text-wrap:balance}
 .sub{font-size:17px}
-.cres{position:relative;margin:0;width:100%;max-width:340px;aspect-ratio:1;justify-self:end}
-.cres::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--moon);transform:translate(13%,9%)}
-.cres img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;border:12px solid var(--ring)}
+.cres{position:relative;margin:0;width:100%;max-width:400px;justify-self:end}.cres svg.defs{position:absolute;width:0;height:0}
+.cres img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;clip-path:url(#blob)}
 .btn{color:var(--onm)!important;border-radius:6px}.btn:hover{filter:brightness(1.1)}
-.dark a:hover{color:var(--metalt)}.trackline a{color:var(--metalt)}.avail::before{background:var(--moon)}
+.dark a:hover{color:var(--metalt)}.trackline a{color:var(--metalt)}.avail::before{background:var(--metal)}
 ::selection{background:var(--metal);color:#fff}
 h2{font:600 clamp(32px,3.4vw,44px)/1.1 Poppins,sans-serif;letter-spacing:-.02em}
 .showed{font:500 22px/1.4 Poppins,sans-serif;color:var(--ink)}.showed::first-line{}
@@ -139,7 +137,7 @@ h2{font:600 clamp(32px,3.4vw,44px)/1.1 Poppins,sans-serif;letter-spacing:-.02em}
 .contact .em{font:500 clamp(20px,2.4vw,28px)/1.3 Poppins,sans-serif;text-decoration-color:var(--metal)}
 .tabs button,.copy{font-family:Poppins,sans-serif}h3{font-family:Poppins,sans-serif;font-weight:600}
 .tabs button[aria-pressed=true]{background:var(--ground)}
-@media (max-width:860px){.hg{grid-template-columns:1fr;gap:36px}.cres{justify-self:start;max-width:220px}.c-show{padding-left:16px}}
+@media (max-width:860px){.hg{grid-template-columns:1fr;gap:36px}.cres{justify-self:start;max-width:260px}.c-show{padding-left:16px}}
 </style></head><body><a class="skip" href="#work">Skip to work</a>
 <div class="bar"><div class="wrap"><nav class="top" aria-label="Main" data-spy><a href="#top" aria-label="Rohan Jain, top of page"><svg class="rj" width="34" height="34" aria-hidden="true" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect width="128" height="128" rx="12" fill="#1A2331"/>
@@ -155,7 +153,7 @@ h2{font:600 clamp(32px,3.4vw,44px)/1.1 Poppins,sans-serif;letter-spacing:-.02em}
 <p class="sub">Now working on LLM evaluation and NLP at UIUC, after three years shipping production software at Goldman Sachs.</p>
 <div class="row"><a class="btn" href="mailto:rohan.jain02@gmail.com">Email me</a><a href="https://www.linkedin.com/in/rohanj02/">LinkedIn</a><a href="https://github.com/rohanj-02">GitHub</a><p class="avail">Open to Summer 2027 internships</p></div>
 <p class="trackline" data-trackline hidden><a href="#work"></a></p>
-</div><figure class="cres"><img src="../round12/img/rohan-face.jpg" alt="Rohan Jain" width="480" height="480"></figure></div>
+</div><figure class="cres"><svg class="defs" aria-hidden="true"><defs><clipPath id="blob" clipPathUnits="objectBoundingBox"><path d="M0.9900,0.5000C0.9770,0.6002 0.8433,0.6850 0.7616,0.7616C0.6800,0.8383 0.5943,0.9529 0.5000,0.9600C0.4057,0.9671 0.2459,0.8807 0.1959,0.8041C0.1459,0.7274 0.2047,0.6061 0.2000,0.5000C0.1953,0.3939 0.1177,0.2343 0.1677,0.1677C0.2177,0.1010 0.3880,0.1012 0.5000,0.1000C0.6120,0.0988 0.7577,0.0939 0.8394,0.1606C0.9211,0.2273 1.0030,0.3998 0.9900,0.5000Z"/></clipPath></defs></svg><img src="../round12/img/rohan-portrait-crop.jpg" alt="Rohan Jain" width="800" height="1000"></figure></div>
 </div></header>
 <main>
 <section class="paper" id="work" aria-labelledby="work-h"><div class="page">
@@ -198,7 +196,7 @@ h2{font:600 clamp(32px,3.4vw,44px)/1.1 Poppins,sans-serif;letter-spacing:-.02em}
 <div class="row"><button type="button" class="copy" data-copy="rohan.jain02@gmail.com"><span>Copy address</span></button><a href="https://www.linkedin.com/in/rohanj02/">LinkedIn</a><a href="https://github.com/rohanj-02">GitHub</a></div>
 </div></section>
 </main>
-<footer class="dark"><div class="wrap">Rohan Jain · Urbana, IL</div></footer><div aria-live="polite" class="vh" id="live"></div><div class="themer" role="group" aria-label="Mockup only: try a colour"><span>Version</span><button type="button" data-set-theme="master" aria-pressed="true" title="As on master: navy, crimson, blue crescent" aria-label="As on master: navy, crimson, blue crescent" style="background:#1a2331;box-shadow:inset 0 0 0 5px #1a2331,inset 0 0 0 14px #0a7bff"></button><button type="button" data-set-theme="graded" aria-pressed="false" title="Graded: glow, grain, warmer paper" aria-label="Graded: glow, grain, warmer paper" style="background:#18202e;box-shadow:inset 0 0 0 5px #18202e,inset 0 0 0 14px #0a7bff"></button><button type="button" data-set-theme="one" aria-pressed="false" title="Graded, one accent: crimson crescent" aria-label="Graded, one accent: crimson crescent" style="background:#18202e;box-shadow:inset 0 0 0 5px #18202e,inset 0 0 0 14px #d23047"></button></div><script>
+<footer class="dark"><div class="wrap">Rohan Jain · Urbana, IL</div></footer><div aria-live="polite" class="vh" id="live"></div><div class="themer" role="group" aria-label="Mockup only: try a colour"><span>Version</span><button type="button" data-set-theme="master" aria-pressed="true" title="As on master: navy, crimson, blue crescent" aria-label="As on master: navy, crimson, blue crescent" style="background:#1a2331;box-shadow:inset 0 0 0 5px #1a2331,inset 0 0 0 14px #d23047"></button><button type="button" data-set-theme="graded" aria-pressed="false" title="Graded: glow, grain, warmer paper" aria-label="Graded: glow, grain, warmer paper" style="background:#18202e;box-shadow:inset 0 0 0 5px #18202e,inset 0 0 0 14px #d23047"></button></div><script>
 (function(){
   var root=document.documentElement;
   function setTheme(k){root.dataset.theme=k;document.querySelectorAll('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setTheme===k)});try{localStorage.setItem('r15master',k)}catch(e){}}
