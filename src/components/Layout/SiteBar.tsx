@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -9,7 +10,7 @@ const ITEMS = [
 	{ id: 'contact', label: 'Contact' },
 ];
 
-/** Sticky green bar. On the home page it highlights the section in view. */
+/** Sticky top bar with the RJ monogram. On the home page it highlights the section in view. */
 export default function SiteBar() {
 	const { pathname } = useRouter();
 	const isHome = pathname === '/';
@@ -46,6 +47,15 @@ export default function SiteBar() {
 							href={isHome ? '#top' : '/'}
 							aria-label={`${profile.name}, home`}
 						>
+							<Image
+								className="rj"
+								src="/images/rj-logo.svg"
+								alt=""
+								width={34}
+								height={34}
+								unoptimized
+								priority
+							/>
 							<strong>{profile.name}</strong>
 						</Link>
 						<span className="r">
