@@ -2,6 +2,11 @@
 	"name": "Library Portal Revamp IIITD",
 	"description": "A revamp of the IIIT Delhi library portal using Svelte and Sapper, with Drupal as a headless content management system.",
 	"images": ["/images/Library/Library-Cover.webp"],
+	"mediaMeta": {
+		"/images/Library/Library-Cover.webp": {
+			"alt": "IIIT Delhi Library Portal revamp homepage built with Svelte, Sapper, and headless Drupal"
+		}
+	},
 	"website": "",
 	"github": "",
 	"technologies": ["Svelte", "Sapper", "Drupal"],

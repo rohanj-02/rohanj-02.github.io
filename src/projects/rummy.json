@@ -8,6 +8,53 @@
 		"/images/Rummy/MainGameplay.mp4",
 		"/images/Rummy/ValidDeclare.mp4"
 	],
+	"mediaMeta": {
+		"/images/Rummy/Homescreen.webp": {
+			"alt": "Rummy Pygame start screen featuring the title banner and buttons to start a match or view rules"
+		},
+		"/images/Rummy/Gamescreen.webp": {
+			"alt": "Rummy game table interface showing the player's hand of playing cards, draw deck, and discard pile"
+		},
+		"/images/Rummy/HowToPlay.mp4": {
+			"label": "Rummy How to Play video walking through card rules, sequences, sets, and turn actions",
+			"tracks": [
+				{
+					"kind": "descriptions",
+					"src": "/tracks/Rummy/HowToPlay.vtt",
+					"srcLang": "en",
+					"label": "English descriptions",
+					"default": true
+				}
+			],
+			"transcript": "Walkthrough of the Rummy Pygame application's How to Play instructions. The screen outlines how to form valid pure sequences and sets against the computer opponent, drawing from either the closed deck or open discard pile, sorting cards in hand, and discarding a card to finish each turn."
+		},
+		"/images/Rummy/MainGameplay.mp4": {
+			"label": "Rummy main gameplay video showing alternating turns between the player and computer opponent",
+			"tracks": [
+				{
+					"kind": "descriptions",
+					"src": "/tracks/Rummy/MainGameplay.vtt",
+					"srcLang": "en",
+					"label": "English descriptions",
+					"default": true
+				}
+			],
+			"transcript": "Gameplay recording of a live Rummy match between the player and computer on a green card table. Across alternating turns, the player draws cards from the deck or discard pile, rearranges cards in hand to assemble sequences and sets, and discards unwanted cards while the computer opponent plays its turns."
+		},
+		"/images/Rummy/ValidDeclare.mp4": {
+			"label": "Rummy valid declaration video showing a winning hand being validated and scored",
+			"tracks": [
+				{
+					"kind": "descriptions",
+					"src": "/tracks/Rummy/ValidDeclare.vtt",
+					"srcLang": "en",
+					"label": "English descriptions",
+					"default": true
+				}
+			],
+			"transcript": "Gameplay clip demonstrating a valid Rummy declaration. The player finishes arranging their hand into a pure sequence and valid melds, selects Declare, and the application verifies the cards and presents the winning result screen."
+		}
+	},
 	"website": "",
 	"github": "https://github.com/rohanj-02/Rummy",
 	"technologies": ["Python", "Pygame"],

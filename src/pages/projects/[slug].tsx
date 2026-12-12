@@ -52,70 +52,77 @@ export default function Project({ data }: { data: ProjectSlug }) {
 				<meta property="og:url" content={url} key="ogurl" />
 				<link rel="canonical" href={url} key="canonical" />
 			</Head>
-			<article className="max-w-5xl mx-auto px-6 pt-32 pb-16">
-				<header className="mb-10">
-					{data.tracks && data.tracks.length > 0 && (
-						<p className="text-sm font-medium text-accent mb-2">
-							{data.tracks.map(t => TRACK_LABELS[t]).join(' · ')}
-						</p>
-					)}
-					<h1 className="text-4xl sm:text-5xl font-semibold">{data.name}</h1>
-					<Text
-						as="p"
-						value={data.summary}
-						className="text-xl mt-4 text-muted block"
-					/>
-					{meta.length > 0 && (
-						<dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
-							{meta.map(([k, v]) => (
-								<div key={k} className="flex gap-2">
-									<dt className="font-semibold">{k}:</dt>
-									<dd>
-										<Text value={v as string} />
-									</dd>
-								</div>
-							))}
-						</dl>
-					)}
-				</header>
-				<div
-					className={`flex flex-col ${media.length ? 'md:flex-row' : ''} gap-10`}
-				>
-					{media.length > 0 && (
-						<div className="md:w-1/2">
-							<MediaCarouselWrapper media={media} slug={data.slug} />
-						</div>
-					)}
-					<div className={media.length ? 'md:w-1/2' : 'max-w-3xl'}>
-						{caseFields.length > 0 ? (
-							<div className="space-y-6">
-								{caseFields.map(([k, label]) => (
-									<section key={k}>
-										<h2 className="text-lg font-semibold mb-1">{label}</h2>
-										<Text
-											as="p"
-											value={data[k] as string}
-											className="leading-relaxed block"
-										/>
-									</section>
-								))}
-							</div>
-						) : (
-							<p className="leading-relaxed">{data.description}</p>
+			<main id="main-content" tabIndex={-1} className="scroll-mt-20">
+				<article className="max-w-5xl mx-auto px-6 pt-32 pb-16">
+					<header className="mb-10">
+						{data.tracks && data.tracks.length > 0 && (
+							<p className="text-sm font-medium text-accent mb-2">
+								{data.tracks.map(t => TRACK_LABELS[t]).join(' · ')}
+							</p>
 						)}
-						<div className="mt-8">
-							<Technologies tech={data.technologies || []} inverted />
-						</div>
-						<div className="mt-6">
-							<ProjectLinks
-								link={data.link}
-								website={data.website}
-								github={visible(data.github)}
-							/>
+						<h1 className="text-4xl sm:text-5xl font-semibold">{data.name}</h1>
+						<Text
+							as="p"
+							value={data.summary}
+							className="text-xl mt-4 text-muted block"
+						/>
+						{meta.length > 0 && (
+							<dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+								{meta.map(([k, v]) => (
+									<div key={k} className="flex gap-2">
+										<dt className="font-semibold">{k}:</dt>
+										<dd>
+											<Text value={v as string} />
+										</dd>
+									</div>
+								))}
+							</dl>
+						)}
+					</header>
+					<div
+						className={`flex flex-col ${media.length ? 'md:flex-row' : ''} gap-10`}
+					>
+						{media.length > 0 && (
+							<div className="md:w-1/2">
+								<MediaCarouselWrapper
+									media={media}
+									slug={data.slug}
+									projectName={data.name}
+									mediaMeta={data.mediaMeta}
+								/>
+							</div>
+						)}
+						<div className={media.length ? 'md:w-1/2' : 'max-w-3xl'}>
+							{caseFields.length > 0 ? (
+								<div className="space-y-6">
+									{caseFields.map(([k, label]) => (
+										<section key={k}>
+											<h2 className="text-lg font-semibold mb-1">{label}</h2>
+											<Text
+												as="p"
+												value={data[k] as string}
+												className="leading-relaxed block"
+											/>
+										</section>
+									))}
+								</div>
+							) : (
+								<p className="leading-relaxed">{data.description}</p>
+							)}
+							<div className="mt-8">
+								<Technologies tech={data.technologies || []} inverted />
+							</div>
+							<div className="mt-6">
+								<ProjectLinks
+									link={data.link}
+									website={data.website}
+									github={visible(data.github)}
+								/>
+							</div>
 						</div>
 					</div>
-				</div>
-			</article>
+				</article>
+			</main>
 		</>
 	);
 }

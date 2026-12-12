@@ -9,6 +9,26 @@
 		"/images/Styra/Styra-4.webp",
 		"/images/Styra/Styra-5.webp"
 	],
+	"mediaMeta": {
+		"/images/Styra/Styra-Cover.webp": {
+			"alt": "Styra Chrome extension cover graphic highlighting distraction detection and focus tracking"
+		},
+		"/images/Styra/Styra-1.webp": {
+			"alt": "Styra extension popup interface showing active browsing session status"
+		},
+		"/images/Styra/Styra-2.webp": {
+			"alt": "Styra distraction alert notification warning the user when surfing behaviour shifts off-task"
+		},
+		"/images/Styra/Styra-3.webp": {
+			"alt": "Styra productivity analytics dashboard tracking focused and distracted browsing intervals"
+		},
+		"/images/Styra/Styra-4.webp": {
+			"alt": "Styra focus goal configuration and website categorization view"
+		},
+		"/images/Styra/Styra-5.webp": {
+			"alt": "Styra session summary breakdown displaying daily productivity metrics"
+		}
+	},
 	"website": "https://devpost.com/software/styra",
 	"github": "https://github.com/manage-me-hack",
 	"technologies": [

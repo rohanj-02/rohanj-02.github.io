@@ -11,6 +11,32 @@
 		"/images/TheSnapFuel/SnapFuel5.jpg",
 		"/images/TheSnapFuel/SnapFuel6.jpg"
 	],
+	"mediaMeta": {
+		"/images/TheSnapFuel/LandingAnimation.gif": {
+			"alt": "The Snap Fuel animated landing hero preview showcasing NFT event ticketing highlights"
+		},
+		"/images/TheSnapFuel/HowItWorksAnimation.gif": {
+			"alt": "The Snap Fuel animated walkthrough illustrating how event ticket booking and trading work"
+		},
+		"/images/TheSnapFuel/SnapFuel1.jpg": {
+			"alt": "The Snap Fuel homepage hero and event discovery section"
+		},
+		"/images/TheSnapFuel/SnapFuel2.jpg": {
+			"alt": "The Snap Fuel featured events listing and ticket booking cards"
+		},
+		"/images/TheSnapFuel/SnapFuel3.jpg": {
+			"alt": "The Snap Fuel NFT ticket marketplace browsing view"
+		},
+		"/images/TheSnapFuel/SnapFuel4.jpg": {
+			"alt": "The Snap Fuel event detail and ticket selection panel"
+		},
+		"/images/TheSnapFuel/SnapFuel5.jpg": {
+			"alt": "The Snap Fuel user wallet and ticket management overview"
+		},
+		"/images/TheSnapFuel/SnapFuel6.jpg": {
+			"alt": "The Snap Fuel responsive platform footer and call-to-action section"
+		}
+	},
 	"technologies": ["Nextjs", "Tailwind"],
 	"era": "earlier",
 	"docs": []

@@ -34,7 +34,12 @@ export default function ProjectHomePage({
 				/>
 				<meta property="og:url" content={`${SITE_URL}/projects`} key="ogurl" />
 			</Head>
-			<div className="pt-20">
+			<main id="main-content" tabIndex={-1} className="pt-20 scroll-mt-20">
+				<header className="max-w-4xl mx-auto px-5 pt-10">
+					<h1 className="font-serif font-normal text-4xl sm:text-5xl text-accent text-center">
+						Projects
+					</h1>
+				</header>
 				<ProjectSection projects={recent} title="Recent Work" />
 				<ProjectSection
 					projects={earlier}
@@ -42,7 +47,7 @@ export default function ProjectHomePage({
 					inverted
 					compact
 				/>
-			</div>
+			</main>
 		</>
 	);
 }
