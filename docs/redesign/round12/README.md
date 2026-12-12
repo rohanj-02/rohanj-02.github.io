@@ -24,3 +24,13 @@ Colour themes are the same four as rounds 9 to 11 (`?theme=racing|brewster|jade|
 - `c1.py` builds `c1.html` (run from the repo root: `python3 docs/redesign/round12/c1.py`).
 - `img/rohan-face.jpg` is the crop from round 11; the site's own photo file is unchanged.
 - `shots/` has desktop and phone screenshots and the four-theme grid.
+
+## C2
+
+C1 with a large portrait on the right of the opening screen (a 4:5 crop of the Highlands photo, `img/rohan-portrait-crop.jpg`). Below 860px wide it falls back to C1's small round photo so the phone's first screen keeps the headline and contact links. Built by `c2.py`.
+
+## C1 critique (full Impeccable run)
+
+26/36 (72%, Good), heuristic 10 n/a. On the /28 basis used in rounds 9 and 10 (7, 9 and 10 n/a) that's 20/28; M2 was 19/28 and M3 18/28. Full report: `.impeccable/critique/2026-12-12T14-11-22Z__docs-redesign-round12-c1-html.md`.
+
+Fonts: the detector's overused-font rule flags none of Source Serif 4, Schibsted Grotesk or JetBrains Mono. The design review called the serif + grotesk + mono trio itself a reflex kit, JetBrains Mono most of all. `shots/fonts-hero.jpg` and `shots/fonts-row.jpg` show C2 in the current fonts and three alternatives: Besley + Libre Franklin; Spectral + Public Sans + Fragment Mono; Literata + Atkinson Hyperlegible Next + Atkinson Hyperlegible Mono.
