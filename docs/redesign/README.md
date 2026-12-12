@@ -9,5 +9,6 @@ Not part of the live site. Main is untouched; nothing here is merged.
 - Photos: `public/images/rohan-portrait.jpg` (1200x1600) and `public/images/rohan-wide.jpg` (1500x1000). Alt text: "Rohan Jain in the Scottish Highlands".
 
 - `round9/`: N1 field book, N2 summit, N3 map sheet, with scores, colour themes and screenshots. See round9/README.md.
+- `round10/`: N1b (field book with a new cover and the N1 critique fixes) and P1 (the portfolio as a research preprint). See round10/README.md. The full N1 critique is in `.impeccable/critique/`.
 
 Rohan picks a board before any redesign code is written.
