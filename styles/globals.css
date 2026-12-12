@@ -1,10 +1,90 @@
 @import 'tailwindcss';
+@import './field-ledger.css';
 
-/* Dark theme is driven by the .theme-dark / .theme-light class on the layout root. */
+/* No page sets .theme-dark any more, so `dark:` utilities stay off instead of following the OS. */
 @custom-variant dark (&:where(.theme-dark, .theme-dark *));
 
+/*
+ * Colour themes (DESIGN.md, "The One Theme Block Rule"). Each theme sets only these eleven
+ * roles; everything else is derived below. Racing green ships as the default.
+ */
+:root,
+[data-theme='racing'] {
+	--ground: #04392d;
+	--g2: #0b4a3b;
+	--g3: #155c4a;
+	--metal: #d9c287;
+	--paper: #eef3ee;
+	--paper2: #e0e9e2;
+	--ink: #10201a;
+	--ink2: #43544b;
+	--line: #c6d4ca;
+	--on: #f4f2e8;
+	--on2: #b9ccc1;
+}
+[data-theme='brewster'] {
+	--ground: #1c3128;
+	--g2: #253f33;
+	--g3: #2f4d3f;
+	--metal: #d1aa7f;
+	--paper: #f0f1ec;
+	--paper2: #e3e6de;
+	--ink: #181f1b;
+	--ink2: #4a524c;
+	--line: #cfd4cb;
+	--on: #f3f0e9;
+	--on2: #c1c8bf;
+}
+[data-theme='jade'] {
+	--ground: #064a40;
+	--g2: #0b5b4f;
+	--g3: #13705f;
+	--metal: #9fe3c8;
+	--paper: #ebf5f1;
+	--paper2: #dbece5;
+	--ink: #0e2420;
+	--ink2: #3c5852;
+	--line: #c0dbd1;
+	--on: #f0f8f4;
+	--on2: #b3d6ca;
+}
+[data-theme='highland'] {
+	--ground: #13322a;
+	--g2: #1b4034;
+	--g3: #245040;
+	--metal: #d6bfe3;
+	--paper: #eff2ee;
+	--paper2: #e2e8e1;
+	--ink: #14201a;
+	--ink2: #46534b;
+	--line: #cbd5cc;
+	--on: #f3f1f4;
+	--on2: #c3cdc6;
+}
+
+/* Derived from the theme: warm paper, grid lines and a darker accent that can sit on paper. */
+:root,
+[data-theme] {
+	--pw: color-mix(in oklab, var(--paper) 90%, var(--metal));
+	--pw2: color-mix(in oklab, var(--paper2) 86%, var(--metal));
+	--lw: color-mix(in oklab, var(--line) 80%, var(--metal));
+	--accent-ink: color-mix(in oklab, var(--metal) 52%, var(--ink));
+	--serif: var(--font-besley), Besley, Georgia, serif;
+	--sans: var(--font-franklin), 'Libre Franklin', system-ui, sans-serif;
+
+	/* Older Tailwind tokens used by the project pages, mapped onto the paper palette. */
+	--c-primary: var(--pw);
+	--c-secondary: var(--ink);
+	--c-accent: var(--ground);
+	--c-accent-fill: var(--ground);
+	--c-muted: var(--ink2);
+	--c-hover: var(--pw2);
+	--c-placeholder: var(--ink2);
+}
+
 @theme {
-	--font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: var(--sans);
+	--font-serif: var(--serif);
 	--color-primary: var(--c-primary);
 	--color-secondary: var(--c-secondary);
 	/* accent is for text and links; accent-fill is for filled buttons with light text */
@@ -16,32 +96,41 @@
 	--transition-duration-400: 400ms;
 }
 
-:root,
-.theme-dark {
-	--c-primary: #1a2331;
-	--c-secondary: #fcfbfb;
-	/* #ff5a6e on #1a2331 is about 5.2:1, enough for body text */
-	--c-accent: #ff5a6e;
-	--c-accent-fill: #c42a40;
-	--c-muted: #a7adb6;
-	--c-hover: #374357;
-	--c-placeholder: rgba(255, 255, 255, 0.7);
-}
-
-.theme-light {
-	--c-primary: #fcfbfb;
-	--c-secondary: #1a2331;
-	--c-accent: #c42a40;
-	--c-accent-fill: #c42a40;
-	--c-muted: #5b6573;
-	--c-hover: #cbd5e1;
-	--c-placeholder: rgba(0, 0, 0, 0.5);
-}
-
-html {
-	margin: 0;
-	padding: 0;
-	scroll-behavior: smooth;
+@layer base {
+	html {
+		margin: 0;
+		padding: 0;
+		scroll-behavior: smooth;
+	}
+	body {
+		margin: 0;
+		padding: 0;
+		background: var(--pw);
+		color: var(--ink);
+		font: 400 18px/1.6 var(--sans);
+		-webkit-font-smoothing: antialiased;
+	}
+	::selection {
+		background: var(--metal);
+		color: var(--ground);
+	}
+	a {
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+	:focus-visible {
+		outline: 2px solid var(--ground);
+		outline-offset: 4px;
+	}
+	p,
+	li {
+		text-wrap: pretty;
+	}
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,16 +145,11 @@ html {
 	}
 }
 
-body {
-	font-family: var(--font-sans);
-	margin: 0;
-	padding: 0;
-}
-
-a:focus-visible,
-button:focus-visible {
-	outline: 3px solid var(--c-accent);
-	outline-offset: 2px;
+/* Project pages: page titles in the display serif. */
+#content article h1 {
+	font-family: var(--serif);
+	font-weight: 400;
+	color: var(--ground);
 }
 
 .a11y-hidden {

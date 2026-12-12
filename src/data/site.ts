@@ -87,15 +87,9 @@ export const experience: Role[] = [
 			'Secure-SDLC Engineering: built and ran a high-throughput platform on Spring Boot and AWS, with work on latency, reliability, CI/CD and observability.',
 			'Built a retrieval-augmented generation (RAG) prototype over internal governance policies.',
 			// TODO (optional): add the latency and availability results from your résumé, if you are comfortable publishing them.
+			// TODO (optional): one line on what you built during the 2022 internship.
+			'Joined after a 2022 summer analyst internship.',
 		],
-	},
-	{
-		org: 'Goldman Sachs',
-		orgUrl: 'https://www.goldmansachs.com/',
-		title: 'Summer Analyst (intern)',
-		place: 'Bengaluru, India',
-		dates: '2022',
-		points: ['TODO: one line on what you built during the internship.'],
 	},
 	{
 		org: 'Memboro',
@@ -113,7 +107,7 @@ export const experience: Role[] = [
 		title: 'B.Tech in Computer Science, CGPA 9.26',
 		place: 'New Delhi, India',
 		dates: '2019 – 2023',
-		points: [],
+		points: ['NLP research in the LCS2 lab, which led to the EROS paper.'],
 	},
 ];
 

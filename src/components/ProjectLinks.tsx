@@ -1,7 +1,7 @@
 import React from 'react';
 import { SiGithub } from 'react-icons/si';
 import { BiGlobe } from 'react-icons/bi';
-import SocialBadge from '../components/Hero/SocialBadge';
+import SocialBadge from './SocialBadge';
 
 type Props = {
 	link?: string;
