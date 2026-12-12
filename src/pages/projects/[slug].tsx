@@ -81,37 +81,72 @@ export default function Project({
 		return items;
 	}, [caseFields, hasMedia, hasTech, hasLinks]);
 
+	const spiedIds = useMemo(() => {
+		const mainIds = sections.filter(s => s.id !== 'media').map(s => s.id);
+		return mainIds.length > 0 ? mainIds : sections.map(s => s.id);
+	}, [sections]);
+	const spiedKey = spiedIds.join(',');
+	const defaultActiveId = spiedIds[0] ?? sections[0]?.id ?? '';
+
 	const [activeState, setActiveState] = useState<{ slug: string; id: string }>(
-		() => ({ slug: data.slug, id: sections[0]?.id ?? '' })
+		() => ({ slug: data.slug, id: defaultActiveId })
 	);
 
 	const activeSection =
 		activeState.slug === data.slug &&
 		sections.some(s => s.id === activeState.id)
 			? activeState.id
-			: (sections[0]?.id ?? '');
+			: defaultActiveId;
 
 	useEffect(() => {
-		if (!('IntersectionObserver' in window) || sections.length === 0) return;
+		if (!('IntersectionObserver' in window) || !spiedKey) return;
+		const ids = spiedKey.split(',');
+		const lastId = ids[ids.length - 1];
+		const updateActive = (id: string) => {
+			setActiveState(prev =>
+				prev.id === id && prev.slug === data.slug
+					? prev
+					: { slug: data.slug, id }
+			);
+		};
+		const isNearBottom = () =>
+			window.scrollY > 0 &&
+			window.innerHeight + window.scrollY >=
+				document.documentElement.scrollHeight - 48;
+
 		const io = new IntersectionObserver(
 			entries => {
+				if (isNearBottom() && lastId) {
+					updateActive(lastId);
+					return;
+				}
 				const topVisible = entries
 					.filter(entry => entry.isIntersecting)
 					.sort(
 						(a, b) => a.boundingClientRect.top - b.boundingClientRect.top
 					)[0];
 				if (topVisible) {
-					setActiveState({ slug: data.slug, id: topVisible.target.id });
+					updateActive(topVisible.target.id);
 				}
 			},
 			{ rootMargin: '-25% 0px -60% 0px' }
 		);
-		sections.forEach(({ id }) => {
+		ids.forEach(id => {
 			const el = document.getElementById(id);
 			if (el) io.observe(el);
 		});
-		return () => io.disconnect();
-	}, [data.slug, sections]);
+
+		const onScroll = () => {
+			if (isNearBottom() && lastId) {
+				updateActive(lastId);
+			}
+		};
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => {
+			io.disconnect();
+			window.removeEventListener('scroll', onScroll);
+		};
+	}, [data.slug, spiedKey]);
 
 	return (
 		<>
@@ -168,7 +203,11 @@ export default function Project({
 													activeSection === s.id ? 'location' : undefined
 												}
 												onClick={() =>
-													setActiveState({ slug: data.slug, id: s.id })
+													setActiveState(prev =>
+														prev.id === s.id && prev.slug === data.slug
+															? prev
+															: { slug: data.slug, id: s.id }
+													)
 												}
 											>
 												{s.label}

@@ -188,8 +188,8 @@ export default function ProjectHomePage({
 								<h1 className="archive-title">Projects archive</h1>
 							</div>
 							<p>
-								Recent AI systems case studies and earlier software work. Pick a
-								tab to filter by track.
+								Recent work across AI engineering, NLP, and robotics, plus
+								earlier software projects. Pick a tab for your track.
 							</p>
 						</div>
 

@@ -29,7 +29,13 @@ export default function SiteBar() {
 	}, [isHome]);
 
 	const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
-	const isProjects = pathname.startsWith('/projects');
+	const isProjectsIndex = pathname === '/projects' || pathname === '/projects/';
+	const isProjectDetail = pathname.startsWith('/projects/');
+	const projectsAriaCurrent = isProjectsIndex
+		? 'page'
+		: isProjectDetail
+			? 'true'
+			: undefined;
 
 	return (
 		<>
@@ -52,10 +58,7 @@ export default function SiteBar() {
 							>
 								Work
 							</a>
-							<Link
-								href="/projects"
-								aria-current={isProjects ? 'page' : undefined}
-							>
+							<Link href="/projects" aria-current={projectsAriaCurrent}>
 								Projects
 							</Link>
 							<a

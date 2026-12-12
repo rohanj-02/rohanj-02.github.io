@@ -144,7 +144,8 @@ export default function WorkLedger({
 					</Link>
 					{github && (
 						<span>
-							· {workSection.more} <a href={github.href}>GitHub</a>.
+							<span aria-hidden="true">· </span>
+							{workSection.more} <a href={github.href}>GitHub</a>.
 						</span>
 					)}
 				</p>
