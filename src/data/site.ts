@@ -16,7 +16,7 @@ export const profile = {
 	location: 'Urbana, IL',
 	email: 'rohan.jain02@gmail.com',
 	seeking:
-		'Looking for Summer 2027 AI engineering, ML and software engineering internships.',
+		'Looking for Summer 2027 AI/ML and software engineering internships.',
 };
 
 export type SocialLink = {
@@ -82,24 +82,23 @@ export const experience: Role[] = [
 		orgUrl: 'https://www.goldmansachs.com/',
 		title: 'Software Engineer II (promoted January 2026)',
 		place: 'Bengaluru, India',
-		// TODO: confirm exact start and end months.
-		dates: '2023 – 2026',
+		dates: 'Jul 2023 – Jul 2026',
 		points: [
-			'Secure-SDLC Engineering: built and ran a high-throughput platform on Spring Boot and AWS, with work on latency, reliability, CI/CD and observability.',
-			'Built a retrieval-augmented generation (RAG) prototype over internal governance policies.',
-			// TODO (optional): add the latency and availability results from your résumé, if you are comfortable publishing them.
-			// TODO (optional): one line on what you built during the 2022 internship.
-			'Joined after a 2022 summer analyst internship.',
+			'Secure-SDLC engineering: cut p99.9 latency from 60s to 500ms on services handling 1M+ requests a day (multi-level caching, asynchronous processing), and raised availability from 97% to 99.9% by re-architecting HAProxy failover.',
+			"Shipped the team's security CI/CD check as a Claude Code and GitHub Copilot skill, so developers get feedback in seconds instead of about 4 minutes.",
+			'Built a retrieval-augmented generation (RAG) service over internal governance policies with OpenAI APIs and FAISS.',
+			'Cut integration-test time by 70% with a Python regression suite, and moved workloads to AWS with Terraform.',
+			'As Software Engineer II, led delivery of 6 projects and mentored junior engineers through code and design reviews.',
+			'Joined after a 2022 summer analyst internship, where I moved 10GB+ of logs a day into BigQuery and made incident response 75% faster.',
 		],
 	},
 	{
 		org: 'Memboro',
 		title: 'Founding engineer',
 		place: 'Remote',
-		// TODO: confirm dates.
-		dates: '2020 – 2021',
+		dates: 'Sep 2020 – Mar 2022',
 		points: [
-			'Helped build a creator subscription platform from the ground up: React, Redux and Next.js front end, Django back end, Razorpay payments.',
+			'Helped build a creator subscription platform from the ground up (Django back end, Razorpay payments), and cut page load from 4.26s to 776ms by moving the front end from React to Next.js.',
 		],
 	},
 	{
@@ -107,8 +106,11 @@ export const experience: Role[] = [
 		orgUrl: 'https://www.iiitd.ac.in/',
 		title: 'B.Tech in Computer Science, CGPA 9.26',
 		place: 'New Delhi, India',
-		dates: '2019 – 2023',
-		points: ['NLP research in the LCS2 lab, which led to the EROS paper.'],
+		dates: 'Jul 2019 – Jun 2023',
+		points: [
+			'NLP research in the LCS2 lab (Jan 2022 – Aug 2023), which led to the EROS paper.',
+			'Awarded the Chanakya Fellowship for NLP research; won HackPSU 2021.',
+		],
 	},
 ];
 
@@ -137,8 +139,7 @@ export const publications: Publication[] = [
 export const research = {
 	lab: 'LCS2 (Laboratory for Computational Social Systems), IIIT Delhi',
 	labUrl: 'https://lcs2.in/',
-	// TODO: confirm dates.
-	dates: 'TODO: dates',
+	dates: 'Jan 2022 – Aug 2023',
 	summary:
 		'Undergraduate research in NLP with Dr. Md. Shad Akhtar, which led to the LREC-COLING 2024 paper above.',
 };

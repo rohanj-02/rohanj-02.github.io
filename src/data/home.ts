@@ -11,7 +11,8 @@ export const hero = {
 	finding:
 		'When I tested LLM judges, position bias showed up mainly in older small models.',
 	findingLink: { label: 'See the test', href: '#p-word-before-the-verdict' },
-	availability: 'Open to Summer 2027 AI/ML engineering internships',
+	availability:
+		'Open to Summer 2027 AI/ML and software engineering internships',
 };
 
 export const workSection = {
@@ -30,6 +31,9 @@ export const experienceSection = {
 
 export const contactSection = {
 	title: 'Hiring for Summer 2027?',
+	// One personal line, kept short on purpose.
+	offClock:
+		"Off the clock, I'm training for a marathon by mid-2027 and photographing landscapes wherever I travel.",
 };
 
 export type DiagramKind = 'swap' | 'grid45' | 'runs' | 'pipe';

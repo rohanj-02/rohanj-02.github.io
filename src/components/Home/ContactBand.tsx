@@ -22,6 +22,7 @@ export default function ContactBand() {
 					{github && <a href={github.href}>GitHub</a>}
 					{hasResume && <a href={RESUME_PATH}>Résumé (PDF)</a>}
 				</div>
+				<p className="aside">{contactSection.offClock}</p>
 			</div>
 		</section>
 	);
