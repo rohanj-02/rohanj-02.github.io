@@ -1,0 +1,49 @@
+# Rohan Jain
+
+> Software engineer moving into AI systems: Master of Computer Science (MCS) student at the University of Illinois Urbana-Champaign (UIUC, Aug 2026 – May 2028 expected), formerly Software Engineer II at Goldman Sachs (3 years, 2023–2026), B.Tech in Computer Science from IIIT Delhi (2019–2023), and co-author of an LREC-COLING 2024 paper (EROS). Focus areas: LLM evaluation, NLP, computer vision, robot learning, and production software engineering.
+
+## Key Pages
+
+- [Home](https://rohan-jain.com): Overview of Rohan Jain, recent AI/ML findings, work ledger, experience, and contact details.
+- [Projects](https://rohan-jain.com/projects): Full index of recent AI/ML case studies and earlier software engineering projects.
+
+## Background & Experience
+
+- **University of Illinois Urbana-Champaign (UIUC)** — Master of Computer Science, AI systems focus (Aug 2026 – May 2028 expected). Coursework: CS 444 (Deep Learning for Computer Vision), CS 546 (Advanced NLP), CS 588 (Autonomous Vehicle System Engineering), ECE 587 (Robot Learning).
+- **RailTEC, UIUC** — Data science, track geometry (Fall 2026 – present). Aligning railway inspection-car runs, measuring sensor noise, and training gradient-boosted forecasting models over 1–12 month horizons.
+- **Goldman Sachs** — Software Engineer II, Secure-SDLC Engineering (2023 – 2026, promoted January 2026; joined after 2022 summer analyst internship). Built and operated a high-throughput platform on Spring Boot and AWS, plus an internal RAG prototype over governance policies.
+- **Memboro** — Founding engineer (2020 – 2021). Built a creator subscription platform with React, Redux, Next.js, Django, and Razorpay.
+- **IIIT Delhi** — B.Tech in Computer Science, CGPA 9.26 (2019 – 2023). Undergraduate NLP research in the LCS2 lab with Dr. Md. Shad Akhtar.
+
+## Recent Case Studies & AI/ML Projects
+
+- [Word Before the Verdict](https://rohan-jain.com/projects/word-before-the-verdict): Do LLM judges change their verdict based on answer order, source or recency? A bias study across open models, with bias claimed only when it beats re-run noise. (Python, PyTorch, Hugging Face, JudgeBench, RewardBench)
+- [Binocular](https://rohan-jain.com/projects/binocular): Fusing two frozen foundation models, SAM3 and DINOv3, for binary segmentation of hard scenes, with evaluation I could trust before any comparison. (PyTorch, SAM3, DINOv3, U-Net)
+- [Track alignment forecasting (RailTEC)](https://rohan-jain.com/projects/railtec): Machine learning on real railway inspection data: forecasting how track alignment degrades between maintenance cycles. (Python, BigQuery, XGBoost, pandas)
+- [Expense extractor](https://rohan-jain.com/projects/expense-extractor): An LLM pipeline that turns bank statements and transaction emails into clean expense records, with a ground-truth evaluation set built before the features. (Python, LLMs, Embeddings, FastAPI, Gmail API)
+- [iFind](https://rohan-jain.com/projects/ifind): An Android navigation app that combines on-device perception, image captioning and AR spatial tracking. (Android, TensorFlow Lite, ViT-GPT2, ARCore)
+
+## Earlier Projects (2020–2021)
+
+- [The Snap Fuel](https://rohan-jain.com/projects/thesnapfuel): A freelance project for a startup for users to book tickets to an event and making a marketplace for enabling the trading of those NFT tickets. Developed the front end using Nextjs. (Nextjs, Tailwind)
+- [Styra](https://rohan-jain.com/projects/styra): A chrome extension that detects change in browser surfing behaviour of the user and alerts the user when they are distracted. It helps you stay productive and on track of your goals. This project won the 1st prize in HackPSU'21. (JavaScript, ChromeExtension, Python, Tensorflow, Keras, Django)
+- [Speech Emotion Recognition](https://rohan-jain.com/projects/ser): Implemented state-of-the-art DL models to recognise emotions from speech. Used MFCC and spectrogram features from audio as input to the CNN model on top of fine-tuned AlexNet with an attention mechanism to reach an accuracy of 82% on the EMO DB dataset. (Pytorch)
+- [Memboro](https://rohan-jain.com/projects/memboro): A social media platform that connects a content creator with their fans. Fans can subscribe to tiers and get access to exclusive content (React, Redux, Razorpay, Nextjs, Django)
+- [Reset MSM](https://rohan-jain.com/projects/resetmsm): A freelance project for an e-commerce platform for people to book instructors for yoga and personal wellness. Complete with a login and payment system. (React, Redux, AWS Amplify, Stripe)
+- [Library Portal Revamp IIITD](https://rohan-jain.com/projects/library): A revamp of the IIIT Delhi library portal using Svelte and Sapper, with Drupal as a headless content management system. (Svelte, Sapper, Drupal)
+- [Color Switch](https://rohan-jain.com/projects/colorswitch): A clone of the popular game Color Switch made for Advanced Programming course in my 3rd semester. The focus of the project was to learn OOP concepts in Java. (Java, JavaFX)
+- [Rummy](https://rohan-jain.com/projects/rummy): The popular card game, Rummy implemented using python's pygame library. The game is played between player and computer. The project was made in the Introduction To Programming course in my 1st semester of BTech. (Python, Pygame)
+- [PIXELS](https://rohan-jain.com/projects/pixels): An aesthetically designed, fun-to-interact-with art installation that reacts to a person's movement, and conveys a feeling of friendliness to the viewer. (C++, Arduino)
+
+## Publications & Documents
+
+- [EROS: Entity-Driven Controlled Policy Document Summarization (LREC-COLING 2024)](https://aclanthology.org/2024.lrec-main.551): Co-authored by Joykirat Singh, Sehban Fazili, Rohan Jain, and Md. Shad Akhtar. Introduced the PD-Sum dataset (150 policy documents, 9,094 labeled entities) and a span-based privacy-entity extractor (0.58 F1) with PPO-steered summarization.
+- [EROS arXiv Preprint](https://arxiv.org/abs/2403.00141): Open-access preprint of the LREC-COLING 2024 EROS paper.
+- [Speech Emotion Recognition Paper (PDF)](https://rohan-jain.com/docs/SER_Paper.pdf): Deep learning models for speech emotion recognition using MFCC and spectrogram features on the EMO DB dataset.
+- [Contact & Résumé Request](https://rohan-jain.com/#contact): Résumé PDF available upon request via rohan.jain02@gmail.com.
+
+## Profiles & Contact
+
+- [GitHub](https://github.com/rohanj-02): Open-source repositories and project code.
+- [LinkedIn](https://www.linkedin.com/in/rohanj02/): Professional profile and experience history.
+- [Email](mailto:rohan.jain02@gmail.com): Direct contact (Urbana, IL).
