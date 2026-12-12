@@ -39,7 +39,8 @@
 .dark a:hover {
 	color: var(--metal-text, var(--metal));
 }
-.dark :focus-visible {
+.dark :focus-visible,
+.bar :focus-visible {
 	outline-color: var(--metal-text, var(--metal));
 }
 
@@ -265,13 +266,6 @@ nav.top .r a[aria-current] {
 	border-radius: 50%;
 	background: var(--metal);
 	vertical-align: 2px;
-}
-.fl .trackline {
-	margin: 20px 0 0;
-}
-.fl .trackline a {
-	color: var(--metal-text, var(--metal));
-	font-weight: 600;
 }
 .fl .portrait {
 	margin: 0;
@@ -507,6 +501,8 @@ nav.top .r a[aria-current] {
 	color: var(--ink2);
 }
 .fl .more a {
+	display: inline-block;
+	padding: 12px 0;
 	color: var(--ground);
 	font-weight: 600;
 }
@@ -628,8 +624,12 @@ nav.top .r a[aria-current] {
 		font-size: 15px;
 	}
 }
+/* On small phones the RJ mark stands in for the name, so all three links fit. */
 @media (max-width: 420px) {
-	nav.top .r a:nth-child(2) {
+	nav.top > a strong {
 		display: none;
+	}
+	nav.top .r {
+		gap: 16px;
 	}
 }

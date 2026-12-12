@@ -2,12 +2,11 @@ import Image from 'next/image';
 import { hero } from '@/data/home';
 import { profile, socials, hasResume, RESUME_PATH } from '@/data/site';
 import { BLOB_PATH, TOPO_INNER, TOPO_VIEWBOX } from './art';
-import { TrackFilter, filterLabel, countFor, TOTAL } from './tracks';
 
 const linkedin = socials.find(s => s.kind === 'linkedin');
 const github = socials.find(s => s.kind === 'github');
 
-export default function Hero({ track }: { track: TrackFilter }) {
+export default function Hero() {
 	return (
 		<header className="hero dark" id="top">
 			<svg
@@ -58,13 +57,6 @@ export default function Hero({ track }: { track: TrackFilter }) {
 						{hasResume && <a href={RESUME_PATH}>Résumé (PDF)</a>}
 						<p className="avail">{hero.availability}</p>
 					</div>
-					{track !== 'all' && (
-						<p className="trackline">
-							<a href="#work">
-								{`Showing ${countFor(track)} ${filterLabel(track)} projects of ${TOTAL}. Jump to them`}
-							</a>
-						</p>
-					)}
 				</div>
 				<figure className="portrait">
 					<Image

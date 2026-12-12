@@ -30,7 +30,19 @@ export default function SiteBar() {
 			const el = document.getElementById(id);
 			if (el) io.observe(el);
 		});
-		return () => io.disconnect();
+		// The contact band is short, so it never reaches the observer's band: mark it at the bottom.
+		const atBottom = () => {
+			if (
+				window.innerHeight + window.scrollY >=
+				document.documentElement.scrollHeight - 4
+			)
+				setCurrent('contact');
+		};
+		window.addEventListener('scroll', atBottom, { passive: true });
+		return () => {
+			io.disconnect();
+			window.removeEventListener('scroll', atBottom);
+		};
 	}, [isHome]);
 
 	const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
