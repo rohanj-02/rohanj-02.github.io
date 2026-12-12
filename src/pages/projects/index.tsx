@@ -10,7 +10,7 @@ import { buildProjectsJsonLd } from '@/lib/schema';
 
 const TITLE = 'Projects | Rohan Jain';
 const DESCRIPTION =
-	'Projects by Rohan Jain: LLM evaluation, segmentation, document extraction and earlier full-stack work.';
+	'Projects by Rohan Jain across AI engineering, NLP, and robotics and vision, plus earlier work.';
 
 type ArchiveFilter = 'all' | Track | 'earlier';
 
@@ -186,7 +186,7 @@ export default function ProjectHomePage({
 							</div>
 							<p>
 								Recent work across AI engineering, NLP, and robotics, plus
-								earlier software projects. Pick a tab for your track.
+								earlier projects. Pick a tab for your track.
 							</p>
 						</div>
 
@@ -265,7 +265,7 @@ export default function ProjectHomePage({
 										aria-labelledby="earlier-work-h"
 									>
 										<h2 id="earlier-work-h" className="archive-section-h">
-											Earlier work (2020–2021)
+											Earlier work
 										</h2>
 										<ul className="archive-grid is-compact">
 											{filteredEarlier.map(proj => (

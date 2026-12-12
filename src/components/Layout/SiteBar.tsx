@@ -62,7 +62,6 @@ export default function SiteBar() {
 								Projects
 							</Link>
 							<a
-								className="nav-exp"
 								href={href('experience')}
 								aria-current={
 									isHome && current === 'experience' ? 'true' : undefined

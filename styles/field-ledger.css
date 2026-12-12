@@ -1112,6 +1112,19 @@ nav.top .r a[aria-current] {
 	}
 }
 @media (max-width: 560px) {
+	.wrap {
+		padding: 0 16px;
+	}
+	nav.top {
+		gap: 12px;
+	}
+	nav.top .r {
+		gap: 12px;
+		font-size: 14px;
+	}
+	nav.top a {
+		white-space: nowrap;
+	}
 	.fl .tabs {
 		gap: 4px;
 	}
@@ -1121,7 +1134,13 @@ nav.top .r a[aria-current] {
 	}
 }
 @media (max-width: 420px) {
-	nav.top .r .nav-exp {
-		display: none;
+	nav.top {
+		gap: 8px;
+		font-size: 14px;
+	}
+	nav.top .r {
+		gap: 10px;
+		font-size: 13px;
+		overflow-x: auto;
 	}
 }
