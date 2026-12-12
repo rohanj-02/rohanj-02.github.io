@@ -98,7 +98,8 @@ export const experience: Role[] = [
 		place: 'Remote',
 		dates: 'Sep 2020 – Mar 2022',
 		points: [
-			'Helped build a creator subscription platform from the ground up (Django back end, Razorpay payments), and cut page load from 4.26s to 776ms by moving the front end from React to Next.js.',
+			'Helped build a social platform for the creator economy from the ground up, where creators offer paid subscription tiers to fans, much like Patreon (Django back end, Razorpay payments).',
+			'Cut page load from 4.26s to 776ms by moving the front end from React to Next.js.',
 		],
 	},
 	{
