@@ -30,7 +30,12 @@ export default function ProjectSection({
 				}
 			>
 				{projects.map(proj => (
-					<ProjectCard key={proj.slug} project={proj} compact={compact} />
+					<ProjectCard
+						key={proj.slug}
+						project={proj}
+						compact={compact}
+						inverted={inverted}
+					/>
 				))}
 			</div>
 			{seeAll && (

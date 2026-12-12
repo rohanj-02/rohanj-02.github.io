@@ -8,6 +8,16 @@ interface BadgeProps {
 
 export default function SocialBadge(props: BadgeProps) {
 	const external = props.link.startsWith('http');
+	const decorativeIcon = React.isValidElement(props.icon)
+		? React.cloneElement(
+				props.icon as React.ReactElement<Record<string, unknown>>,
+				{
+					'aria-hidden': 'true',
+					focusable: 'false',
+					role: undefined,
+				}
+			)
+		: props.icon;
 	return (
 		<div className="m-2 rounded-full flex transition-transform duration-200 hover:-translate-y-1">
 			<a
@@ -17,7 +27,7 @@ export default function SocialBadge(props: BadgeProps) {
 				className="p-2 text-center h-11 w-11 hover:text-accent transition duration-200"
 			>
 				<span className="a11y-hidden">{props.iconName}</span>
-				{props.icon}
+				{decorativeIcon}
 			</a>
 		</div>
 	);

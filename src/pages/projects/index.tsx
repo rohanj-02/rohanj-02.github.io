@@ -178,7 +178,7 @@ export default function ProjectHomePage({
 			<SeoHead title={TITLE} description={DESCRIPTION} path="/projects" />
 			<JsonLd data={jsonLd} />
 			<div className="fl">
-				<main className="paper">
+				<main id="main-content" tabIndex={-1} className="paper scroll-mt-20">
 					<div className="page archive-page">
 						<div className="head">
 							<div>

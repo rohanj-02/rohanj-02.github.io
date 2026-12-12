@@ -52,8 +52,8 @@ export default function SiteBar() {
 
 	return (
 		<>
-			<a className="skip" href={isHome ? '#work' : '#content'}>
-				{isHome ? 'Skip to work' : 'Skip to content'}
+			<a className="skip" href={isHome ? '#work' : '#main-content'}>
+				{isHome ? 'Skip to work' : 'Skip to main content'}
 			</a>
 			<div className="bar">
 				<div className="wrap">

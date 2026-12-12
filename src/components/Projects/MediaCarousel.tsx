@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { useState } from 'react';
 import { AnimatePresence, MotionProps, PanInfo } from 'motion/react';
 import styles from './MediaCarousel.module.css';
 import {
@@ -7,15 +6,22 @@ import {
 	BsCaretLeftFill,
 	BsFullscreen,
 } from 'react-icons/bs';
+import { MediaMeta } from '@/types/project';
 import MediaObject from './MediaObject';
 
 type Props = {
 	media: string[];
 	slug: string;
+	projectName: string;
+	mediaMeta?: Record<string, MediaMeta>;
+	page: number;
+	direction: number;
+	paginate: (newDirection: number) => void;
 	style?: React.CSSProperties;
 	objectFit: string;
 	showFullScreenButton?: boolean;
 	setOpen?: (arg0: boolean) => void;
+	fullscreenButtonRef?: React.RefObject<HTMLButtonElement | null>;
 };
 
 const fadeInDistance = 200;
@@ -52,21 +58,26 @@ const swipePower = (offset: number, velocity: number) => {
 function MediaCarousel({
 	media,
 	slug,
+	projectName,
+	mediaMeta,
+	page,
+	direction,
+	paginate,
 	style = {},
 	objectFit,
 	showFullScreenButton = false,
 	setOpen,
+	fullscreenButtonRef,
 }: Props) {
-	const [[page, direction], setPage] = useState([0, 0]);
 	const mediaIndex = wrap(0, media.length, page);
+	const currentFilePath = media[mediaIndex];
+	const currentMeta = mediaMeta?.[currentFilePath];
+	const currentAlt =
+		currentMeta?.alt || `${projectName || slug} screenshot ${mediaIndex + 1}`;
+	const hasMultiple = media.length > 1;
 
-	const paginate = (newDirection: number) => {
-		setPage([page + newDirection, newDirection]);
-	};
 	const mediaProps = {
 		key: page,
-		src: media[mediaIndex],
-		alt: slug,
 		custom: direction,
 		variants: variants,
 		initial: 'enter',
@@ -76,13 +87,14 @@ function MediaCarousel({
 			x: { type: 'spring', stiffness: 300, damping: 30 },
 			opacity: { duration: 0.4 },
 		},
-		drag: 'x',
+		drag: hasMultiple ? 'x' : false,
 		dragConstraints: { left: 0, right: 0 },
 		dragElastic: 1,
 		onDragEnd: (
 			_: MouseEvent | TouchEvent | PointerEvent,
 			{ offset, velocity }: PanInfo
 		) => {
+			if (!hasMultiple) return;
 			const swipe = swipePower(offset.x, velocity.x);
 
 			if (swipe < -swipeConfidenceThreshold) {
@@ -93,60 +105,106 @@ function MediaCarousel({
 		},
 	};
 
-	const handleArrowKeys = (e: KeyboardEvent): void => {
-		if (e.key === 'ArrowRight') {
-			paginate(1);
-		}
-		if (e.key === 'ArrowLeft') {
-			paginate(-1);
-		}
-	};
-
 	useEffect(() => {
+		if (media.length <= 1) return;
+
+		const handleArrowKeys = (e: KeyboardEvent): void => {
+			const target = e.target as HTMLElement | null;
+			if (
+				target &&
+				(target.tagName === 'INPUT' ||
+					target.tagName === 'TEXTAREA' ||
+					target.tagName === 'SELECT' ||
+					target.tagName === 'VIDEO' ||
+					target.tagName === 'AUDIO' ||
+					Boolean(target.closest('video, audio')) ||
+					target.isContentEditable)
+			) {
+				return;
+			}
+			if (e.key === 'ArrowRight') {
+				paginate(1);
+			}
+			if (e.key === 'ArrowLeft') {
+				paginate(-1);
+			}
+		};
+
 		document.addEventListener('keydown', handleArrowKeys);
 		return () => {
 			document.removeEventListener('keydown', handleArrowKeys);
 		};
-	});
+	}, [paginate, media.length]);
 
 	return (
-		<>
+		<div
+			role="region"
+			aria-roledescription="carousel"
+			aria-label={`${projectName} media`}
+		>
 			<div className={styles['example-container']} style={style}>
 				<AnimatePresence initial={false} custom={direction} mode="wait">
 					<MediaObject
+						key={page}
 						objectFit={objectFit}
-						filePath={media[mediaIndex]}
+						filePath={currentFilePath}
+						alt={currentAlt}
+						projectName={projectName}
+						slideIndex={mediaIndex}
+						meta={currentMeta}
 						mediaProps={mediaProps as unknown as MotionProps}
 					/>
 				</AnimatePresence>
-				<button
-					type="button"
-					aria-label="Next image"
-					className={`${styles.next} bg-secondary text-primary w-10 h-10 rounded-full transition duration-200 shadow-lg hover:bg-primary hover:text-accent`}
-					onClick={() => paginate(1)}
-				>
-					<BsCaretRightFill />
-				</button>
-				<button
-					type="button"
-					aria-label="Previous image"
-					className={`${styles.prev} bg-secondary text-primary w-10 h-10 rounded-full transition duration-200 shadow-lg hover:bg-primary hover:text-accent`}
-					onClick={() => paginate(-1)}
-				>
-					<BsCaretLeftFill />
-				</button>
+				{hasMultiple && (
+					<>
+						<button
+							type="button"
+							aria-label="Next slide"
+							className={`${styles.next} bg-secondary text-primary w-10 h-10 rounded-full transition duration-200 shadow-lg hover:bg-primary hover:text-accent`}
+							onClick={() => paginate(1)}
+						>
+							<BsCaretRightFill aria-hidden="true" focusable="false" />
+						</button>
+						<button
+							type="button"
+							aria-label="Previous slide"
+							className={`${styles.prev} bg-secondary text-primary w-10 h-10 rounded-full transition duration-200 shadow-lg hover:bg-primary hover:text-accent`}
+							onClick={() => paginate(-1)}
+						>
+							<BsCaretLeftFill aria-hidden="true" focusable="false" />
+						</button>
+					</>
+				)}
 				{showFullScreenButton && setOpen && (
 					<button
+						ref={fullscreenButtonRef}
 						type="button"
-						aria-label="Open full screen"
-						className={`${styles.fullscreen} bg-secondary text-primary w-10 h-10 rounded-md transition duration-200 shadow-md hover:text-accent`}
+						aria-label="Open fullscreen media viewer"
+						className={`${styles.fullscreen} bg-secondary text-primary w-10 h-10 rounded-md transition duration-200 shadow-md hover:bg-primary hover:text-accent`}
 						onClick={() => setOpen(true)}
 					>
-						<BsFullscreen style={{ opacity: 1 }} />
+						<BsFullscreen
+							aria-hidden="true"
+							focusable="false"
+							style={{ opacity: 1 }}
+						/>
 					</button>
 				)}
 			</div>
-		</>
+			{hasMultiple && (
+				<div className="mt-2 flex items-center justify-center">
+					<span
+						aria-hidden="true"
+						className="text-xs font-medium text-muted tabular-nums"
+					>
+						{mediaIndex + 1} / {media.length}
+					</span>
+					<span className="a11y-hidden" aria-live="polite" aria-atomic="true">
+						Slide {mediaIndex + 1} of {media.length}
+					</span>
+				</div>
+			)}
+		</div>
 	);
 }
 

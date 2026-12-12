@@ -172,7 +172,7 @@ export default function Project({
 			/>
 			<JsonLd data={jsonLd} />
 			<div className="fl">
-				<main className="paper">
+				<main id="main-content" tabIndex={-1} className="paper scroll-mt-20">
 					<article className="page case-page">
 						<nav className="case-crumb" aria-label="Breadcrumb">
 							<ol>
@@ -246,7 +246,12 @@ export default function Project({
 									aria-label="Project media"
 									className="case-media case-section"
 								>
-									<MediaCarouselWrapper media={media} slug={data.slug} />
+									<MediaCarouselWrapper
+										media={media}
+										slug={data.slug}
+										projectName={data.name}
+										mediaMeta={data.mediaMeta}
+									/>
 								</section>
 							)}
 
