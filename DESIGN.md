@@ -263,13 +263,13 @@ Motion explains what changed and otherwise stays out of the way. It lives in `st
 - **Ledger.** Section heads rise while their double rule is ruled in from the left; rows below the fold rise in once; method diagrams draw their lines the first time they scroll into view. Changing the track filter fades out rows that no longer match, then slides the rest into place and fades new ones in.
 - **Top bar.** One crimson underline slides to the section in view; a 2px crimson line along the bar's bottom edge shows reading progress where scroll-driven animation is supported.
 - **Hover.** Every link and button changes two things. Text links turn crimson while a 2px crimson bar draws in from the left; the crimson button and the copy button fill with chalk from the left and their text turns navy; filter tabs rise 3px on a white face with a crimson outline, label and glyph (brighter than at rest, never greyer).
-- **Cursor.** Mouse and trackpad only, and drawn by the system so it never lags: a navy arrow with a chalk edge that turns crimson over anything clickable. Form fields keep the text caret.
+- **Cursor.** Mouse and trackpad only. A navy arrow with a chalk edge becomes a crimson pointing hand over anything clickable; the arrow shrinks and turns away as the hand turns in (260ms), and back again on leaving. It sits exactly on the pointer, with no easing or trail. With reduced motion, the same two shapes are plain system cursors. Form fields keep the text caret.
 
 ### Named Rules
 
 **The Visible By Default Rule.** Nothing is hidden before script runs. Reveal states are classes added by script, and only to content still below the fold.
 
-**The Reduced Motion Rule.** With `prefers-reduced-motion: reduce` there is no canvas, no entrance or reveal, and filter changes are instant. Colour and state changes remain.
+**The Reduced Motion Rule.** With `prefers-reduced-motion: reduce` there is no canvas, no animated cursor, no entrance or reveal, and filter changes are instant. Colour and state changes remain.
 
 ## Do's and Don'ts
 
