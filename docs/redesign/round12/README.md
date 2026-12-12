@@ -34,3 +34,16 @@ C1 with a large portrait on the right of the opening screen (a 4:5 crop of the H
 26/36 (72%, Good), heuristic 10 n/a. On the /28 basis used in rounds 9 and 10 (7, 9 and 10 n/a) that's 20/28; M2 was 19/28 and M3 18/28. Full report: `.impeccable/critique/2026-12-12T14-11-22Z__docs-redesign-round12-c1-html.md`.
 
 Fonts: the detector's overused-font rule flags none of Source Serif 4, Schibsted Grotesk or JetBrains Mono. The design review called the serif + grotesk + mono trio itself a reflex kit, JetBrains Mono most of all. `shots/fonts-hero.jpg` and `shots/fonts-row.jpg` show C2 in the current fonts and three alternatives: Besley + Libre Franklin; Spectral + Public Sans + Fragment Mono; Literata + Atkinson Hyperlegible Next + Atkinson Hyperlegible Mono.
+
+## C3
+
+C2 with Rohan's picks after the C1 critique (built by `c3.py`):
+
+- Portrait cut out as an irregular blob, with four gold contour lines around it (the same contour motif as the hero background). The small phone photo uses the same blob.
+- Fonts: Besley for headlines and results, Libre Franklin for everything else, with tabular figures for dates. No monospace.
+- Racing green is the default theme. The other three stay on the switcher.
+- Colour carried through: the hero lifts from ground to g2, the contact band is g2, the paper and grid lines are tinted a little toward each theme's accent, and a darker accent (`--accent-ink`) draws the section rules, the active tab's bottom edge and the EROS numbers.
+- Proof above the fold: the hero is shorter, so the "Work, and what it showed" heading is on the first screen at 1440x900. The sub-line is replaced by one linked finding ("Latest finding", from the Word Before the Verdict row).
+- "Résumé (PDF)" in the hero and contact band (links to `resume.pdf`, which Rohan still has to supply), and "Open to Summer 2027 AI/ML engineering internships".
+
+Checks: no sideways scroll at 1440 or 390. Detector across four themes and both sizes: grid-paper advisory (kept on purpose), racing's known gray-on-color false positive, and on brewster only a cream-palette advisory because the tan-tinted paper reads as cream.
