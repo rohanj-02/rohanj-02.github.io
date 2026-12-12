@@ -45,7 +45,7 @@ PROJECTS = [
          role="Built the team's shared evaluation harness.", code="https://github.com/rohanj-02/word-before-verdict", art="swap"),
     dict(slug="binocular", name="Binocular", when="Fall 2026", where="CS 444, UIUC", tracks=["robotics", "ai"],
          tested="Fusing two frozen foundation models, SAM3 and DINOv3, into an attention-gated U-Net for binary segmentation of cluttered and camouflaged scenes.",
-         showed="Before comparing anything, our evaluator reproduced SAM2-UNeXT's published scores on 45 of 45 dataset and metric pairs. In controlled swaps, DINOv3 beat ViT-L by 0.57 S-measure points.",
+         showed="Before comparing anything, our evaluator reproduced SAM2-UNeXT's published scores on 45 of 45 dataset and metric pairs. In controlled swaps, DINOv3 beat ViT-L by 0.57 S-measure points on a 0 to 100 scale.",
          role="Data pipelines, validation tuning and the evaluation code. With Kinjalk Parth and Yashwin Agrawal.", code="https://github.com/MasterKinjalk/Binocular", art="grid45"),
     dict(slug="railtec", name="Track alignment forecasting", when="Fall 2026 to now", where="RailTEC, UIUC", tracks=["robotics", "ai"],
          tested="Forecasting how railway track alignment degrades between maintenance cycles, from repeated inspection-car runs that are noisy and never line up exactly.",
@@ -55,9 +55,6 @@ PROJECTS = [
          tested="An LLM pipeline that turns bank statements and transaction emails into expense records, each purchase counted once.",
          showed="Built the hand-labelled ground-truth set first, so every change is checked against it. Nothing reaches the database without passing a review screen.",
          role="Solo: design, pipeline, evaluation and review UI.", code="https://github.com/rohanj-02/expense-tracker-ai", art="pipe"),
-    dict(slug="ifind", name="iFind", when="Undergraduate", where="Android app", tracks=["robotics", "ai"],
-         tested="An Android navigation app that runs perception on the phone with TensorFlow Lite, describes the scene with a ViT-GPT2 captioner and tracks position with ARCore.",
-         showed="", role="", code="", art=""),
 ]
 PAPER_ITEM = dict(slug="eros", name="EROS: entity-driven policy summarization", when="2024", where="LREC-COLING, Torino", tracks=["nlp"],
     tested="Privacy policies bury the details people care about. We built PD-Sum, 150 policies with 9,094 labelled entities, and steered summaries toward those entities with PPO.",
@@ -103,7 +100,7 @@ def art(kind, w=320):
 <path d="M176 17h40M208 11l8 6-8 6M176 97h40M208 91l8 6-8 6"/><path d="M92 34c0 20 52 26 52 46M144 34c0 20-52 26-52 46" stroke-dasharray="3 4" opacity=".7"/></g>
 <g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle"><text x="92" y="22">A</text><text x="144" y="22">B</text><text x="92" y="102">B</text><text x="144" y="102">A</text></g>
 <g font-size="13" fill="currentColor"><text x="226" y="22">picks A</text><text x="226" y="102">picks A?</text></g>
-<text x="0" y="140" font-size="12" fill="currentColor" opacity=".8">Same pair, swapped. Repeat runs set the noise floor.</text></svg><figcaption>How the bias test works</figcaption></figure>'''
+<text x="0" y="140" font-size="13" fill="currentColor" opacity=".8">Same pair, swapped. Repeat runs set the noise floor.</text></svg><figcaption>How the bias test works</figcaption></figure>'''
     if kind == "grid45":
         cells = ""
         for i in range(45):
@@ -123,10 +120,10 @@ def art(kind, w=320):
         g = ""
         for i, s in enumerate(steps):
             y = i * 26 + 4
-            g += f'<rect x="0" y="{y}" width="190" height="20" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="10" y="{y+14.5}" font-size="12" fill="currentColor">{s}</text>'
+            g += f'<rect x="0" y="{y}" width="190" height="20" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="10" y="{y+14.5}" font-size="13" fill="currentColor">{s}</text>'
             if i < len(steps) - 1:
                 g += f'<path d="M95 {y+20}v6" stroke="currentColor" stroke-width="1.4"/>'
-        g += '<g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M190 14h40v104h-40M222 110l8 8-8 8" /></g><text x="236" y="70" font-size="12" fill="currentColor">checked</text><text x="236" y="85" font-size="12" fill="currentColor">against</text><text x="236" y="100" font-size="12" fill="currentColor">labels</text>'
+        g += '<g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M190 14h40v104h-40M222 110l8 8-8 8" /></g><text x="236" y="70" font-size="13" fill="currentColor">checked</text><text x="236" y="85" font-size="13" fill="currentColor">against</text><text x="236" y="100" font-size="13" fill="currentColor">labels</text>'
         return f'<figure class="art"><svg viewBox="0 0 300 134" role="img" aria-labelledby="pipt"><title id="pipt">Pipeline stages: statements and emails, extract to a schema, match merchant, deduplicate, human review; every stage is checked against a hand-labelled set.</title>{g}</svg><figcaption>Every stage checked against a labelled set</figcaption></figure>'
     if kind == "paper":
         return '''<figure class="art"><dl class="nums"><div><dt>Policies</dt><dd>150</dd></div><div><dt>Labelled entities</dt><dd>9,094</dd></div><div><dt>Extraction F1</dt><dd>0.58</dd></div></dl><figcaption>PD-Sum, the dataset we built</figcaption></figure>'''
@@ -188,3 +185,16 @@ def links(p, cls="links"):
     return f'<p class="{cls}"><a class="go" href="{href}">{label} {ICON_ARROW}</a>{code}{arx}</p>'
 
 THEME_WIDGET_CSS += """@media (max-width:560px){.themer{right:8px;bottom:8px;padding:6px 8px;gap:4px}.themer span{display:none}.themer button{width:24px;height:24px}}"""
+
+def sticky_bar(cls="sbar"):
+    return f'<nav class="{cls}" aria-label="Sections" data-spy><a class="sb-name" href="#top">Rohan Jain</a><span class="sb-links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span><a class="sb-mail" href="mailto:{EMAIL}">Email me</a></nav>'
+
+STICKY_CSS = """
+.sbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px 28px;padding:0 32px;min-height:56px;background:var(--ground);color:var(--on);border-bottom:1px solid color-mix(in oklab,var(--metal) 45%,transparent)}
+.sbar a{display:inline-flex;align-items:center;min-height:44px;color:var(--on2);text-decoration:none;font-weight:700;font-size:16px;border-bottom:2px solid transparent}
+.sbar .sb-name{color:var(--metal);margin-right:auto}
+.sbar .sb-links{display:flex;gap:0 24px}
+.sbar a[aria-current]{color:var(--on);border-bottom-color:var(--metal)}
+.sbar .sb-mail{color:var(--ground);background:var(--metal);padding:0 16px;border-radius:2px;min-height:40px;border:0}
+@media (max-width:640px){.sbar{padding:0 16px;gap:0 16px}.sbar .sb-name{display:none}.sbar .sb-links{gap:0 16px;margin-right:auto}.sbar .sb-mail{padding:0 12px}}
+"""

@@ -28,7 +28,7 @@ def roles():
         out += f'<li><div class="c-when"><span class="d">{E(r["dates"])}</span></div><div class="c-what"><h3>{E(r["org"])}</h3><p class="role">{E(r["title"])}</p></div><div class="c-show">{"<ul>"+pts+"</ul>" if pts else ""}</div></li>'
     return out
 
-css = r'''
+css = STICKY_CSS + r'''
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--metal);color:var(--ground)}
@@ -40,7 +40,7 @@ p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 .cover .topo.hi{transform:translate(1px,1px)}
 .fillet{position:relative;margin:20px;border:1px solid color-mix(in oklab,var(--metal) 70%,transparent);outline:1px solid color-mix(in oklab,var(--metal) 35%,transparent);outline-offset:6px;min-height:calc(100svh - 40px);display:flex;flex-direction:column}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 32px;flex-wrap:wrap}
-.mono{font:400 15px/1 "Gloock",serif;color:var(--metal);text-decoration:none;font-size:22px}
+.mono{font:400 22px/1 "Gloock",serif;color:var(--metal);text-decoration:none;display:inline-flex;align-items:center;min-width:44px;min-height:44px}
 .bar nav{display:flex;gap:4px 26px;flex-wrap:wrap}.bar nav a{color:var(--on2);text-decoration:none;font-weight:700;font-size:16px;padding:12px 0}.bar nav a:hover{color:var(--metal)}
 .title{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center;padding:24px 64px 72px}
 h1{margin:0;font:400 clamp(64px,9.6vw,150px)/.92 "Gloock",serif;color:var(--metal);letter-spacing:-.01em;text-shadow:0 1px 0 rgba(0,0,0,.35),0 -1px 0 rgba(255,255,255,.12)}
@@ -71,9 +71,9 @@ ol.ledger>li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.1
 ol.ledger>li[hidden]{display:none}
 .c-when{display:flex;flex-direction:column;gap:2px;font:400 14px/1.45 "JetBrains Mono",monospace;color:var(--ink2)}.c-when .d{color:var(--ink);font-weight:600}
 .sym{display:flex;gap:6px;margin-top:8px;color:var(--g3)}
-h3{margin:0 0 8px;font:400 28px/1.15 "Gloock",serif;color:var(--ink)}
+h3{margin:0 0 8px;font:700 21px/1.25 "Atkinson Hyperlegible Next",sans-serif;color:var(--ink)}
 .c-what p{margin:0;max-width:60ch}.role{margin-top:10px!important;font-size:16px;color:var(--ink2)}
-.showed{margin:0;font-size:20px;line-height:1.5;font-weight:700;color:var(--ground);max-width:52ch}.showed.muted{font-weight:400;color:var(--ink2);font-size:16px}
+.showed{margin:0;font:400 25px/1.3 "Gloock",serif;color:var(--ground);max-width:34ch}.showed.muted{font-weight:400;color:var(--ink2);font-size:16px}
 .art{margin:18px 0 0;color:var(--ground);max-width:340px}.art svg{display:block;width:100%;height:auto}
 .art figcaption{margin-top:6px;font:400 13px/1.4 "JetBrains Mono",monospace;color:var(--ink2)}
 .nums{display:flex;gap:28px;margin:0;flex-wrap:wrap}.nums dt{font:400 13px "JetBrains Mono",monospace;color:var(--ink2)}.nums dd{margin:0;font:400 40px/1.1 "Gloock",serif;color:var(--ground);font-variant-numeric:tabular-nums}
@@ -87,7 +87,7 @@ ol.ledger.exp>li{padding:22px 0}ol.exp h3{font-size:24px}ol.exp ul{margin:0;padd
 .label{border:1px solid var(--metal);outline:1px solid var(--metal);outline-offset:4px;padding:36px 44px;text-align:center;max-width:640px;background:color-mix(in oklab,var(--ground) 88%,black)}
 .label h2{color:var(--metal);font-size:clamp(30px,3.4vw,44px)}
 .label p{margin:14px 0 0;color:var(--on2)}
-.label .em{display:inline-block;margin-top:18px;font:400 clamp(22px,3vw,34px)/1.2 "Gloock",serif;color:var(--on);text-decoration-color:var(--metal);overflow-wrap:anywhere}
+.label .em{display:inline-block;padding:8px 0;margin-top:18px;font:400 clamp(22px,3vw,34px)/1.2 "Gloock",serif;color:var(--on);text-decoration-color:var(--metal);overflow-wrap:anywhere}
 .label .act{justify-content:center}
 @media (max-width:980px){
  .title{grid-template-columns:1fr;padding:16px 28px 56px;gap:40px}
@@ -102,7 +102,8 @@ ol.ledger.exp>li{padding:22px 0}ol.exp h3{font-size:24px}ol.exp ul{margin:0;padd
  .bar{padding:12px 18px}.bar nav{gap:0 18px}
  .title{padding:8px 18px 44px}
  h1{font-size:68px}
- .print{display:none}
+ .print{order:-1;justify-self:start;max-width:118px;padding:7px 7px 22px;margin-bottom:-12px}.print figcaption{font-size:13px;margin-top:7px}
+ .title>div{order:0}
  .tabs{gap:4px}.tabs button{padding:0 12px;font-size:15px}
  .label{padding:28px 20px}
 }
@@ -120,6 +121,7 @@ body = f'''<header class="cover">{cloth()}<div class="fillet">
 </div>
 <figure class="print"><img src="{PORTRAIT}" alt="{ALT}"><figcaption>Scottish Highlands</figcaption></figure>
 </div></div></header>
+{sticky_bar()}
 <main>
 <section class="paper" id="work" aria-labelledby="work-h"><div class="page">
 <div class="head"><h2 id="work-h">Work, and what it showed</h2><p>Each entry: what I tested, and what the test showed. Pick a tab for your track.</p></div>
