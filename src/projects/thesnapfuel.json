@@ -11,6 +11,34 @@
 		"/images/TheSnapFuel/SnapFuel5.jpg",
 		"/images/TheSnapFuel/SnapFuel6.jpg"
 	],
+	"mediaMeta": {
+		"/images/TheSnapFuel/LandingAnimation.gif": {
+			"alt": "The Snap Fuel landing animation",
+			"poster": "/images/TheSnapFuel/LandingAnimation-poster.webp"
+		},
+		"/images/TheSnapFuel/HowItWorksAnimation.gif": {
+			"alt": "The Snap Fuel how it works animation",
+			"poster": "/images/TheSnapFuel/HowItWorksAnimation-poster.webp"
+		},
+		"/images/TheSnapFuel/SnapFuel1.jpg": {
+			"alt": "The Snap Fuel Next.js web application screenshot 1"
+		},
+		"/images/TheSnapFuel/SnapFuel2.jpg": {
+			"alt": "The Snap Fuel Next.js web application screenshot 2"
+		},
+		"/images/TheSnapFuel/SnapFuel3.jpg": {
+			"alt": "The Snap Fuel Next.js web application screenshot 3"
+		},
+		"/images/TheSnapFuel/SnapFuel4.jpg": {
+			"alt": "The Snap Fuel Next.js web application screenshot 4"
+		},
+		"/images/TheSnapFuel/SnapFuel5.jpg": {
+			"alt": "The Snap Fuel Next.js web application screenshot 5"
+		},
+		"/images/TheSnapFuel/SnapFuel6.jpg": {
+			"alt": "The Snap Fuel Next.js web application screenshot 6"
+		}
+	},
 	"technologies": ["Nextjs", "Tailwind"],
 	"era": "earlier",
 	"docs": []

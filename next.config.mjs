@@ -85,6 +85,16 @@ const nextConfig = {
 				destination: hasResume ? '/resume-rohan-jain.pdf' : '/',
 				permanent: false,
 			},
+			...(!hasResume
+				? [
+						{
+							// Avoid 404s on the new résumé URL until public/resume-rohan-jain.pdf is added.
+							source: '/resume-rohan-jain.pdf',
+							destination: '/',
+							permanent: false,
+						},
+					]
+				: []),
 			{
 				// Keep one canonical host.
 				source: '/:path*',

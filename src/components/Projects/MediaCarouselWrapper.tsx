@@ -1,36 +1,112 @@
-import React from 'react';
-import { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { MediaMeta } from '@/types/project';
 import Modal from './Modal';
 import MediaCarousel from './MediaCarousel';
 
 type Props = {
 	media: string[];
 	slug: string;
+	projectName: string;
+	mediaMeta?: Record<string, MediaMeta>;
 };
 
-function MediaCarouselWrapper({ media, slug }: Props) {
+function MediaCarouselWrapper({ media, slug, projectName, mediaMeta }: Props) {
 	const [open, setOpen] = useState(false);
+	const [placeholderHeight, setPlaceholderHeight] = useState<number | null>(
+		null
+	);
+	const [slideState, setSlideState] = useState<{
+		slug: string;
+		page: number;
+		direction: number;
+	}>({ slug, page: 0, direction: 0 });
+	const inlineContainerRef = useRef<HTMLDivElement>(null);
+	const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
+	const wasOpenRef = useRef(false);
+
+	const page = slideState.slug === slug ? slideState.page : 0;
+	const direction = slideState.slug === slug ? slideState.direction : 0;
+
+	const handleOpenChange = useCallback((nextOpen: boolean) => {
+		if (nextOpen) {
+			const measuredHeight = inlineContainerRef.current?.offsetHeight ?? 0;
+			setPlaceholderHeight(measuredHeight > 0 ? measuredHeight : null);
+		} else {
+			setPlaceholderHeight(null);
+		}
+		setOpen(nextOpen);
+	}, []);
+
+	useEffect(() => {
+		if (wasOpenRef.current && !open) {
+			fullscreenButtonRef.current?.focus();
+		}
+		wasOpenRef.current = open;
+	}, [open]);
+
+	const paginate = useCallback(
+		(newDirection: number) => {
+			setSlideState(prev => {
+				const currentPage = prev.slug === slug ? prev.page : 0;
+				return {
+					slug,
+					page: currentPage + newDirection,
+					direction: newDirection,
+				};
+			});
+		},
+		[slug]
+	);
 
 	return (
 		<>
-			{open && (
-				<Modal open={open} setOpen={setOpen}>
+			{open ? (
+				<>
+					<div
+						className="min-h-64"
+						style={
+							placeholderHeight
+								? { height: `${placeholderHeight}px` }
+								: undefined
+						}
+						aria-hidden="true"
+					/>
+					<Modal
+						open={open}
+						setOpen={handleOpenChange}
+						title={`${projectName} media viewer`}
+					>
+						<MediaCarousel
+							style={{ height: '60vh' }}
+							objectFit="contain"
+							showFullScreenButton={false}
+							media={media}
+							slug={slug}
+							projectName={projectName}
+							mediaMeta={mediaMeta}
+							page={page}
+							direction={direction}
+							paginate={paginate}
+						/>
+					</Modal>
+				</>
+			) : (
+				<div ref={inlineContainerRef}>
 					<MediaCarousel
-						style={{ height: '60vh' }}
-						objectFit="contain"
-						showFullScreenButton={false}
+						objectFit="cover"
+						showFullScreenButton={true}
+						setOpen={handleOpenChange}
+						fullscreenButtonRef={fullscreenButtonRef}
 						media={media}
 						slug={slug}
+						projectName={projectName}
+						mediaMeta={mediaMeta}
+						page={page}
+						direction={direction}
+						paginate={paginate}
 					/>
-				</Modal>
+				</div>
 			)}
-			<MediaCarousel
-				objectFit="cover"
-				showFullScreenButton={true}
-				setOpen={setOpen}
-				media={media}
-				slug={slug}
-			/>
 		</>
 	);
 }

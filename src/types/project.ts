@@ -6,12 +6,24 @@ export const TRACK_LABELS: Record<Track, string> = {
 	robotics: 'Robotics and vision',
 };
 
+export type MediaMeta = {
+	/** Descriptive alt text for images, or fallback label for videos. */
+	alt?: string;
+	/** Static first-frame poster image path for animated GIFs when paused. */
+	poster?: string;
+	/** Accessible aria-label for video elements. */
+	label?: string;
+	/** Collapsible visual description for video slides. */
+	description?: string;
+};
+
 export type Project = {
 	name: string;
 	/** One-line summary shown on cards and used as the page's meta description. */
 	summary?: string;
 	description: string;
 	images: string[];
+	mediaMeta?: Record<string, MediaMeta>;
 	docs?: string[];
 	link?: string;
 	website?: string;

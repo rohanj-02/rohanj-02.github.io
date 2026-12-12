@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ledger, workSection, LedgerEntry } from '@/data/home';
 import { socials } from '@/data/site';
@@ -237,11 +238,17 @@ export default function WorkLedger({
 						<Row key={e.key} e={e} hidden={!matches(shown, e.tracks)} />
 					))}
 				</ol>
-				{github && (
-					<p className="more">
-						{workSection.more} <a href={github.href}>GitHub</a>.
-					</p>
-				)}
+				<p className="more">
+					<Link href="/projects" className="more-archive">
+						View all projects <ArrowIcon />
+					</Link>
+					{github && (
+						<span>
+							<span aria-hidden="true">· </span>
+							{workSection.more} <a href={github.href}>GitHub</a>.
+						</span>
+					)}
+				</p>
 			</div>
 		</section>
 	);

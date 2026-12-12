@@ -1,32 +1,87 @@
-import React from 'react';
-import { motion, useAnimation } from 'motion/react';
-import { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 
 interface Props {
 	children: React.ReactNode;
 	open: boolean;
 	setOpen: (param: boolean) => void;
+	title?: string;
 }
 
-export default function Modal({ open, setOpen, children }: Props) {
-	const controls = useAnimation();
+const FOCUSABLE_SELECTOR = [
+	'button:not([disabled])',
+	'[href]',
+	'input:not([disabled])',
+	'select:not([disabled])',
+	'textarea:not([disabled])',
+	'summary',
+	'video[controls]',
+	'[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+export default function Modal({
+	open,
+	setOpen,
+	title = 'Fullscreen media viewer',
+	children,
+}: Props) {
+	const panelRef = useRef<HTMLDivElement>(null);
+	const closeButtonRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
-		controls.start(open ? 'visible' : 'hidden');
+		if (!open) return;
+		closeButtonRef.current?.focus();
 	}, [open]);
 
-	const handleEscape = (e: KeyboardEvent): void => {
-		if (e.key === 'Escape') {
-			setOpen(false);
-		}
-	};
-
 	useEffect(() => {
-		document.addEventListener('keydown', handleEscape);
-		return () => {
-			document.removeEventListener('keydown', handleEscape);
+		if (!open) return;
+
+		const handleKeyDown = (e: KeyboardEvent): void => {
+			if (e.key === 'Escape') {
+				e.preventDefault();
+				setOpen(false);
+				return;
+			}
+
+			if (e.key === 'Tab' && panelRef.current) {
+				const focusables = Array.from(
+					panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+				).filter(el => el.offsetParent !== null);
+
+				if (focusables.length === 0) {
+					e.preventDefault();
+					return;
+				}
+
+				const first = focusables[0];
+				const last = focusables[focusables.length - 1];
+				const active = document.activeElement as HTMLElement | null;
+
+				if (e.shiftKey) {
+					if (
+						!active ||
+						active === first ||
+						!panelRef.current.contains(active)
+					) {
+						e.preventDefault();
+						last.focus();
+					}
+				} else if (
+					!active ||
+					active === last ||
+					!panelRef.current.contains(active)
+				) {
+					e.preventDefault();
+					first.focus();
+				}
+			}
 		};
-	});
+
+		document.addEventListener('keydown', handleKeyDown);
+		return () => {
+			document.removeEventListener('keydown', handleKeyDown);
+		};
+	}, [open, setOpen]);
 
 	return (
 		<motion.div
@@ -43,7 +98,7 @@ export default function Modal({ open, setOpen, children }: Props) {
 					transition: { delay: 0.1, duration: 0.4 },
 				},
 			}}
-			animate="visible"
+			animate={open ? 'visible' : 'hidden'}
 			aria-labelledby="modal-title"
 			role="dialog"
 			aria-modal="true"
@@ -53,37 +108,17 @@ export default function Modal({ open, setOpen, children }: Props) {
 					open ? 'block' : 'hidden'
 				}`}
 			>
-				{/* <!--
-				Background overlay, show/hide based on modal state.
-	
-				Entering: "ease-out duration-300"
-					From: "opacity-0"
-					To: "opacity-100"
-				Leaving: "ease-in duration-200"
-					From: "opacity-100"
-					To: "opacity-0"
-			--> */}
 				<div
 					onClick={() => setOpen(false)}
 					className="fixed inset-0 bg-gray-500/75 transition-opacity"
 					aria-hidden="true"
 				></div>
-				{/* <!-- This element is to trick the browser into centering the modal contents. --> */}
 				<span className="inline-block align-middle h-screen" aria-hidden="true">
 					&#8203;
 				</span>
 
-				{/* <!--
-				Modal panel, show/hide based on modal state.
-				
-				Entering: "ease-out duration-300"
-				From: "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-				To: "opacity-100 translate-y-0 sm:scale-100"
-				Leaving: "ease-in duration-200"
-				From: "opacity-100 translate-y-0 sm:scale-100"
-					To: "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-				--> */}
 				<motion.div
+					ref={panelRef}
 					initial="hidden"
 					variants={{
 						hidden: {
@@ -94,37 +129,33 @@ export default function Modal({ open, setOpen, children }: Props) {
 							transition: { duration: 0.2 },
 						},
 					}}
-					animate="visible"
-					className="inline-block bg-primary rounded-lg text-left overflow-hidden shadow-xl transform transition-all align-middle max-h-[80vh] w-4/5 p-12 md:p-16 lg:p-20"
-					style={{ height: '80vh' }}
+					animate={open ? 'visible' : 'hidden'}
+					className="relative inline-block bg-primary rounded-lg text-left overflow-y-auto shadow-xl transform transition-all align-middle max-h-[85vh] w-4/5 p-8 md:p-12 lg:p-16"
+					style={{ minHeight: '75vh' }}
 				>
-					<span
-						className="absolute top-0 right-0 p-4 drop-shadow-md overflow-visible opacity-70 hover:opacity-100 transition-opacity duration-200"
+					<h2
+						id="modal-title"
+						className="text-lg font-semibold text-secondary mb-4 pr-12"
+					>
+						{title}
+					</h2>
+					<button
+						ref={closeButtonRef}
+						type="button"
+						aria-label="Close fullscreen viewer"
+						className="absolute top-4 right-4 p-2 rounded-md text-secondary opacity-85 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
 						onClick={() => setOpen(false)}
 					>
 						<svg
-							className="h-12 w-12 fill-current overflow-visible "
-							role="button"
+							className="h-8 w-8 fill-current overflow-visible"
+							aria-hidden="true"
+							focusable="false"
 							xmlns="http://www.w3.org/2000/svg"
 							viewBox="0 0 20 20"
 						>
-							<defs>
-								<filter id="shadow">
-									<feDropShadow
-										dx="0.2"
-										dy="0.7"
-										stdDeviation="0.4"
-										floodColor="gray"
-									/>
-								</filter>
-							</defs>
-							<title>Close</title>
-							<path
-								filter="url(#shadow)"
-								d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"
-							/>
+							<path d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z" />
 						</svg>
-					</span>
+					</button>
 					{children}
 				</motion.div>
 			</motion.div>

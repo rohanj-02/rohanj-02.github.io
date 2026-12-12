@@ -4,11 +4,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { profile } from '@/data/site';
 
-const ITEMS = [
-	{ id: 'work', label: 'Work' },
-	{ id: 'experience', label: 'Experience' },
-	{ id: 'contact', label: 'Contact' },
-];
+const SECTION_IDS = ['work', 'experience', 'contact'] as const;
 
 /** Sticky top bar with the RJ monogram. On the home page it highlights the section in view. */
 export default function SiteBar() {
@@ -28,7 +24,7 @@ export default function SiteBar() {
 			},
 			{ rootMargin: '-40% 0px -55% 0px' }
 		);
-		ITEMS.forEach(({ id }) => {
+		SECTION_IDS.forEach(id => {
 			const el = document.getElementById(id);
 			if (el) io.observe(el);
 		});
@@ -74,14 +70,21 @@ export default function SiteBar() {
 		const ro = new ResizeObserver(place);
 		ro.observe(links);
 		return () => ro.disconnect();
-	}, [current]);
+	}, [current, pathname]);
 
 	const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+	const isProjectsIndex = pathname === '/projects' || pathname === '/projects/';
+	const isProjectDetail = pathname.startsWith('/projects/');
+	const projectsAriaCurrent = isProjectsIndex
+		? 'page'
+		: isProjectDetail
+			? 'true'
+			: undefined;
 
 	return (
 		<>
-			<a className="skip" href={isHome ? '#work' : '#content'}>
-				{isHome ? 'Skip to work' : 'Skip to content'}
+			<a className="skip" href={isHome ? '#work' : '#main-content'}>
+				{isHome ? 'Skip to work' : 'Skip to main content'}
 			</a>
 			<div className="bar">
 				<div className="wrap">
@@ -102,15 +105,31 @@ export default function SiteBar() {
 							<strong>{profile.name}</strong>
 						</Link>
 						<span className="r" ref={linksRef}>
-							{ITEMS.map(({ id, label }) => (
-								<a
-									key={id}
-									href={href(id)}
-									aria-current={isHome && current === id ? 'true' : undefined}
-								>
-									{label}
-								</a>
-							))}
+							<a
+								href={href('work')}
+								aria-current={isHome && current === 'work' ? 'true' : undefined}
+							>
+								Work
+							</a>
+							<Link href="/projects" aria-current={projectsAriaCurrent}>
+								Projects
+							</Link>
+							<a
+								href={href('experience')}
+								aria-current={
+									isHome && current === 'experience' ? 'true' : undefined
+								}
+							>
+								Experience
+							</a>
+							<a
+								href={href('contact')}
+								aria-current={
+									isHome && current === 'contact' ? 'true' : undefined
+								}
+							>
+								Contact
+							</a>
 							<span className="ind" aria-hidden="true" ref={indRef} />
 						</span>
 					</nav>

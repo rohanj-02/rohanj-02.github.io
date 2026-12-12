@@ -320,7 +320,16 @@ nav.top .ind[data-on] {
  * than at rest and never greyer, so they read as picked up, not switched off. Under reduced motion
  * the same states apply at once.
  */
-.fl :is(.links a, .more a, .count a, .row a:not(.btn), .proof a, .contact .em),
+.fl
+	:is(
+		.links a,
+		.more a,
+		.count a,
+		.count .count-reset,
+		.row a:not(.btn),
+		.proof a,
+		.contact .em
+	),
 nav.top .r a {
 	--bar: var(--accent-ink, var(--metal));
 	background-image: linear-gradient(var(--bar), var(--bar));
@@ -347,6 +356,7 @@ nav.top .r a {
 		.links a,
 		.more a,
 		.count a,
+		.count .count-reset,
 		.row a:not(.btn),
 		.proof a,
 		.contact .em
@@ -397,7 +407,15 @@ nav.top .r a[aria-current]:hover {
 
 @media (prefers-reduced-motion: no-preference) {
 	.fl
-		:is(.links a, .more a, .count a, .row a:not(.btn), .proof a, .contact .em),
+		:is(
+			.links a,
+			.more a,
+			.count a,
+			.count .count-reset,
+			.row a:not(.btn),
+			.proof a,
+			.contact .em
+		),
 	nav.top .r a {
 		transition:
 			color var(--dur-hover) ease,

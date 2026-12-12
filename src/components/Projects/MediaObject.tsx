@@ -1,44 +1,189 @@
-import { isImagePath, isVideoPath, isDocsPath } from '@/lib/validation';
-import { MotionProps, motion } from 'motion/react';
-import React from 'react';
+import {
+	isImagePath,
+	isGifPath,
+	isVideoPath,
+	isDocsPath,
+} from '@/lib/validation';
+import { MediaMeta } from '@/types/project';
+import { MotionProps, motion, useReducedMotion } from 'motion/react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 interface Props {
 	mediaProps: MotionProps;
 	filePath: string;
 	objectFit: string;
+	alt: string;
+	projectName: string;
+	slideIndex: number;
+	meta?: MediaMeta;
+}
+
+function AnimatedGif({
+	filePath,
+	poster,
+	alt,
+	className,
+	mediaProps,
+}: {
+	filePath: string;
+	poster?: string;
+	alt: string;
+	className: string;
+	mediaProps: MotionProps;
+}) {
+	const prefersReducedMotion = useReducedMotion();
+	const [userPaused, setUserPaused] = useState<boolean | null>(null);
+	const [capturedSrc, setCapturedSrc] = useState<string | null>(null);
+	const imgRef = useRef<HTMLImageElement>(null);
+	const canvasRef = useRef<HTMLCanvasElement>(null);
+
+	const isPaused = userPaused ?? Boolean(prefersReducedMotion);
+	const frameCaptured = capturedSrc === filePath;
+
+	const captureFirstFrame = useCallback(() => {
+		if (poster) return;
+		const img = imgRef.current;
+		const canvas = canvasRef.current;
+		if (!img || !canvas || img.naturalWidth === 0 || img.naturalHeight === 0) {
+			return;
+		}
+		canvas.width = img.naturalWidth;
+		canvas.height = img.naturalHeight;
+		const ctx = canvas.getContext('2d');
+		if (ctx) {
+			ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+			setCapturedSrc(filePath);
+		}
+	}, [filePath, poster]);
+
+	useEffect(() => {
+		if (poster) return;
+		const img = imgRef.current;
+		if (!img || !img.complete || img.naturalWidth === 0) return;
+		const id = window.requestAnimationFrame(captureFirstFrame);
+		return () => window.cancelAnimationFrame(id);
+	}, [captureFirstFrame, poster]);
+
+	const showStaticCanvas = !poster && isPaused && frameCaptured;
+
+	return (
+		<motion.div
+			{...mediaProps}
+			className="relative w-full min-h-64 h-full flex items-center justify-center"
+		>
+			{poster ? (
+				<img
+					src={isPaused ? poster : filePath}
+					alt={alt}
+					loading="lazy"
+					className={className}
+				/>
+			) : (
+				<>
+					{!showStaticCanvas && (
+						<img
+							ref={imgRef}
+							src={filePath}
+							alt={alt}
+							loading="lazy"
+							onLoad={captureFirstFrame}
+							className={isPaused ? `${className} opacity-0` : className}
+						/>
+					)}
+					<canvas
+						ref={canvasRef}
+						role={showStaticCanvas ? 'img' : undefined}
+						aria-label={showStaticCanvas ? alt : undefined}
+						aria-hidden={!showStaticCanvas || undefined}
+						className={showStaticCanvas ? className : 'hidden'}
+					/>
+				</>
+			)}
+			<button
+				type="button"
+				onClick={() => setUserPaused(!isPaused)}
+				className="absolute bottom-3 left-3 z-10 min-h-[44px] min-w-[44px] rounded-md border border-primary/25 bg-secondary/95 text-primary px-4 py-2 text-xs font-semibold hover:bg-secondary cursor-pointer"
+			>
+				{isPaused ? 'Play animation' : 'Pause animation'}
+			</button>
+		</motion.div>
+	);
 }
 
 export default function MediaObject({
 	mediaProps,
 	filePath,
 	objectFit,
+	alt,
+	projectName,
+	slideIndex,
+	meta,
 }: Props) {
 	const className = `${
-		objectFit == 'cover' ? 'object-cover' : 'object-contain'
+		objectFit === 'cover' ? 'object-cover' : 'object-contain'
 	} w-full min-h-64 h-full`;
+	const videoLabel =
+		meta?.label || meta?.alt || `${projectName} video ${slideIndex + 1}`;
+	const {
+		drag: _drag,
+		dragConstraints: _dragConstraints,
+		dragElastic: _dragElastic,
+		onDragEnd: _onDragEnd,
+		...videoMotionProps
+	} = mediaProps;
+	void _drag;
+	void _dragConstraints;
+	void _dragElastic;
+	void _onDragEnd;
 
 	return (
-		<div className="min-h-64 h-full">
-			{isImagePath(filePath) ? (
+		<div className="min-h-64 h-full w-full flex flex-col">
+			{isGifPath(filePath) ? (
+				<AnimatedGif
+					filePath={filePath}
+					poster={meta?.poster}
+					alt={alt}
+					className={className}
+					mediaProps={mediaProps}
+				/>
+			) : isImagePath(filePath) ? (
 				<motion.img
-					{...(mediaProps as unknown as MotionProps)}
+					{...mediaProps}
+					src={filePath}
+					alt={alt}
+					loading="lazy"
 					className={className}
 				/>
 			) : isVideoPath(filePath) ? (
-				<motion.video
-					{...(mediaProps as unknown as MotionProps)}
-					controls
-					className={className}
-				/>
+				<div className="flex flex-col w-full h-full min-h-64">
+					<motion.video
+						{...videoMotionProps}
+						src={filePath}
+						aria-label={videoLabel}
+						controls
+						preload="metadata"
+						className={`${className} flex-1 min-h-0`}
+					/>
+					{meta?.description && (
+						<details className="mt-3 rounded-md border border-secondary/20 bg-primary text-secondary text-sm">
+							<summary className="cursor-pointer select-none px-4 py-2.5 font-semibold hover:bg-hoverCol rounded-md">
+								Video description
+							</summary>
+							<div className="px-4 pb-3 pt-1 max-h-40 overflow-y-auto leading-relaxed border-t border-secondary/10">
+								{meta.description}
+							</div>
+						</details>
+					)}
+				</div>
 			) : isDocsPath(filePath) ? (
 				<motion.div
-					{...(mediaProps as unknown as MotionProps)}
+					{...mediaProps}
 					className={`${className} bg-secondary flex flex-col items-center justify-center p-8 text-center`}
 				>
-					<h3 className="text-2xl font-semibold mb-4 text-primary">
+					<h2 className="doc-preview-title text-2xl font-semibold mb-4 text-primary">
 						Document Preview
-					</h3>
-					<p className="mb-6  text-primary">
+					</h2>
+					<p className="mb-6 text-primary">
 						This document needs to be opened externally to view its contents.
 					</p>
 					<div className="flex gap-4">
@@ -47,7 +192,8 @@ export default function MediaObject({
 							download
 							whileHover={{ scale: 1.05 }}
 							whileTap={{ scale: 0.95 }}
-							className="bg-accent-fill text-white px-6 py-2 rounded-lg hover:bg-accent-fill/90 transition-colors"
+							className="bg-[var(--metal)] px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"
+							style={{ color: 'var(--on-metal, var(--ink))' }}
 						>
 							Download
 						</motion.a>
@@ -57,7 +203,8 @@ export default function MediaObject({
 							rel="noopener noreferrer"
 							whileHover={{ scale: 1.05 }}
 							whileTap={{ scale: 0.95 }}
-							className="bg-primary text-accent px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors"
+							className="bg-primary px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors"
+							style={{ color: 'var(--ink)' }}
 						>
 							Open in New Tab
 						</motion.a>
