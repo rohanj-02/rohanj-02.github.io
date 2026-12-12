@@ -7,9 +7,11 @@ import { visible } from '@/lib/placeholder';
 export default function ProjectCard({
 	project,
 	compact = false,
+	inverted = false,
 }: {
 	project: ProjectSlug;
 	compact?: boolean;
+	inverted?: boolean;
 }) {
 	const {
 		name,
@@ -30,10 +32,18 @@ export default function ProjectCard({
 		return (
 			<Link
 				href={`/projects/${slug}`}
-				className="block rounded-lg border border-current/20 p-4 hover:border-[var(--metal)] transition"
+				className={`block rounded-lg border border-current/20 p-4 transition ${
+					inverted ? 'hover:border-[var(--metal)]' : 'hover:border-accent'
+				}`}
 			>
 				<h3 className="font-semibold text-lg">{name}</h3>
-				<p className="text-sm mt-1 text-[var(--on2)] line-clamp-2">{blurb}</p>
+				<p
+					className={`text-sm mt-1 line-clamp-2 ${
+						inverted ? 'text-[var(--on2)]' : 'text-muted'
+					}`}
+				>
+					{blurb}
+				</p>
 			</Link>
 		);
 	}

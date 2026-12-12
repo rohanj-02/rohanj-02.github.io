@@ -115,6 +115,9 @@ function MediaCarousel({
 				(target.tagName === 'INPUT' ||
 					target.tagName === 'TEXTAREA' ||
 					target.tagName === 'SELECT' ||
+					target.tagName === 'VIDEO' ||
+					target.tagName === 'AUDIO' ||
+					Boolean(target.closest('video, audio')) ||
 					target.isContentEditable)
 			) {
 				return;

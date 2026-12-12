@@ -13,28 +13,28 @@
 	],
 	"mediaMeta": {
 		"/images/TheSnapFuel/LandingAnimation.gif": {
-			"alt": "The Snap Fuel animated landing hero preview showcasing NFT event ticketing highlights"
+			"alt": "The Snap Fuel landing animation"
 		},
 		"/images/TheSnapFuel/HowItWorksAnimation.gif": {
-			"alt": "The Snap Fuel animated walkthrough illustrating how event ticket booking and trading work"
+			"alt": "The Snap Fuel how it works animation"
 		},
 		"/images/TheSnapFuel/SnapFuel1.jpg": {
-			"alt": "The Snap Fuel homepage hero and event discovery section"
+			"alt": "The Snap Fuel Next.js web application screenshot 1"
 		},
 		"/images/TheSnapFuel/SnapFuel2.jpg": {
-			"alt": "The Snap Fuel featured events listing and ticket booking cards"
+			"alt": "The Snap Fuel Next.js web application screenshot 2"
 		},
 		"/images/TheSnapFuel/SnapFuel3.jpg": {
-			"alt": "The Snap Fuel NFT ticket marketplace browsing view"
+			"alt": "The Snap Fuel Next.js web application screenshot 3"
 		},
 		"/images/TheSnapFuel/SnapFuel4.jpg": {
-			"alt": "The Snap Fuel event detail and ticket selection panel"
+			"alt": "The Snap Fuel Next.js web application screenshot 4"
 		},
 		"/images/TheSnapFuel/SnapFuel5.jpg": {
-			"alt": "The Snap Fuel user wallet and ticket management overview"
+			"alt": "The Snap Fuel Next.js web application screenshot 5"
 		},
 		"/images/TheSnapFuel/SnapFuel6.jpg": {
-			"alt": "The Snap Fuel responsive platform footer and call-to-action section"
+			"alt": "The Snap Fuel Next.js web application screenshot 6"
 		}
 	},
 	"technologies": ["Nextjs", "Tailwind"],

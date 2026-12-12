@@ -11,22 +11,22 @@
 	],
 	"mediaMeta": {
 		"/images/Styra/Styra-Cover.webp": {
-			"alt": "Styra Chrome extension cover graphic highlighting distraction detection and focus tracking"
+			"alt": "Styra Chrome extension cover image"
 		},
 		"/images/Styra/Styra-1.webp": {
-			"alt": "Styra extension popup interface showing active browsing session status"
+			"alt": "Styra Chrome extension screenshot 1"
 		},
 		"/images/Styra/Styra-2.webp": {
-			"alt": "Styra distraction alert notification warning the user when surfing behaviour shifts off-task"
+			"alt": "Styra Chrome extension screenshot 2"
 		},
 		"/images/Styra/Styra-3.webp": {
-			"alt": "Styra productivity analytics dashboard tracking focused and distracted browsing intervals"
+			"alt": "Styra Chrome extension screenshot 3"
 		},
 		"/images/Styra/Styra-4.webp": {
-			"alt": "Styra focus goal configuration and website categorization view"
+			"alt": "Styra Chrome extension screenshot 4"
 		},
 		"/images/Styra/Styra-5.webp": {
-			"alt": "Styra session summary breakdown displaying daily productivity metrics"
+			"alt": "Styra Chrome extension screenshot 5"
 		}
 	},
 	"website": "https://devpost.com/software/styra",

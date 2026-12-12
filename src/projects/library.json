@@ -4,7 +4,7 @@
 	"images": ["/images/Library/Library-Cover.webp"],
 	"mediaMeta": {
 		"/images/Library/Library-Cover.webp": {
-			"alt": "IIIT Delhi Library Portal revamp homepage built with Svelte, Sapper, and headless Drupal"
+			"alt": "Library Portal Revamp IIITD cover image built with Svelte, Sapper, and Drupal"
 		}
 	},
 	"website": "",

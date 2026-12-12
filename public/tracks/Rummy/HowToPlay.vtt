@@ -1,7 +1,0 @@
-WEBVTT
-
-00:00:00.000 --> 00:00:06.000
-The Rummy Pygame application displays the How to Play screen, outlining the rules for forming valid sequences and sets against the computer opponent.
-
-00:00:06.000 --> 00:00:15.000
-The walkthrough highlights drawing from the closed deck or discard pile, arranging cards in hand, and discarding a card to complete each turn.

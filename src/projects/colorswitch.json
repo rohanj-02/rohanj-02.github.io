@@ -12,45 +12,27 @@
 	],
 	"mediaMeta": {
 		"/images/ColorSwitch/Landing-Landscape.webp": {
-			"alt": "Color Switch main title screen with rotating multi-color rings and play menu buttons"
+			"alt": "Color Switch landing screen screenshot"
 		},
 		"/images/ColorSwitch/Gameplay.webp": {
-			"alt": "Color Switch active gameplay showing the colored ball navigating a rotating geometric obstacle"
+			"alt": "Color Switch gameplay screenshot"
 		},
 		"/images/ColorSwitch/PauseMenu.webp": {
-			"alt": "Color Switch pause menu overlay with options to resume, save, or exit the current run"
+			"alt": "Color Switch pause menu screenshot"
 		},
 		"/images/ColorSwitch/Continue.webp": {
-			"alt": "Color Switch continue prompt allowing the player to spend stars to revive after a collision"
+			"alt": "Color Switch continue screen screenshot"
 		},
 		"/images/ColorSwitch/ConfirmExit.webp": {
-			"alt": "Color Switch exit confirmation dialog asking the player to confirm leaving the game"
+			"alt": "Color Switch confirm exit screen screenshot"
 		},
 		"/images/ColorSwitch/NormalGameplay.webm": {
-			"label": "Color Switch normal gameplay video demonstrating bouncing through rotating color-matched obstacles",
-			"tracks": [
-				{
-					"kind": "descriptions",
-					"src": "/tracks/ColorSwitch/NormalGameplay.vtt",
-					"srcLang": "en",
-					"label": "English descriptions",
-					"default": true
-				}
-			],
-			"transcript": "Silent gameplay recording of the Color Switch JavaFX clone. A colored ball bounces upward through rotating multi-color geometric obstacles by passing only through segments that match its current color. Along the ascent, the player collects stars to increment the score and passes through color-switcher orbs that change the ball's color before approaching the next obstacle."
+			"label": "Color Switch normal gameplay video",
+			"transcript": "Silent gameplay recording of Color Switch, a Java and JavaFX clone of Color Switch built for an Advanced Programming course."
 		},
 		"/images/ColorSwitch/BonusGameplay.webm": {
-			"label": "Color Switch bonus gameplay video showcasing rapid traversal through bonus obstacles and star clusters",
-			"tracks": [
-				{
-					"kind": "descriptions",
-					"src": "/tracks/ColorSwitch/BonusGameplay.vtt",
-					"srcLang": "en",
-					"label": "English descriptions",
-					"default": true
-				}
-			],
-			"transcript": "Silent gameplay recording of the Color Switch bonus mode. The player guides the bouncing ball through faster rotating obstacles and dense star clusters, timing jumps through matching color segments and hitting color-switcher orbs to rack up bonus points."
+			"label": "Color Switch bonus gameplay video",
+			"transcript": "Silent bonus gameplay recording of Color Switch, a Java and JavaFX clone of Color Switch built for an Advanced Programming course."
 		}
 	},
 	"github": "https://github.com/rohanj-02/ColorSwitch",

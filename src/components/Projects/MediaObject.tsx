@@ -70,7 +70,8 @@ function AnimatedGif({
 			<img
 				ref={imgRef}
 				src={filePath}
-				alt={alt}
+				alt={showStaticCanvas ? '' : alt}
+				aria-hidden={showStaticCanvas || undefined}
 				loading="lazy"
 				onLoad={captureFirstFrame}
 				className={
@@ -83,17 +84,16 @@ function AnimatedGif({
 			/>
 			<canvas
 				ref={canvasRef}
-				role="img"
-				aria-label={alt}
+				role={showStaticCanvas ? 'img' : undefined}
+				aria-label={showStaticCanvas ? alt : undefined}
+				aria-hidden={!showStaticCanvas || undefined}
 				className={showStaticCanvas ? className : 'hidden'}
 			/>
 			<button
 				type="button"
 				onClick={() => setUserPaused(!isPaused)}
 				aria-pressed={isPaused}
-				aria-label={
-					isPaused ? `Play animation: ${alt}` : `Pause animation: ${alt}`
-				}
+				aria-label={isPaused ? 'Play animation' : 'Pause animation'}
 				className="absolute bottom-3 left-3 z-10 rounded-md bg-secondary/90 text-primary px-3 py-1.5 text-xs font-semibold shadow-md hover:bg-secondary cursor-pointer"
 			>
 				{isPaused ? 'Play animation' : 'Pause animation'}
@@ -143,18 +143,7 @@ export default function MediaObject({
 						controls
 						preload="metadata"
 						className={`${className} flex-1 min-h-0`}
-					>
-						{meta?.tracks?.map(track => (
-							<track
-								key={`${track.kind}-${track.src}`}
-								kind={track.kind}
-								src={track.src}
-								srcLang={track.srcLang}
-								label={track.label}
-								default={track.default}
-							/>
-						))}
-					</motion.video>
+					/>
 					{meta?.transcript && (
 						<details className="mt-3 rounded-md border border-secondary/20 bg-primary text-secondary text-sm">
 							<summary className="cursor-pointer select-none px-4 py-2.5 font-semibold hover:bg-hoverCol rounded-md">

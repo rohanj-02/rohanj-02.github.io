@@ -6,14 +6,6 @@ export const TRACK_LABELS: Record<Track, string> = {
 	robotics: 'Robotics and vision',
 };
 
-export type VideoTrackMeta = {
-	kind: 'descriptions' | 'captions' | 'subtitles';
-	src: string;
-	srcLang: string;
-	label: string;
-	default?: boolean;
-};
-
 export type MediaMeta = {
 	/** Descriptive alt text for images, or fallback label for videos. */
 	alt?: string;
@@ -21,8 +13,6 @@ export type MediaMeta = {
 	label?: string;
 	/** Collapsible text transcript or visual description for video slides. */
 	transcript?: string;
-	/** WebVTT tracks for video slides. */
-	tracks?: VideoTrackMeta[];
 };
 
 export type Project = {

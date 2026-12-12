@@ -1,7 +1,0 @@
-WEBVTT
-
-00:00:00.000 --> 00:00:07.000
-The player arranges their Rummy hand into valid sequences and sets on the Pygame table and triggers a declaration.
-
-00:00:07.000 --> 00:00:15.000
-The game validates the declared hand, confirms that the pure sequence and remaining melds satisfy Rummy rules, and displays the winning result screen.
