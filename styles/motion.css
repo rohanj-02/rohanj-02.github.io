@@ -1,0 +1,431 @@
+/*
+ * Motion (see DESIGN.md, "Motion"). One arrival curve and four durations for the whole site.
+ * Anything that moves or hides content sits behind prefers-reduced-motion: no-preference, and
+ * anything that hides content waits for a class set by script, so the page reads fine without
+ * either.
+ */
+:root {
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+	--dur-press: 110ms;
+	--dur-hover: 180ms;
+	--dur-state: 260ms;
+	--dur-enter: 420ms;
+}
+
+/* ---------- Anchors land below the sticky bar ---------- */
+.fl section[id],
+.fl header[id] {
+	scroll-margin-top: 68px;
+}
+@media (max-width: 860px) {
+	.fl section[id],
+	.fl header[id] {
+		scroll-margin-top: 60px;
+	}
+}
+/* Filtering changes the list's height; don't let the browser nudge the scroll position. */
+.fl ol.ledger {
+	overflow-anchor: none;
+}
+
+/* ---------- Feedback: links, buttons, tabs ---------- */
+@layer base {
+	a {
+		transition-property: color, text-decoration-color;
+		transition-duration: var(--dur-hover);
+		transition-timing-function: ease;
+	}
+}
+.fl .btn {
+	transition:
+		filter var(--dur-hover) ease,
+		transform var(--dur-press) var(--ease-out);
+}
+.fl .btn:active {
+	transform: translateY(1px) scale(0.985);
+}
+/* A tab lets go quickly and is selected at once, so the navy fill never passes through a
+   low-contrast grey halfway; the glyph's stamp (below) carries the selection. */
+.fl .tabs button {
+	transition:
+		background-color var(--dur-press) ease,
+		border-color var(--dur-press) ease,
+		color var(--dur-press) ease,
+		transform var(--dur-press) var(--ease-out);
+}
+.fl .tabs button[aria-pressed='true'] {
+	transition: transform var(--dur-press) var(--ease-out);
+}
+.fl .tabs button:active {
+	transform: translateY(1px);
+}
+.fl .copy {
+	transition:
+		border-color var(--dur-hover) ease,
+		color var(--dur-hover) ease,
+		transform var(--dur-press) var(--ease-out);
+}
+.fl .copy:active {
+	transform: translateY(1px);
+}
+.fl .copy[data-state='done'] {
+	border-color: var(--metal-text, var(--metal));
+}
+.fl .copy > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.fl .copy .tick path {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0;
+}
+
+/* Arrows lean the way they go. Only the icon moves, so the link's target stays put. */
+.fl .links a svg,
+.fl .proof .arr {
+	transition: transform var(--dur-state) var(--ease-out);
+}
+.fl .proof .arr {
+	display: inline-block;
+}
+.fl .links a:hover .i-arrow,
+.fl .proof a:hover .arr {
+	transform: translateX(3px);
+}
+.fl .links a:hover .i-ext {
+	transform: translate(2px, -2px);
+}
+
+/* The section underline in the top bar is one element that slides between links. */
+nav.top .r {
+	position: relative;
+}
+nav.top .r a[aria-current] {
+	border-bottom-color: transparent;
+}
+nav.top .ind {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 1px;
+	height: 1px;
+	background: var(--metal);
+	transform-origin: 0 0;
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		transform var(--dur-enter) var(--ease-out),
+		opacity var(--dur-state) ease;
+}
+nav.top .ind[data-on] {
+	opacity: 1;
+}
+
+/* Reading progress along the bottom of the bar, driven by scroll where supported. */
+.bar .progress {
+	display: none;
+}
+@supports (animation-timeline: scroll()) {
+	.bar .progress {
+		display: block;
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		height: 2px;
+		background: var(--metal);
+		transform-origin: 0 50%;
+		transform: scaleX(0);
+		pointer-events: none;
+		animation: bar-progress linear both;
+		animation-duration: auto !important;
+		animation-timeline: scroll(root block);
+	}
+}
+@keyframes bar-progress {
+	to {
+		transform: scaleX(1);
+	}
+}
+
+/* ---------- Hero: contour field ---------- */
+.fl .hero .field {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	-webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 75%);
+	mask-image: linear-gradient(90deg, transparent 20%, #000 75%);
+}
+.fl .hero .field canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	transition: opacity 900ms ease;
+}
+.fl .hero .field canvas.on {
+	opacity: 1;
+}
+@media (max-width: 860px) {
+	.fl .hero .field {
+		-webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+		mask-image: linear-gradient(180deg, #000, transparent 70%);
+		opacity: 0.8;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* ---------- Hero entrance: about half a second, text first ---------- */
+	.js .fl .hero :is(.id, .hello, .cred, .lead, .proof, .row) {
+		animation: rise var(--dur-enter) var(--ease-out) both;
+	}
+	.js .fl .hero .cred {
+		animation-delay: 40ms;
+	}
+	.js .fl .hero .lead {
+		animation-delay: 80ms;
+	}
+	.js .fl .hero .proof {
+		animation-delay: 120ms;
+	}
+	.js .fl .hero .row {
+		animation-delay: 160ms;
+	}
+	.js .fl .hero .portrait {
+		animation: settle 560ms var(--ease-out) both;
+	}
+	.js .fl .hero .topo {
+		animation: fade-in 600ms ease-out both;
+	}
+
+	/* ---------- Reveal on scroll (classes added by useReveal) ---------- */
+	.rv {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	.rv.in {
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 480ms var(--ease-out) var(--rv-delay, 0ms),
+			transform 620ms var(--ease-out) var(--rv-delay, 0ms);
+	}
+	/* Section heads: the heading rises and the double rule is ruled in from the left. */
+	.fl .head.rv {
+		position: relative;
+		opacity: 1;
+		transform: none;
+		border-bottom-color: transparent;
+	}
+	.fl .head.rv > * {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	.fl .head.rv.in > * {
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 480ms var(--ease-out),
+			transform 620ms var(--ease-out);
+	}
+	.fl .head.rv.in > p {
+		transition-delay: 70ms;
+	}
+	.fl .head.rv::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -3px;
+		border-top: 3px double var(--accent-ink);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+	}
+	.fl .head.rv.in::after {
+		transform: scaleX(1);
+		transition: transform 760ms var(--ease-out);
+	}
+
+	/* ---------- Diagrams draw in (stroke offsets set by Diagram.tsx) ---------- */
+	.fl .art svg.draw [data-fade] {
+		opacity: 0;
+	}
+	.fl .art svg.draw.go [data-fade] {
+		opacity: 1;
+		transition: opacity 360ms ease-out 320ms;
+	}
+
+	/* ---------- Small arrivals ---------- */
+	.js .fl .tabs button[aria-pressed='true'] svg {
+		animation: stamp var(--dur-enter) var(--ease-out);
+	}
+	.fl .count a {
+		animation: fade-in var(--dur-state) ease-out;
+	}
+	.fl .copy > span {
+		animation: swap-in var(--dur-state) var(--ease-out);
+	}
+	.fl .copy .tick path {
+		stroke-dashoffset: 1;
+		animation: tick 360ms var(--ease-out) 60ms forwards;
+	}
+	:focus-visible {
+		animation: focus-in var(--dur-hover) var(--ease-out);
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0.01;
+		transform: translateY(10px);
+	}
+}
+@keyframes settle {
+	from {
+		opacity: 0.01;
+		transform: scale(0.97);
+	}
+}
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes stamp {
+	from {
+		transform: scale(0.6) rotate(-20deg);
+	}
+}
+@keyframes swap-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+}
+@keyframes tick {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes focus-in {
+	from {
+		outline-offset: 8px;
+	}
+}
+
+/* ---------- Custom cursor (Cursor.tsx) ---------- */
+.cursor {
+	display: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	html.has-cursor,
+	html.has-cursor * {
+		cursor: none !important;
+	}
+	/* Form fields and embedded media keep the system cursor. */
+	html.has-cursor
+		:is(
+			input,
+			textarea,
+			select,
+			iframe,
+			video,
+			[contenteditable]:not([contenteditable='false'])
+		),
+	html.has-cursor
+		:is(
+			input,
+			textarea,
+			select,
+			[contenteditable]:not([contenteditable='false'])
+		)
+		* {
+		cursor: auto !important;
+	}
+	html.has-cursor .cursor {
+		display: block;
+	}
+}
+.cursor {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 100;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity var(--dur-state) ease;
+}
+.cursor[data-on] {
+	opacity: 1;
+}
+.cursor[data-on][data-mode='native'] {
+	opacity: 0;
+}
+.cursor > span {
+	position: fixed;
+	left: 0;
+	top: 0;
+	pointer-events: none;
+	will-change: transform;
+	transition: scale var(--dur-press) var(--ease-out);
+}
+.cursor[data-press] .cur-ring {
+	scale: 0.8;
+}
+.cursor i {
+	position: absolute;
+	display: block;
+	border-radius: 50%;
+}
+.cur-ring i {
+	left: -16px;
+	top: -16px;
+	width: 32px;
+	height: 32px;
+	border: 1px solid color-mix(in oklab, var(--ground) 45%, transparent);
+	transition:
+		transform var(--dur-state) var(--ease-out),
+		border-color var(--dur-hover) ease,
+		background-color var(--dur-hover) ease,
+		opacity var(--dur-hover) ease;
+}
+.cur-dot i {
+	left: -3px;
+	top: -3px;
+	width: 6px;
+	height: 6px;
+	background: var(--metal);
+	transition:
+		transform var(--dur-hover) var(--ease-out),
+		border-radius var(--dur-hover) ease,
+		background-color var(--dur-hover) ease;
+}
+.cursor[data-tone='dark'] .cur-ring i {
+	border-color: color-mix(in oklab, var(--on) 50%, transparent);
+}
+.cursor[data-tone='dark'] .cur-dot i {
+	background: var(--metal-text, var(--metal));
+}
+.cursor[data-mode='link'] .cur-ring i {
+	transform: scale(1.5);
+	border-color: var(--metal);
+	background: color-mix(in oklab, var(--metal) 10%, transparent);
+}
+.cursor[data-mode='link'][data-tone='dark'] .cur-ring i {
+	border-color: var(--metal-text, var(--metal));
+}
+.cursor[data-mode='link'] .cur-dot i {
+	transform: scale(0);
+}
+/* Over text the dot stretches into a caret and the ring steps back. */
+.cursor[data-mode='text'] .cur-ring i {
+	transform: scale(0.5);
+	opacity: 0;
+}
+.cursor[data-mode='text'] .cur-dot i {
+	transform: scale(0.34, 3.4);
+	border-radius: 1px;
+}

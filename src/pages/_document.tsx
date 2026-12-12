@@ -19,7 +19,15 @@ class MyDocument extends Document {
 	render() {
 		return (
 			<Html lang="en">
-				<Head />
+				<Head>
+					{/* Marks that scripts run, before first paint, so the hero's entrance can play
+					    without ever hiding the page from visitors who have JavaScript off. */}
+					<script
+						dangerouslySetInnerHTML={{
+							__html: "document.documentElement.classList.add('js')",
+						}}
+					/>
+				</Head>
 				<body>
 					<Main />
 					<NextScript />

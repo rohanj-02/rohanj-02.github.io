@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TickIcon } from './icons';
 
 /** Copies the email address; announces the result through the page's live region. */
 export default function CopyButton({ text }: { text: string }) {
@@ -28,8 +29,17 @@ export default function CopyButton({ text }: { text: string }) {
 	};
 
 	return (
-		<button type="button" className="copy" onClick={onClick}>
-			<span>{label}</span>
+		<button
+			type="button"
+			className="copy"
+			data-state={label === 'Copied' ? 'done' : undefined}
+			onClick={onClick}
+		>
+			{/* Keyed so each new label arrives with a short swap instead of a jump. */}
+			<span key={label}>
+				{label === 'Copied' && <TickIcon />}
+				{label}
+			</span>
 		</button>
 	);
 }
