@@ -56,3 +56,31 @@ export function getRecentProjects(): ProjectSlug[] {
 export function getEarlierProjects(): ProjectSlug[] {
 	return load(EARLIER);
 }
+
+const normalizeTag = (tag: string) =>
+	tag.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+export function getRelatedProjects(slug: string, limit = 3): ProjectSlug[] {
+	const current = getProjectData(slug);
+	const currentTech = new Set((current.technologies || []).map(normalizeTag));
+	const currentTracks = new Set(current.tracks || []);
+	const orderedSlugs = [...RECENT, ...EARLIER];
+
+	return orderedSlugs
+		.filter(candidateSlug => candidateSlug !== slug)
+		.map((candidateSlug, index) => {
+			const candidate = getProjectData(candidateSlug);
+			const sharedTech = (candidate.technologies || []).filter(t =>
+				currentTech.has(normalizeTag(t))
+			).length;
+			const sharedTracks = (candidate.tracks || []).filter(t =>
+				currentTracks.has(t)
+			).length;
+			const sameEra = candidate.era && candidate.era === current.era ? 1 : 0;
+			const score = sharedTech * 3 + sharedTracks * 2 + sameEra;
+			return { candidate, score, index };
+		})
+		.sort((a, b) => b.score - a.score || a.index - b.index)
+		.slice(0, limit)
+		.map(entry => entry.candidate);
+}

@@ -1,13 +1,16 @@
-import Head from 'next/head';
 import { useCallback, useEffect, useState } from 'react';
 import Hero from '@/components/Home/Hero';
 import WorkLedger from '@/components/Home/WorkLedger';
 import ExperienceLedger from '@/components/Home/ExperienceLedger';
 import ContactBand from '@/components/Home/ContactBand';
 import { TrackFilter, hashFor, trackFromHash } from '@/components/Home/tracks';
-import { profile, SITE_URL } from '@/data/site';
+import SeoHead from '@/components/SEO/SeoHead';
+import JsonLd from '@/components/SEO/JsonLd';
+import { buildHomeJsonLd } from '@/lib/schema';
+import { profile } from '@/data/site';
 
 const TITLE = `${profile.name} | AI systems, NLP and software engineering`;
+const HOME_JSON_LD = buildHomeJsonLd(TITLE);
 
 export default function Home() {
 	const [track, setTrackState] = useState<TrackFilter>('all');
@@ -57,18 +60,8 @@ export default function Home() {
 
 	return (
 		<>
-			<Head>
-				<title>{TITLE}</title>
-				<meta name="description" content={profile.description} key="desc" />
-				<link rel="canonical" href={SITE_URL} key="canonical" />
-				<meta property="og:title" content={TITLE} key="ogtitle" />
-				<meta
-					property="og:description"
-					content={profile.description}
-					key="ogdesc"
-				/>
-				<meta property="og:url" content={SITE_URL} key="ogurl" />
-			</Head>
+			<SeoHead title={TITLE} description={profile.description} />
+			<JsonLd data={HOME_JSON_LD} />
 			<div className="fl">
 				<Hero track={track} />
 				<main>
