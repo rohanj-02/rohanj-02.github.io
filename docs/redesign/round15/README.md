@@ -26,3 +26,7 @@ C1 in seven colour grades (racing green, teal and amber, faded film, moss and bo
 `master.py` and `grades.py` regenerate the pages from `round12/c1.html`.
 
 Rohan likes these colours. The hero still reads too close to a course landing page; he'll rework it himself later.
+
+## master-bf.html
+
+The same page with the branch's own fonts instead of Poppins: Besley (400) for the greeting, section headings, findings, numbers and the email address; Libre Franklin for everything else. This matches DESIGN.md's type rules.

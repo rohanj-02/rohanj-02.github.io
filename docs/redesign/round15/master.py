@@ -81,4 +81,11 @@ s = re.sub(r'(<div class="themer"[^>]*><span>)Colour(</span>).*?(</div>)', lambd
 s = re.sub(r'<title>.*?</title>', '<title>Round 15 · C1 in the master identity</title>', s, count=1)
 s = s.replace('BLOB', BLOB)
 (HERE/'master.html').write_text(s)
+bf = s.replace('family=Poppins:wght@400;500;600;700&family=JetBrains+Mono', 'family=Besley:wght@400&family=Libre+Franklin:wght@400;500;600;700&family=JetBrains+Mono')
+bf = bf.replace('Poppins,system-ui,sans-serif', '"Libre Franklin",system-ui,sans-serif').replace('Poppins,sans-serif', '"Libre Franklin",sans-serif')
+OVR = 'h1.hello,h2,.showed,.nums dd,.contact .em{font-family:Besley,Georgia,serif;font-weight:400}h1.hello{letter-spacing:-.01em}h2{letter-spacing:-.005em}'
+bf = bf.replace('</style>', OVR + '</style>', 1)
+bf = bf.replace('<title>Round 15 · C1 in the master identity</title>', '<title>Round 15 · master colours, Besley and Libre Franklin</title>')
+(HERE/'master-bf.html').write_text(bf)
+print('bf serif rules', bf.count('Besley,Georgia,serif'), 'poppins left', bf.count('Poppins'))
 print('buttons', s.count('data-set-theme="'), 'serif left', s.count('Source Serif'), 'schibsted left', s.count('Schibsted'))
