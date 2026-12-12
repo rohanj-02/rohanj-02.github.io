@@ -253,6 +253,24 @@ The portrait clipped to the blob with four Brass contour rings, placed right of 
 
 Paddock Green Lifted, a Brass hairline on top, a Besley headline in Brass ("Hiring for Summer 2027?"), the email address in Besley as a link, then Copy address, LinkedIn, GitHub and Résumé (PDF).
 
+## Motion
+
+Motion explains what changed and otherwise stays out of the way. It lives in `styles/motion.css` and `src/lib/motion.ts`.
+
+- **Tokens.** One arrival curve, `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)), and `--ease-in` for exits. Durations: `--dur-press` 110ms (press, tab release), `--dur-hover` 180ms (link and button colour), `--dur-state` 260ms (small state changes), `--dur-enter` 420ms (arrivals). Exits are faster than entrances.
+- **Focal moment: the contour field.** Points of light walk along the hero's contour lines, on the same polylines as the SVG, and a nearby pointer lifts their brightness and pace. Points only travel where they can be seen (where the mask is at least half open and not behind the portrait), every visible stretch of line gets one before any gets more, and neighbouring contours flow in opposite directions. One canvas, at most 72 points (30 on phones), paused off screen and in hidden tabs.
+- **Hero entrance.** The opening text rises in 10px with a 40ms step; everything has arrived by about 580ms.
+- **Ledger.** Section heads rise while their double rule is ruled in from the left; rows below the fold rise in once; method diagrams draw their lines the first time they scroll into view. Changing the track filter fades out rows that no longer match, then slides the rest into place and fades new ones in.
+- **Top bar.** One crimson underline slides to the section in view; a 2px crimson line along the bar's bottom edge shows reading progress where scroll-driven animation is supported.
+- **Hover.** Every link and button changes two things. Text links turn crimson while a 2px crimson bar draws in from the left; the crimson button and the copy button fill with chalk from the left and their text turns navy; filter tabs rise 3px on a white face with a crimson outline, label and glyph (brighter than at rest, never greyer).
+- **Cursor.** Mouse and trackpad only. A navy arrow with a chalk edge becomes a crimson pointing hand over anything clickable; the arrow shrinks and turns away as the hand turns in (260ms), and back again on leaving. It sits exactly on the pointer, with no easing or trail. With reduced motion, the same two shapes are plain system cursors. Form fields keep the text caret.
+
+### Named Rules
+
+**The Visible By Default Rule.** Nothing is hidden before script runs. Reveal states are classes added by script, and only to content still below the fold.
+
+**The Reduced Motion Rule.** With `prefers-reduced-motion: reduce` there is no canvas, no animated cursor, no entrance or reveal, and filter changes are instant. Colour and state changes remain.
+
 ## Do's and Don'ts
 
 ### Do:

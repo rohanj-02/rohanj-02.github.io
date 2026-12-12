@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { hero } from '@/data/home';
 import { profile, socials, hasResume, RESUME_PATH } from '@/data/site';
 import { BLOB_PATH, TOPO_INNER, TOPO_VIEWBOX } from './art';
+import ContourField from './ContourField';
 
 const linkedin = socials.find(s => s.kind === 'linkedin');
 const github = socials.find(s => s.kind === 'github');
@@ -26,6 +27,7 @@ export default function Hero() {
 				preserveAspectRatio="xMidYMid slice"
 				dangerouslySetInnerHTML={{ __html: TOPO_INNER }}
 			/>
+			<ContourField />
 			<div className="wrap">
 				<div className="hcopy">
 					<div className="id">
@@ -46,7 +48,9 @@ export default function Hero() {
 					<p className="proof">
 						<b>{hero.findingLabel}</b>
 						{hero.finding}{' '}
-						<a href={hero.findingLink.href}>{hero.findingLink.label} &rarr;</a>
+						<a href={hero.findingLink.href}>
+							{hero.findingLink.label} <span className="arr">&rarr;</span>
+						</a>
 					</p>
 					<div className="row">
 						<a className="btn" href={`mailto:${profile.email}`}>

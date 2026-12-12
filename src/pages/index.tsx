@@ -3,6 +3,7 @@ import Hero from '@/components/Home/Hero';
 import WorkLedger from '@/components/Home/WorkLedger';
 import ExperienceLedger from '@/components/Home/ExperienceLedger';
 import ContactBand from '@/components/Home/ContactBand';
+import useReveal from '@/components/Home/useReveal';
 import { TrackFilter, hashFor, trackFromHash } from '@/components/Home/tracks';
 import SeoHead from '@/components/SEO/SeoHead';
 import JsonLd from '@/components/SEO/JsonLd';
@@ -11,9 +12,12 @@ import { profile } from '@/data/site';
 
 const TITLE = `${profile.name} | AI systems, NLP and software engineering`;
 const HOME_JSON_LD = buildHomeJsonLd(TITLE);
+// Section heads, ledger rows and the contact band rise in once as they reach the screen.
+const REVEAL = '.fl .head, .fl ol.ledger > li, .fl .contact .wrap';
 
 export default function Home() {
 	const [track, setTrackState] = useState<TrackFilter>('all');
+	useReveal(REVEAL);
 
 	const setTrack = useCallback((t: TrackFilter, focusAll = false) => {
 		setTrackState(t);

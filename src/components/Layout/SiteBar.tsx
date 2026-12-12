@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { profile } from '@/data/site';
 
 const SECTION_IDS = ['work', 'experience', 'contact'] as const;
@@ -11,6 +11,8 @@ export default function SiteBar() {
 	const { pathname } = useRouter();
 	const isHome = pathname === '/';
 	const [current, setCurrent] = useState<string | null>(null);
+	const linksRef = useRef<HTMLSpanElement>(null);
+	const indRef = useRef<HTMLSpanElement>(null);
 
 	useEffect(() => {
 		if (!isHome || !('IntersectionObserver' in window)) return;
@@ -40,6 +42,35 @@ export default function SiteBar() {
 			window.removeEventListener('scroll', atBottom);
 		};
 	}, [isHome]);
+
+	// One underline that slides to the section in view instead of jumping between links.
+	useEffect(() => {
+		const links = linksRef.current;
+		const ind = indRef.current;
+		if (!links || !ind) return;
+		const place = () => {
+			const a = links.querySelector<HTMLElement>('a[aria-current]');
+			if (!a) {
+				ind.removeAttribute('data-on');
+				return;
+			}
+			const to = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth})`;
+			if (!ind.hasAttribute('data-on')) {
+				// Appear in place rather than sliding in from the left edge.
+				ind.style.transition = 'none';
+				ind.style.transform = to;
+				void ind.offsetWidth;
+				ind.style.transition = '';
+				ind.setAttribute('data-on', '');
+			} else {
+				ind.style.transform = to;
+			}
+		};
+		place();
+		const ro = new ResizeObserver(place);
+		ro.observe(links);
+		return () => ro.disconnect();
+	}, [current, pathname]);
 
 	const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 	const isProjectsIndex = pathname === '/projects' || pathname === '/projects/';
@@ -73,7 +104,7 @@ export default function SiteBar() {
 							/>
 							<strong>{profile.name}</strong>
 						</Link>
-						<span className="r">
+						<span className="r" ref={linksRef}>
 							<a
 								href={href('work')}
 								aria-current={isHome && current === 'work' ? 'true' : undefined}
@@ -99,9 +130,11 @@ export default function SiteBar() {
 							>
 								Contact
 							</a>
+							<span className="ind" aria-hidden="true" ref={indRef} />
 						</span>
 					</nav>
 				</div>
+				<span className="progress" aria-hidden="true" />
 			</div>
 		</>
 	);

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ledger, workSection, LedgerEntry } from '@/data/home';
 import { socials } from '@/data/site';
 import { TRACK_LABELS } from '@/types/project';
@@ -12,6 +13,7 @@ import {
 	countFor,
 	TOTAL,
 } from './tracks';
+import { EASE_IN, EASE_OUT, prefersReducedMotion } from '@/lib/motion';
 
 const github = socials.find(s => s.kind === 'github');
 
@@ -85,6 +87,104 @@ export default function WorkLedger({
 	track: TrackFilter;
 	setTrack: (t: TrackFilter, focusAll?: boolean) => void;
 }) {
+	// The tabs and the count follow `track` at once; the rows follow `shown`, which catches up
+	// after rows that no longer match have faded out. Rows that stay then slide into their new
+	// places and new ones fade in (FLIP), so a filter change reads as the list re-sorting.
+	const [shown, setShown] = useState(track);
+	const listRef = useRef<HTMLOListElement>(null);
+	const before = useRef<Map<Element, number> | null>(null);
+	const exits = useRef<Animation[]>([]);
+	const gen = useRef(0);
+	const mountedAt = useRef(0);
+
+	useEffect(() => {
+		mountedAt.current = performance.now();
+	}, []);
+
+	useLayoutEffect(() => {
+		if (track === shown) return;
+		const id = ++gen.current;
+		exits.current.forEach(a => a.cancel());
+		exits.current = [];
+		before.current = null;
+		const list = listRef.current;
+		const box = list?.getBoundingClientRect();
+		const instant =
+			!list ||
+			!box ||
+			typeof list.animate !== 'function' ||
+			prefersReducedMotion() ||
+			// A #track= link on load, or a list scrolled out of sight: just switch.
+			performance.now() - mountedAt.current < 800 ||
+			box.bottom < 0 ||
+			box.top > window.innerHeight;
+		if (instant) {
+			setShown(track);
+			return;
+		}
+		const rows = Array.from(list.children) as HTMLElement[];
+		const visible = rows.filter(el => !el.hidden);
+		before.current = new Map(
+			visible.map(el => [el, el.getBoundingClientRect().top])
+		);
+		const leaving = visible.filter(
+			el => !matches(track, ledger[rows.indexOf(el)].tracks)
+		);
+		if (!leaving.length) {
+			setShown(track);
+			return;
+		}
+		exits.current = leaving.map(el =>
+			el.animate(
+				[
+					{ opacity: 1, transform: 'none' },
+					{ opacity: 0, transform: 'translateY(-6px)' },
+				],
+				{ duration: 150, easing: EASE_IN, fill: 'forwards' }
+			)
+		);
+		Promise.all(exits.current.map(a => a.finished)).then(
+			() => gen.current === id && setShown(track),
+			() => {}
+		);
+	}, [track, shown]);
+
+	useLayoutEffect(() => {
+		const list = listRef.current;
+		const was = before.current;
+		before.current = null;
+		exits.current.forEach(a => a.cancel());
+		exits.current = [];
+		if (!list || !was) return;
+		let n = 0;
+		(Array.from(list.children) as HTMLElement[]).forEach(el => {
+			if (el.hidden) return;
+			const top = was.get(el);
+			if (top === undefined) {
+				el.classList.remove('rv');
+				el.animate(
+					[
+						{ opacity: 0, transform: 'translateY(12px)' },
+						{ opacity: 1, transform: 'none' },
+					],
+					{
+						duration: 380,
+						delay: 90 + Math.min(n++ * 50, 200),
+						easing: EASE_OUT,
+						fill: 'backwards',
+					}
+				);
+				return;
+			}
+			const dy = top - el.getBoundingClientRect().top;
+			if (Math.abs(dy) > 1)
+				el.animate(
+					[{ transform: `translateY(${dy}px)` }, { transform: 'none' }],
+					{ duration: 420, easing: EASE_OUT }
+				);
+		});
+	}, [shown]);
+
 	return (
 		<section className="paper" id="work" aria-labelledby="work-h">
 			<div className="page">
@@ -133,9 +233,9 @@ export default function WorkLedger({
 					<span>What I did</span>
 					<span>What it showed</span>
 				</div>
-				<ol className="ledger">
+				<ol className="ledger" ref={listRef}>
 					{ledger.map(e => (
-						<Row key={e.key} e={e} hidden={!matches(track, e.tracks)} />
+						<Row key={e.key} e={e} hidden={!matches(shown, e.tracks)} />
 					))}
 				</ol>
 				<p className="more">

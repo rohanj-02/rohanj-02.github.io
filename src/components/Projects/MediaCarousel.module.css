@@ -17,7 +17,7 @@
 	align-items: center;
 	user-select: none;
 	font-size: 24px;
-	cursor: pointer;
+	cursor: var(--cursor-link, pointer);
 	z-index: 2;
 }
 
@@ -37,7 +37,7 @@
 	align-items: center;
 	user-select: none;
 	font-size: 24px;
-	cursor: pointer;
+	cursor: var(--cursor-link, pointer);
 	right: 20px;
 	opacity: 0.85;
 	z-index: 2;
