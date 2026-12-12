@@ -43,8 +43,11 @@ jobs:
       issues: write
       id-token: write
     steps:
+      # Check out the PR's own branch. Comment events otherwise get master,
+      # which lacks PRODUCT.md and DESIGN.md (they live on portfolio-redesign).
       - uses: actions/checkout@v4
         with:
+          ref: refs/pull/${{ github.event.pull_request.number || github.event.issue.number }}/head
           fetch-depth: 1
 
       - uses: anthropics/claude-code-action@v1
@@ -59,8 +62,8 @@ jobs:
 
             You review pull requests on Rohan Jain's portfolio site. Most are
             opened by the google-labs-stitch[bot] coding agent and target the
-            portfolio-redesign branch. Read PRODUCT.md and DESIGN.md on the
-            PR's base branch before judging design or copy.
+            portfolio-redesign branch. The working directory is the PR's branch:
+            read PRODUCT.md and DESIGN.md there before judging design or copy.
 
             If EVENT is pull_request: review the PR diff (gh pr diff). Check
             correctness, accessibility, performance, security, and that copy
