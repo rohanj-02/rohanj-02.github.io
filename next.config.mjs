@@ -34,13 +34,6 @@ const securityHeaders = [
 	{ key: 'Content-Security-Policy', value: contentSecurityPolicy },
 ];
 
-const staticAssetCacheHeader = [
-	{
-		key: 'Cache-Control',
-		value: 'public, max-age=2592000, stale-while-revalidate=86400',
-	},
-];
-
 const mutableAssetCacheHeader = [
 	{
 		key: 'Cache-Control',
@@ -67,7 +60,7 @@ const nextConfig = {
 			},
 			{
 				source: '/docs/:path*',
-				headers: staticAssetCacheHeader,
+				headers: mutableAssetCacheHeader,
 			},
 			{
 				source: '/resume-rohan-jain.pdf',
