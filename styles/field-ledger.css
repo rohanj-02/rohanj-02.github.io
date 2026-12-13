@@ -100,8 +100,8 @@ nav.top .r a[aria-current] {
 }
 .cw {
 	position: absolute;
-	width: 46px;
-	height: 46px;
+	width: 64px;
+	height: 64px;
 	color: var(--ink);
 }
 .cw[data-dark] {
@@ -109,13 +109,13 @@ nav.top .r a[aria-current] {
 }
 .cw-move {
 	position: relative;
-	width: 46px;
-	height: 46px;
+	width: 64px;
+	height: 64px;
 }
 .cw-fig {
 	display: block;
-	width: 46px;
-	height: 46px;
+	width: 64px;
+	height: 64px;
 	overflow: visible;
 }
 .cw[data-face] .cw-fig,
@@ -147,13 +147,13 @@ nav.top .r a[aria-current] {
 }
 .cw-tag {
 	position: absolute;
-	bottom: 26px;
-	right: 40px;
+	bottom: 36px;
+	right: 54px;
 	padding: 5px 7px 4px;
 	border: 1px solid currentColor;
 	border-radius: 3px;
 	background: color-mix(in oklab, var(--paper) 88%, transparent);
-	font: 600 10px/1 var(--sans);
+	font: 600 11px/1 var(--sans);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	white-space: nowrap;
@@ -164,7 +164,7 @@ nav.top .r a[aria-current] {
 }
 .cw[data-tag='right'] .cw-tag {
 	right: auto;
-	left: 40px;
+	left: 54px;
 }
 .cw-move[data-move] .cw-tag {
 	opacity: 0;

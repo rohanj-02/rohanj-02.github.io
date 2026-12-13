@@ -13,7 +13,7 @@ import {
  * in the page content, and are anchored to elements found by selector (SPOTS below), so the
  * content stays as it is. Any "TODO" placeholder on a preview build gets a worker too.
  *
- * Get the pointer close and a worker drops his tag and runs off the nearest edge of the screen.
+ * Get the pointer right up to a worker and he drops his tag and runs off the nearest edge of the screen.
  * Move away and he walks back and gets on with it. On touch, a tap near him does the same, and
  * he comes back by himself. With reduced motion they hold still and never run.
  */
@@ -48,7 +48,7 @@ const SPOTS: Spot[] = [
 		at: 'top',
 		x: 0.44,
 		dy: 8,
-		tag: "Not just the site. I'm under construction too.",
+		tag: 'Work in progress',
 	},
 	{
 		page: /^\/$/,
@@ -172,9 +172,9 @@ const SPOTS: Spot[] = [
 ];
 
 const MAX_OOPS = 3;
-const FIG = 46; // worker box, px
-const NEAR = 110; // pointer distance that scares a worker off
-const CLEAR = 230; // how far the pointer must be before he comes back
+const FIG = 64; // worker box, px
+const NEAR = 46; // pointer distance from his middle that scares him off: practically touching
+const CLEAR = 200; // how far the pointer must be before he comes back
 
 type Placed = {
 	key: string;
@@ -301,8 +301,8 @@ export default function ConstructionCrew() {
 			const home = el.parentElement!.getBoundingClientRect();
 			const from = cur.left - home.left;
 			const dist = Math.abs(dx - from);
-			const speed = mode === 'flee' ? 900 : 230; // px per second
-			const ms = Math.max(mode === 'flee' ? 380 : 700, (dist / speed) * 1000);
+			const speed = mode === 'flee' ? 380 : 200; // px per second
+			const ms = Math.max(mode === 'flee' ? 900 : 1000, (dist / speed) * 1000);
 			el.dataset.move = mode === 'flee' ? 'run' : 'walk';
 			el.dataset.face = dx < from ? 'left' : 'right';
 			el.style.transition = `transform ${ms}ms ${
@@ -313,6 +313,9 @@ export default function ConstructionCrew() {
 			s.timer = window.setTimeout(() => {
 				if (mode === 'flee') {
 					s.mode = 'away';
+					// He peeks back after a beat: if the pointer has gone, he returns now,
+					// without waiting for it to move again.
+					s.timer = window.setTimeout(check, 700);
 				} else {
 					s.mode = 'work';
 					delete el.dataset.move;
@@ -330,7 +333,6 @@ export default function ConstructionCrew() {
 		};
 
 		const check = () => {
-			const base = root.getBoundingClientRect();
 			movers.current.forEach((el, k) => {
 				const s = get(k);
 				const r = el.getBoundingClientRect();
@@ -344,7 +346,6 @@ export default function ConstructionCrew() {
 				if ((s.mode === 'work' || s.mode === 'back') && near) flee(k, el);
 				else if (s.mode === 'away' && clear) go(k, el, 'back', 0);
 			});
-			void base;
 		};
 
 		const onMove = (e: PointerEvent) => {
@@ -366,7 +367,7 @@ export default function ConstructionCrew() {
 					e.clientX - (r.left + r.width / 2),
 					e.clientY - (r.top + r.height / 2)
 				);
-				if (d < 60 && get(k).mode === 'work') {
+				if (d < NEAR && get(k).mode === 'work') {
 					px = e.clientX;
 					py = e.clientY;
 					flee(k, el);

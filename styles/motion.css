@@ -559,7 +559,7 @@ nav.top .r a[aria-current]:hover {
 		transform: rotate(-55deg);
 	}
 	.cw-move[data-move] .w-body {
-		animation: uc-hop 0.36s ease-in-out infinite;
+		animation: uc-hop 0.46s ease-in-out infinite;
 	}
 	.cw-move[data-move='walk'] .w-body {
 		animation-duration: 0.6s;
@@ -568,10 +568,10 @@ nav.top .r a[aria-current]:hover {
 		transform-origin: 20px 34px;
 	}
 	.cw-move[data-move] .w-leg-a {
-		animation: uc-leg 0.36s ease-in-out infinite alternate;
+		animation: uc-leg 0.46s ease-in-out infinite alternate;
 	}
 	.cw-move[data-move] .w-leg-b {
-		animation: uc-leg 0.36s ease-in-out infinite alternate-reverse;
+		animation: uc-leg 0.46s ease-in-out infinite alternate-reverse;
 	}
 	.cw-move[data-move='walk'] :is(.w-leg-a, .w-leg-b) {
 		animation-duration: 0.6s;
