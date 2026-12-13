@@ -1,91 +1,56 @@
-import React, { useEffect, useState } from 'react';
-import Navbar from './navbar/Navbar';
-import { ThemeContext } from '../../context/ThemeContext';
+import React from 'react';
 import Head from 'next/head';
-import Footer from './Footer';
+import { Besley, Libre_Franklin } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { profile, SITE_URL } from '@/data/site';
+import SiteBar from './SiteBar';
+import Footer from './Footer';
+import Cursor from './Cursor';
+import ConstructionCrew from './ConstructionCrew';
 
-type LayoutPropTypes = {
-	children: React.ReactNode;
-};
-export default function Layout({ children }: LayoutPropTypes): JSX.Element {
-	const [theme, setTheme] = useState('');
-	useEffect(() => {
-		const storedTheme = window.localStorage.getItem('theme_preference');
-		if (storedTheme) {
-			setTheme(storedTheme);
-		} else {
-			// Code for system preference
-			// const compStyles = window.getComputedStyle(
-			// 	document.querySelector('.themed')
-			// );
-			// const themePreference =
-			// 	compStyles.getPropertyValue('background-color') == 'rgb(255, 255, 255)'
-			// 		? 'theme-light'
-			// 		: 'theme-dark';
-			const themePreference = 'theme-dark';
-			window.localStorage.setItem('theme_preference', themePreference);
-			setTheme(themePreference);
-		}
-	}, []);
-	const toggleTheme = () => {
-		if (theme === 'theme-light') {
-			setTheme('theme-dark');
-			window.localStorage.setItem('theme_preference', 'theme-dark');
-		} else {
-			setTheme('theme-light');
-			window.localStorage.setItem('theme_preference', 'theme-light');
-		}
-	};
+// Self-hosted at build time by next/font. Roles are set out in DESIGN.md.
+const besley = Besley({
+	subsets: ['latin'],
+	weight: ['400'],
+	variable: '--font-besley',
+	display: 'swap',
+});
+const franklin = Libre_Franklin({
+	subsets: ['latin'],
+	weight: ['400', '500', '600', '700'],
+	variable: '--font-franklin',
+	display: 'swap',
+});
 
-	const pageTitle = 'Rohan Jain';
-	const description =
-		'Software Engineer specializing in distributed systems and scalable architecture. Experienced in building high-performance microservices, optimizing system reliability, and designing resilient cloud-native solutions that handle millions of daily requests.';
+export default function Layout({ children }: { children: React.ReactNode }) {
+	const ogImage = `${SITE_URL}/images/og-image.png`;
 	return (
-		<ThemeContext.Provider value={{ theme, toggleTheme }}>
-			<div className={theme + ' bg-primary text-secondary'}>
-				<Head>
-					<title>{pageTitle}</title>
-					<link rel="icon" href="/favicon.ico" />
-					<meta name="viewport" content="width=device-width, initial-scale=1" />
-					<meta charSet="utf-8" />
-					<meta property="og:title" content={pageTitle} key="ogtitle" />
-					<meta property="og:description" content={description} key="ogdesc" />
-					<meta name="description" content={description}></meta>
-					<meta name="twitter:card" content="summary" key="twcard" />
-					<meta
-						property="og:url"
-						content={`${process.env.PUBLIC_URL}`}
-						key="ogurl"
-					/>
-					<meta
-						property="og:image"
-						content="/images/rj-logo.webp"
-						key="ogimage"
-					/>
-					<meta
-						property="og:image:secure_url"
-						content={`${process.env.PUBLIC_URL}/images/rj-logo.webp`}
-					/>
-					<meta property="og:image:type" content="image/webp" />
-					<meta property="og:image:width" content="512" />
-					<meta property="og:image:height" content="512" />
-					<meta property="og:image:alt" content="RJ Logo" />
-					<meta
-						property="og:site_name"
-						content="Rohan Jain | Portfolio"
-						key="ogsitename"
-					/>
-				</Head>
-
-				<Navbar />
-				<div className="themed hidden"></div>
-				{children}
-				<Footer theme={theme} />
-				<Analytics />
-				<SpeedInsights />
-			</div>
-		</ThemeContext.Provider>
+		// The colour theme lives in styles/globals.css; midnight (navy and crimson) is the default.
+		<div
+			className={`site ${besley.variable} ${franklin.variable}`}
+			data-theme="midnight"
+		>
+			<Head>
+				<link rel="icon" href="/favicon.ico" />
+				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				<meta charSet="utf-8" />
+				<meta name="theme-color" content="#1a2331" />
+				<meta property="og:type" content="website" />
+				<meta property="og:site_name" content={profile.name} key="ogsitename" />
+				<meta property="og:image" content={ogImage} key="ogimage" />
+				<meta property="og:image:width" content="1200" />
+				<meta property="og:image:height" content="630" />
+				<meta name="twitter:card" content="summary_large_image" key="twcard" />
+				<meta name="twitter:image" content={ogImage} key="twimage" />
+			</Head>
+			<SiteBar />
+			<div id="content">{children}</div>
+			<Footer />
+			<ConstructionCrew />
+			<Cursor />
+			<Analytics />
+			<SpeedInsights />
+		</div>
 	);
 }

@@ -8,7 +8,29 @@
 		"/images/Rummy/MainGameplay.mp4",
 		"/images/Rummy/ValidDeclare.mp4"
 	],
+	"mediaMeta": {
+		"/images/Rummy/Homescreen.webp": {
+			"alt": "Rummy home screen screenshot"
+		},
+		"/images/Rummy/Gamescreen.webp": {
+			"alt": "Rummy game screen screenshot"
+		},
+		"/images/Rummy/HowToPlay.mp4": {
+			"label": "Rummy how to play video",
+			"description": "Walkthrough of the Rummy Python/Pygame tutorial. Opens from the home screen (Start and How To Play buttons), steps through rule screens explaining sets, sequences, jokers, and the board controls (Sort, Insert, Swap, Discard, Declare, Show Computer, Deck, Pile, Joker, and score table), then returns to the home screen."
+		},
+		"/images/Rummy/MainGameplay.mp4": {
+			"label": "Rummy main gameplay video",
+			"description": "Gameplay recording of Rummy played between the player and computer. Starts from the home screen, deals the player's 13-card hand at the bottom opposite the computer's face-down cards at the top, and shows drawing, sorting, swapping, and discarding cards while updating the discard pile alongside the Name and Score table."
+		},
+		"/images/Rummy/ValidDeclare.mp4": {
+			"label": "Rummy valid declare video",
+			"description": "Gameplay recording showing a completed Rummy hand arranged into valid sets and sequences (including the displayed Joker card) on the game board, followed by clicking the Declare button to finish the hand against the computer."
+		}
+	},
 	"website": "",
 	"github": "https://github.com/rohanj-02/Rummy",
-	"technologies": ["Python", "Pygame"]
+	"technologies": ["Python", "Pygame"],
+	"era": "earlier",
+	"docs": []
 }

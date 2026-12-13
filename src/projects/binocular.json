@@ -1,0 +1,19 @@
+{
+	"name": "Binocular",
+	"summary": "Fusing two frozen foundation models, SAM3 and DINOv3, for binary segmentation of hard scenes, with evaluation I could trust before any comparison.",
+	"description": "A CS 444 group project that fuses frozen SAM3 and DINOv3 encoders into an attention-gated U-Net for binary segmentation across four task families and nine datasets.",
+	"era": "recent",
+	"year": "Fall 2026",
+	"context": "CS 444 (Deep Learning for Computer Vision), UIUC",
+	"team": "With Kinjalk Parth and Yashwin Agrawal",
+	"role": "Data pipelines, validation tuning and the evaluation code.",
+	"tracks": ["robotics", "ai-engineering"],
+	"problem": "Segmenting the one object that matters in cluttered or camouflaged scenes, across tasks such as dichotomous image segmentation and camouflaged object detection, where single-encoder models miss either fine boundaries or global context.",
+	"approach": "Keep SAM3 and DINOv3 frozen, fuse their features (rivalry fusion) and decode them with an attention-gated U-Net trained for binary masks.",
+	"evaluation": "Before trusting any comparison, our evaluator reproduced SAM2-UNeXT's published scores from its released prediction maps on 45 of 45 dataset and metric pairs. Controlled encoder swaps at 448 px showed DINOv3 ahead of ViT-L by 0.57 and CLIP by 0.41 S-measure points (0 to 100 scale).",
+	"result": "TODO: add the headline result against SAM2-UNeXT from the final report.",
+	"next": "TODO: one line on what you would try next.",
+	"images": [],
+	"github": "https://github.com/MasterKinjalk/Binocular",
+	"technologies": ["PyTorch", "SAM3", "DINOv3", "U-Net"]
+}

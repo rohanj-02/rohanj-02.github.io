@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T16:30:03.533396+00:00",
+  "title": "Design System: Rohan Jain",
+  "extensions": {
+    "colorMeta": {
+      "paddock-green": {
+        "role": "primary",
+        "displayName": "Paddock Green",
+        "canonical": "#04392d",
+        "tonalRamp": [
+          "#000f0a",
+          "#0f2a22",
+          "#25473d",
+          "#3d675b",
+          "#5f8b7d",
+          "#89aea2",
+          "#b4d3c8",
+          "#ddf5ed"
+        ]
+      },
+      "paddock-green-lifted": {
+        "role": "primary",
+        "displayName": "Paddock Green Lifted",
+        "canonical": "#0b4a3b",
+        "tonalRamp": [
+          "#000f0a",
+          "#0a2a22",
+          "#20493d",
+          "#37695a",
+          "#588d7c",
+          "#84b0a1",
+          "#b0d4c7",
+          "#daf6ec"
+        ]
+      },
+      "contour-green": {
+        "role": "primary",
+        "displayName": "Contour Green",
+        "canonical": "#155c4a",
+        "tonalRamp": [
+          "#001009",
+          "#042b21",
+          "#194a3c",
+          "#2f6a59",
+          "#528e7b",
+          "#7fb1a0",
+          "#acd5c7",
+          "#d7f7eb"
+        ]
+      },
+      "brass": {
+        "role": "secondary",
+        "displayName": "Brass",
+        "canonical": "#d9c287",
+        "tonalRamp": [
+          "#120a00",
+          "#2e2202",
+          "#4d3e13",
+          "#6e5b28",
+          "#927e49",
+          "#b4a377",
+          "#d8caa5",
+          "#f9eed1"
+        ]
+      },
+      "tarnished-brass": {
+        "role": "secondary",
+        "displayName": "Tarnished Brass",
+        "canonical": "color-mix(in oklab, var(--metal) 52%, var(--ink))",
+        "tonalRamp": [
+          "#0d0c03",
+          "#262514",
+          "#42412b",
+          "#615f44",
+          "#848264",
+          "#a8a68d",
+          "#cdccb7",
+          "#f0f0df"
+        ]
+      },
+      "field-paper": {
+        "role": "neutral",
+        "displayName": "Field Paper",
+        "canonical": "color-mix(in oklab, var(--paper) 90%, var(--metal))",
+        "tonalRamp": [
+          "#0b0c08",
+          "#242520",
+          "#3f403a",
+          "#5d5f57",
+          "#808179",
+          "#a4a59e",
+          "#cacbc5",
+          "#eeefea"
+        ]
+      },
+      "field-paper-deep": {
+        "role": "neutral",
+        "displayName": "Field Paper Deep",
+        "canonical": "color-mix(in oklab, var(--paper2) 86%, var(--metal))",
+        "tonalRamp": [
+          "#0a0c08",
+          "#23251f",
+          "#3e4138",
+          "#5c5f54",
+          "#7e8276",
+          "#a3a69c",
+          "#c9ccc3",
+          "#edf0e9"
+        ]
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "color-mix(in oklab, var(--line) 80%, var(--metal))",
+        "tonalRamp": [
+          "#0a0c06",
+          "#22261c",
+          "#3d4235",
+          "#5b6050",
+          "#7d8372",
+          "#a2a798",
+          "#c8cdc0",
+          "#edf0e6"
+        ]
+      },
+      "ledger-ink": {
+        "role": "neutral",
+        "displayName": "Ledger Ink",
+        "canonical": "#10201a",
+        "tonalRamp": [
+          "#060d0a",
+          "#1d2723",
+          "#36433e",
+          "#52625b",
+          "#73857e",
+          "#99a9a2",
+          "#c1cec9",
+          "#e7f1ed"
+        ]
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#43544b",
+        "tonalRamp": [
+          "#070d09",
+          "#1d2722",
+          "#37433c",
+          "#52625a",
+          "#74857c",
+          "#9aa9a1",
+          "#c2cec7",
+          "#e7f1ec"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#f4f2e8",
+        "tonalRamp": [
+          "#0c0b08",
+          "#25241f",
+          "#41403a",
+          "#5f5e56",
+          "#828078",
+          "#a6a59d",
+          "#cccbc4",
+          "#efeeea"
+        ]
+      },
+      "sage-mist": {
+        "role": "neutral",
+        "displayName": "Sage Mist",
+        "canonical": "#b9ccc1",
+        "tonalRamp": [
+          "#070d09",
+          "#1d2721",
+          "#37433c",
+          "#536259",
+          "#74857b",
+          "#9aa9a0",
+          "#c2cec7",
+          "#e8f1ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one opening statement."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads."
+      },
+      "result": {
+        "displayName": "Result",
+        "purpose": "What a project showed; one sentence, loudest line in its row."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Standalone numbers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project and role names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and running text."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "\"My part\" and secondary lines."
+      },
+      "date": {
+        "displayName": "Date",
+        "purpose": "When column, tabular figures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "\"Latest finding\" label only."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions; smallest text."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "scroll-smooth",
+        "value": "scroll-behavior: smooth (auto under prefers-reduced-motion)",
+        "purpose": "Anchor jumps to projects and sections."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "ledger-stack",
+        "value": "980px"
+      },
+      {
+        "name": "cover-stack",
+        "value": "860px"
+      },
+      {
+        "name": "tabs-tight",
+        "value": "560px"
+      },
+      {
+        "name": "nav-trim",
+        "value": "420px"
+      }
+    ],
+    "themes": {
+      "racing": {
+        "label": "Aston racing green (default)",
+        "ground": "#04392d",
+        "g2": "#0b4a3b",
+        "g3": "#155c4a",
+        "metal": "#d9c287",
+        "paper": "#eef3ee",
+        "paper2": "#e0e9e2",
+        "ink": "#10201a",
+        "ink2": "#43544b",
+        "line": "#c6d4ca",
+        "on": "#f4f2e8",
+        "on2": "#b9ccc1"
+      },
+      "brewster": {
+        "label": "Porsche Brewster green",
+        "ground": "#1c3128",
+        "g2": "#253f33",
+        "g3": "#2f4d3f",
+        "metal": "#d1aa7f",
+        "paper": "#f0f1ec",
+        "paper2": "#e3e6de",
+        "ink": "#181f1b",
+        "ink2": "#4a524c",
+        "line": "#cfd4cb",
+        "on": "#f3f0e9",
+        "on2": "#c1c8bf"
+      },
+      "jade": {
+        "label": "Jade",
+        "ground": "#064a40",
+        "g2": "#0b5b4f",
+        "g3": "#13705f",
+        "metal": "#9fe3c8",
+        "paper": "#ebf5f1",
+        "paper2": "#dbece5",
+        "ink": "#0e2420",
+        "ink2": "#3c5852",
+        "line": "#c0dbd1",
+        "on": "#f0f8f4",
+        "on2": "#b3d6ca"
+      },
+      "highland": {
+        "label": "Spruce and heather",
+        "ground": "#13322a",
+        "g2": "#1b4034",
+        "g3": "#245040",
+        "metal": "#d6bfe3",
+        "paper": "#eff2ee",
+        "paper2": "#e2e8e1",
+        "ink": "#14201a",
+        "ink2": "#46534b",
+        "line": "#cbd5cc",
+        "on": "#f3f1f4",
+        "on2": "#c3cdc6"
+      }
+    },
+    "fontSources": {
+      "google": "family=Besley:wght@400;500&family=Libre+Franklin:wght@400;500;600;700"
+    },
+    "reference": "docs/redesign/round12/c3.html"
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid action on a screen (Email me).",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-btn\" href=\"#\">Email me</a></div>",
+      "css": ":root{--ground:#04392d;--g2:#0b4a3b;--g3:#155c4a;--metal:#d9c287;--pw:#eceee4;--pw2:#dfe4d6;--ink:#10201a;--ink2:#43544b;--on:#f4f2e8;--on2:#b9ccc1;--accent-ink:#716f50}.ds-dark{background:var(--ground);padding:24px}.ds-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--metal);color:var(--ground);font-family:'Libre Franklin',system-ui,sans-serif;font-size:18px;font-weight:600;text-decoration:none;border-radius:4px}.ds-btn:hover{filter:brightness(1.08)}.ds-btn:focus-visible{outline:2px solid var(--on);outline-offset:4px}.ds-btn:active{filter:brightness(.95)}"
+    },
+    {
+      "name": "Text Link on Green",
+      "kind": "button",
+      "refersTo": "nav-link",
+      "description": "Secondary actions on the cover: LinkedIn, GitHub, Résumé (PDF).",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-tl\" href=\"#\">LinkedIn</a> <a class=\"ds-tl\" href=\"#\">Résumé (PDF)</a></div>",
+      "css": ":root{--ground:#04392d;--g2:#0b4a3b;--g3:#155c4a;--metal:#d9c287;--pw:#eceee4;--pw2:#dfe4d6;--ink:#10201a;--ink2:#43544b;--on:#f4f2e8;--on2:#b9ccc1;--accent-ink:#716f50}.ds-dark{background:var(--ground);padding:24px;display:flex;gap:26px}.ds-tl{color:var(--on);font-family:'Libre Franklin',system-ui,sans-serif;font-size:18px;padding:12px 0;text-underline-offset:4px;text-decoration-thickness:1px}.ds-tl:hover{color:var(--metal)}.ds-tl:focus-visible{outline:2px solid var(--metal);outline-offset:4px}.ds-tl:active{color:var(--metal)}"
+    },
+    {
+      "name": "Filter Tabs",
+      "kind": "chip",
+      "refersTo": "tab",
+      "description": "Folder tabs that filter the ledger by track.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-pressed=\"true\">All work</button><button class=\"ds-tab\" aria-pressed=\"false\">AI engineering</button><button class=\"ds-tab\" aria-pressed=\"false\">NLP</button></div>",
+      "css": ":root{--ground:#04392d;--g2:#0b4a3b;--g3:#155c4a;--metal:#d9c287;--pw:#eceee4;--pw2:#dfe4d6;--ink:#10201a;--ink2:#43544b;--on:#f4f2e8;--on2:#b9ccc1;--accent-ink:#716f50}.ds-tabs{display:flex;gap:6px;background:var(--pw);padding:16px}.ds-tab{min-height:46px;padding:0 16px;border:1px solid var(--ink);border-bottom-width:3px;border-radius:6px 6px 0 0;background:var(--pw);color:var(--ink);font-family:'Libre Franklin',system-ui,sans-serif;font-size:16px;font-weight:600;cursor:pointer}.ds-tab:hover{background:var(--pw2)}.ds-tab[aria-pressed=true]{background:var(--ground);border-color:var(--ground);border-bottom-color:var(--metal);color:var(--on)}.ds-tab:focus-visible{outline:2px solid var(--ground);outline-offset:4px}.ds-tab:active{background:var(--pw2)}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky green bar with scroll-spy.",
+      "html": "<nav class=\"ds-bar\"><strong>Rohan Jain</strong><span><a href=\"#\" aria-current=\"true\">Work</a><a href=\"#\">Experience</a><a href=\"#\">Contact</a></span></nav>",
+      "css": ":root{--ground:#04392d;--g2:#0b4a3b;--g3:#155c4a;--metal:#d9c287;--pw:#eceee4;--pw2:#dfe4d6;--ink:#10201a;--ink2:#43544b;--on:#f4f2e8;--on2:#b9ccc1;--accent-ink:#716f50}.ds-bar{display:flex;justify-content:space-between;align-items:center;height:68px;padding:0 32px;background:var(--ground);color:var(--on);font-family:'Libre Franklin',system-ui,sans-serif;font-size:18px;border-bottom:1px solid color-mix(in oklab,var(--metal) 30%,transparent)}.ds-bar span{display:flex;gap:28px}.ds-bar a{color:var(--on2);text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}.ds-bar a:hover{color:var(--on)}.ds-bar a[aria-current]{color:var(--on);border-bottom-color:var(--metal)}.ds-bar a:focus-visible{outline:2px solid var(--metal);outline-offset:4px}.ds-bar a:active{color:var(--metal)}"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Signature component: When | What I did | What it showed.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-when\"><b>Fall 2026</b><span>CS 546, UIUC</span></div><div><h3>Word Before the Verdict</h3><p>Whether LLM judges change their verdict when the answer order changes.</p><p class=\"ds-part\">My part: Built the shared evaluation harness.</p></div><div><p class=\"ds-res\">Position bias showed up mainly in older small models.</p><a class=\"ds-go\" href=\"#\">Read the write-up &rarr;</a></div></div>",
+      "css": ":root{--ground:#04392d;--g2:#0b4a3b;--g3:#155c4a;--metal:#d9c287;--pw:#eceee4;--pw2:#dfe4d6;--ink:#10201a;--ink2:#43544b;--on:#f4f2e8;--on2:#b9ccc1;--accent-ink:#716f50}.ds-row{display:grid;grid-template-columns:150px 1fr 1.1fr;gap:32px;padding:32px;background:var(--pw);color:var(--ink);font-family:'Libre Franklin',system-ui,sans-serif;font-size:18px;line-height:1.6;border-bottom:1px solid var(--ink2)}.ds-when{display:flex;flex-direction:column;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}.ds-when b{color:var(--ink);font-weight:600}.ds-row h3{margin:0 0 8px;font-size:21px;font-weight:600;line-height:1.25}.ds-row p{margin:0}.ds-part{margin-top:12px!important;font-size:16px;color:var(--ink2)}.ds-res{font-family:Besley,Georgia,serif;font-size:26px;line-height:1.3;color:var(--ground)}.ds-go{display:inline-flex;align-items:center;min-height:44px;color:var(--ground);font-weight:600;text-underline-offset:4px}.ds-go:hover{text-decoration-thickness:2px}.ds-go:focus-visible{outline:2px solid var(--ground);outline-offset:4px}.ds-go:active{color:var(--ink)}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Besley headline on a Tarnished Brass double rule.",
+      "html": "<div class=\"ds-head\"><h2>Work, and what it showed</h2><p>Newest first: what I tested or built, and what it showed.</p></div>",
+      "css": ":root{--ground:#04392d;--g2:#0b4a3b;--g3:#155c4a;--metal:#d9c287;--pw:#eceee4;--pw2:#dfe4d6;--ink:#10201a;--ink2:#43544b;--on:#f4f2e8;--on2:#b9ccc1;--accent-ink:#716f50}.ds-head{background:var(--pw);padding:24px 32px 16px;border-bottom:3px double var(--accent-ink);display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap}.ds-head h2{margin:0;font-family:Besley,Georgia,serif;font-weight:400;font-size:48px;line-height:1.05;letter-spacing:-.01em;color:var(--ground)}.ds-head p{margin:0;font-family:'Libre Franklin',system-ui,sans-serif;color:var(--ink2);max-width:46ch}"
+    },
+    {
+      "name": "Contact Band",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Closing green band with the email address and copy action.",
+      "html": "<section class=\"ds-contact\"><h2>Hiring for Summer 2027?</h2><p>Email me at <a href=\"#\">name@example.com</a></p><button class=\"ds-copy\">Copy address</button></section>",
+      "css": ":root{--ground:#04392d;--g2:#0b4a3b;--g3:#155c4a;--metal:#d9c287;--pw:#eceee4;--pw2:#dfe4d6;--ink:#10201a;--ink2:#43544b;--on:#f4f2e8;--on2:#b9ccc1;--accent-ink:#716f50}.ds-contact{background:var(--g2,#0b4a3b);color:var(--on);padding:56px 32px;border-top:1px solid color-mix(in oklab,var(--metal) 35%,transparent);font-family:'Libre Franklin',system-ui,sans-serif}.ds-contact h2{margin:0;font-family:Besley,Georgia,serif;font-weight:400;font-size:48px;color:var(--metal)}.ds-contact p{color:var(--on2)}.ds-contact a{font-family:Besley,Georgia,serif;font-size:28px;color:var(--on);text-decoration-color:var(--metal)}.ds-copy{min-height:50px;padding:0 20px;background:none;border:1px solid color-mix(in oklab,var(--on) 35%,transparent);border-radius:4px;font-family:'Libre Franklin',system-ui,sans-serif;font-size:16px;font-weight:500;color:var(--on);cursor:pointer}.ds-copy:hover{border-color:var(--metal)}.ds-copy:focus-visible{outline:2px solid var(--metal);outline-offset:4px}.ds-copy:active{color:var(--metal)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Ledger",
+    "overview": "The site is a careful record of work done in the field. Each project is a ledger row: when and where, what he did and his part, and what it showed, written down plainly the way a surveyor logs a measurement. The contour lines come from his hiking and stay in the background as the landscape the ledger was kept in; they never compete with the entries.\n\nTwo materials carry the whole system. Paddock Green is the cover: the opening screen, the top bar and the closing contact band, with Brass used as fine lines and one button. Field Paper is the page: a warm, faintly gridded sheet where the work and experience rows sit in Ledger Ink. The serif is reserved for what was found, the sans does everything else, and nothing is set in a code font for effect.\n\nConfirmed rejections: templated heroes that fill the screen with claims and no evidence; gimmicks that upstage the work; layouts that get hard on a phone; anything that reads bland or \"no taste\"; monospace worn as a developer costume; the overused AI-site faces (Inter, Geist, Space Grotesk, Fraunces and the like).",
+    "keyCharacteristics": [
+      "A green cover over a gridded paper ledger, joined by a shared Brass accent.",
+      "One serif result line per project, always the loudest thing in its row.",
+      "Contour lines as quiet landscape, and once as the frame around the portrait.",
+      "Flat, tonal depth: stacked greens and thin Brass lines, never shadows.",
+      "Every colour comes from one theme block, so the green can be swapped."
+    ],
+    "rules": [
+      {
+        "name": "The Brass Is Hardware Rule",
+        "body": "Brass appears as lines, one button, one dot and numbers, never as body text on paper and never as a fill bigger than a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Theme Block Rule",
+        "body": "Each theme defines only `--ground --g2 --g3 --metal --paper --paper2 --ink --ink2 --line --on --on2`. Field Paper, Field Paper Deep, Grid Line and Tarnished Brass are derived from them (`color-mix(in oklab, var(--paper) 90%, var(--metal))`, `color-mix(in oklab, var(--paper2) 86%, var(--metal))`, `color-mix(in oklab, var(--line) 80%, var(--metal))`, `color-mix(in oklab, var(--metal) 52%, var(--ink))`), so swapping the green never needs a second edit. Paddock Green (racing) ships as the default; the brewster, jade and highland themes are kept as alternatives.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Means Found Rule",
+        "body": "Besley sets headlines, results and figures, nothing else. If a line is not a finding or a heading, it is Libre Franklin.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Costume Rule",
+        "body": "No monospace anywhere. Dates and numbers line up with tabular figures, not a code font.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Ledger Rule",
+        "body": "No box-shadow, glow or blur on anything that ships. If something needs to stand out, give it a different green or a Brass line.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep exactly one Besley result line per project and make it the loudest text in the row (26px, Paddock Green).",
+      "**Do** take every colour from the theme block and the four derived mixes; change the green by editing one theme, nothing else.",
+      "**Do** keep Brass to lines, the one primary button, the availability dot, numbers and the contact headline.",
+      "**Do** keep the cover short enough that the Work heading shows on the first screen at 1440x900.",
+      "**Do** use tabular figures (`font-variant-numeric: tabular-nums`) for dates and numbers.",
+      "**Do** keep tap targets at 44px or more and contrast at 4.5:1 or more for body text (Tarnished Brass only for text 24px and up).",
+      "**Do** keep the blob shape for the portrait and its phone avatar only."
+    ],
+    "donts": [
+      "**Don't** use monospace, or any of Inter, Roboto, Geist, Space Grotesk, Fraunces, Instrument Sans or Plus Jakarta Sans.",
+      "**Don't** add drop shadows, glows, gradients on text, or a radial spotlight behind the portrait.",
+      "**Don't** set Brass (#d9c287) as text on Field Paper; use Tarnished Brass (#716f50) at 24px or larger.",
+      "**Don't** raise the background contour lines above 0.2 opacity or let them run under the opening statement at full strength.",
+      "**Don't** fill the opening screen with claims: it carries the name, one statement, one linked finding, contact links, the résumé and availability, and nothing more.",
+      "**Don't** ship the theme switcher; it exists only to compare greens in the mockups.",
+      "**Don't** put grid paper behind the green sections, or green behind the ledger."
+    ]
+  }
+}

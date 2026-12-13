@@ -1,0 +1,17 @@
+{
+	"name": "iFind",
+	"summary": "An Android navigation app that combines on-device perception, image captioning and AR spatial tracking.",
+	"description": "An Android navigation app using TensorFlow Lite for on-device models, ViT-GPT2 for image captioning and ARCore for spatial tracking.",
+	"era": "recent",
+	"year": "TODO: year",
+	"context": "TODO: course or personal project",
+	"role": "TODO: your part",
+	"tracks": ["robotics", "ai-engineering"],
+	"problem": "TODO: who the app helps and what it helps them find.",
+	"approach": "Run perception models on the phone with TensorFlow Lite, describe the scene with a ViT-GPT2 captioning model, and track the user's position in space with ARCore.",
+	"evaluation": "TODO: how you tested it.",
+	"result": "TODO: one result.",
+	"images": [],
+	"github": "",
+	"technologies": ["Android", "TensorFlow Lite", "ViT-GPT2", "ARCore"]
+}

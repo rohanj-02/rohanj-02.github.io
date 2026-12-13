@@ -1,67 +1,189 @@
-@tailwind base;
+@import 'tailwindcss';
+@import './field-ledger.css';
+@import './motion.css';
 
-.theme-light {
-	--color-primary: #fcfbfb;
-	--color-secondary: #1a2331;
-	--color-accent: #d23047;
-	--color-muted: rgba(139, 140, 140, 0.7);
-	--color-hover: #cbd5e1;
-	--color-placeholder: rgba(0, 0, 0, 0.5);
+/* No page sets .theme-dark any more, so `dark:` utilities stay off instead of following the OS. */
+@custom-variant dark (&:where(.theme-dark, .theme-dark *));
+
+/*
+ * Colour themes (DESIGN.md, "The One Theme Block Rule"). Each theme sets these eleven roles;
+ * everything else is derived below. Midnight (navy and crimson, from the original site) ships as
+ * the default. A theme whose accent is darker than its ground also sets the optional roles:
+ * --metal-text (accent text on dark), --on-metal (text on an accent fill), --topo (contour lines)
+ * and --tint (how much the accent tints the paper).
+ */
+:root,
+[data-theme='midnight'] {
+	--ground: #1a2331;
+	--g2: #222d3f;
+	--g3: #33425c;
+	--metal: #d23047;
+	--paper: #fcfbfb;
+	--paper2: #eff1f4;
+	--ink: #1a2331;
+	--ink2: #535a67;
+	--line: #d5dae2;
+	--on: #fcfbfb;
+	--on2: #b9c1ce;
+	--metal-text: #ff7385;
+	--on-metal: #ffffff;
+	--topo: #56688a;
+	--tint: 0%;
+}
+[data-theme='racing'] {
+	--ground: #04392d;
+	--g2: #0b4a3b;
+	--g3: #155c4a;
+	--metal: #d9c287;
+	--paper: #eef3ee;
+	--paper2: #e0e9e2;
+	--ink: #10201a;
+	--ink2: #43544b;
+	--line: #c6d4ca;
+	--on: #f4f2e8;
+	--on2: #b9ccc1;
+}
+[data-theme='brewster'] {
+	--ground: #1c3128;
+	--g2: #253f33;
+	--g3: #2f4d3f;
+	--metal: #d1aa7f;
+	--paper: #f0f1ec;
+	--paper2: #e3e6de;
+	--ink: #181f1b;
+	--ink2: #4a524c;
+	--line: #cfd4cb;
+	--on: #f3f0e9;
+	--on2: #c1c8bf;
+}
+[data-theme='jade'] {
+	--ground: #064a40;
+	--g2: #0b5b4f;
+	--g3: #13705f;
+	--metal: #9fe3c8;
+	--paper: #ebf5f1;
+	--paper2: #dbece5;
+	--ink: #0e2420;
+	--ink2: #3c5852;
+	--line: #c0dbd1;
+	--on: #f0f8f4;
+	--on2: #b3d6ca;
+}
+[data-theme='highland'] {
+	--ground: #13322a;
+	--g2: #1b4034;
+	--g3: #245040;
+	--metal: #d6bfe3;
+	--paper: #eff2ee;
+	--paper2: #e2e8e1;
+	--ink: #14201a;
+	--ink2: #46534b;
+	--line: #cbd5cc;
+	--on: #f3f1f4;
+	--on2: #c3cdc6;
 }
 
-.theme-dark {
-	--color-primary: #1a2331;
-	--color-secondary: #fcfbfb;
-	--color-accent: #d23047;
-	--color-muted: #8b8c8c;
-	--color-hover: #374357;
-	--color-placeholder: rgba(255, 255, 255, 0.7);
-	/* fcfbfb, 919787, d23047, 8b8c8c, 1a2331 */
-	/* 214c5c, 46C3D9, 26aabf, 9dc890, e9f3ce */
-	/* rgb(9, 11, 15) */
-	/* rgba(0,0,0, 0.87) */
-	/* rgb(26, 35, 49) */
+/* Derived from the theme: warm paper, grid lines and a darker accent that can sit on paper.
+   With --tint: 0% (midnight) the paper stays neutral and the accent ink is the accent itself. */
+:root,
+[data-theme] {
+	--pw: color-mix(in oklab, var(--paper), var(--metal) var(--tint, 10%));
+	--pw2: color-mix(
+		in oklab,
+		var(--paper2),
+		var(--metal) calc(var(--tint, 10%) * 1.4)
+	);
+	--lw: color-mix(
+		in oklab,
+		var(--line),
+		var(--metal) calc(var(--tint, 10%) * 2)
+	);
+	--accent-ink: color-mix(
+		in oklab,
+		var(--metal) calc(100% - var(--tint, 10%) * 4.8),
+		var(--ink)
+	);
+	--serif: var(--font-besley), Besley, Georgia, serif;
+	--sans: var(--font-franklin), 'Libre Franklin', system-ui, sans-serif;
+
+	/* Older Tailwind tokens used by the project pages, mapped onto the paper palette. */
+	--c-primary: var(--pw);
+	--c-secondary: var(--ink);
+	--c-accent: var(--ground);
+	--c-accent-fill: var(--ground);
+	--c-muted: var(--ink2);
+	--c-hover: var(--pw2);
+	--c-placeholder: var(--ink2);
 }
 
-@tailwind components;
-@tailwind utilities;
-
-html {
-	margin: 0px;
-	padding: 0px;
-	scroll-behavior: smooth;
+@theme {
+	--font-sans: var(--sans);
+	--font-serif: var(--serif);
+	--color-primary: var(--c-primary);
+	--color-secondary: var(--c-secondary);
+	/* accent is for text and links; accent-fill is for filled buttons with light text */
+	--color-accent: var(--c-accent);
+	--color-accent-fill: var(--c-accent-fill);
+	--color-muted: var(--c-muted);
+	--color-hoverCol: var(--c-hover);
+	--color-placeholderCol: var(--c-placeholder);
+	--transition-duration-400: 400ms;
 }
 
-body {
-	font-family:
-		'Poppins',
-		'Roboto',
-		system-ui,
-		-apple-system,
-		'Segoe UI',
-		Helvetica,
-		Arial,
-		sans-serif,
-		'Apple Color Emoji',
-		'Segoe UI Emoji';
-	margin: 0px;
-	padding: 0px;
-}
-
-.themed {
-	background: black;
-}
-
-@media (prefers-color-scheme: light) {
-	.themed {
-		background: white;
+@layer base {
+	html {
+		margin: 0;
+		padding: 0;
+		scroll-behavior: smooth;
+	}
+	body {
+		margin: 0;
+		padding: 0;
+		background: var(--pw);
+		color: var(--ink);
+		font: 400 18px/1.6 var(--sans);
+		-webkit-font-smoothing: antialiased;
+	}
+	::selection {
+		background: var(--metal);
+		color: var(--on-metal, var(--ground));
+	}
+	a {
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+	:focus-visible {
+		outline: 2px solid var(--ground);
+		outline-offset: 4px;
+	}
+	p,
+	li {
+		text-wrap: pretty;
+	}
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
 	}
 }
 
-@media (prefers-color-scheme: dark) {
-	.themed {
-		background: black;
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
 	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* Project pages: page titles in the display serif. */
+#content article h1 {
+	font-family: var(--serif);
+	font-weight: 400;
+	color: var(--ground);
 }
 
 .a11y-hidden {
@@ -71,12 +193,4 @@ body {
 	position: absolute;
 	white-space: nowrap;
 	width: 1px;
-}
-
-.a11y-hidden:focus {
-	clip: auto;
-	height: auto;
-	overflow: auto;
-	position: absolute;
-	width: auto;
 }
