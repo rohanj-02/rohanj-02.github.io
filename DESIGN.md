@@ -203,7 +203,7 @@ Deep motor-racing green with brass fittings, over warm surveyor's paper.
 
 ## Layout
 
-A centred column, max 1240px wide with 56px side padding (24px at 860px and below). The cover is a two-column grid: copy on the left, portrait on the right at clamp(220px, 27vw, 380px) with a clamp(48px, 6vw, 96px) gap; at 860px and below the portrait drops and a small round avatar sits above the name. The cover is kept short (48px top, 64px bottom) so the Work heading is on the first screen at 1440x900.
+A centred column, max 1240px wide with 56px side padding (24px at 860px and below). The cover is a two-column grid: copy on the left, portrait on the right at clamp(176px, 21.6vw, 304px) with a clamp(48px, 6vw, 96px) gap; at 860px and below the portrait drops and a small round avatar sits above the name. The cover is kept short (48px top, 64px bottom) so the Work heading is on the first screen at 1440x900.
 
 The ledger is a three-column grid (150px | 1fr | 1.1fr, 32px gap) with 32px row padding and a 1px rule between rows; Experience uses the same grid with 22px rows. At 980px and below the columns stack and each result gets a small "What it showed" label. Sections on paper use 88px top padding (56px for Work, 24px for Experience) and 96px bottom. Breakpoints: 980px (ledger stacks), 860px (cover stacks, side padding 24px), 560px (tabs tighten), 420px (nav trims).
 
@@ -221,7 +221,7 @@ Flat. Depth comes from tonal layers: Paddock Green for the bar, a vertical gradi
 
 Mostly square. The primary button has a 4px radius; filter tabs are folder tabs with 6px top corners and a 3px bottom edge; everything else (rows, sections, bands) is square-cornered with 1px rules. Section heads sit on a 3px double rule in Tarnished Brass.
 
-The one organic shape is the portrait: a soft, lopsided blob from Rohan's own SVG (`clipPath` in object-bounding-box units, `BLOB_PATH` in `art.ts`) on a 4:5 frame, with the photo cropped so the face sits just above the blob's centre. A backup shape, `BLOB_PATH_SHAPE1`, is kept in the same file with its crop in `docs/redesign/round16/`. No rings. Phones show a round avatar instead. The background contours are generated contour lines at 0.2 opacity, masked to fade out behind the text.
+The one organic shape is the portrait: a soft, lopsided blob from Rohan's own SVG (`clipPath` in object-bounding-box units, `BLOB_PATH` in `art.ts`) on a 4:5 frame, with the photo cropped so the face sits just above the blob's centre. A backup shape, `BLOB_PATH_SHAPE1`, is kept in the same file with its crop in `docs/redesign/round16/`. No rings. Phones show a round avatar instead. The background contours ring the portrait like the lines around a summit: the first rings follow the blob closely and they loosen and wander further out (`TOPO_INNER` in `art.ts`, generated from `BLOB_PATH` by `docs/redesign/round16/contours.py`). The SVG is anchored to the portrait's frame, so the rings stay centred on the blob at every width; it fades out radially with distance, at 0.22 opacity, every fifth ring slightly heavier like an index contour. On phones the frame stays, off the top-right corner, with the photo hidden.
 
 ## Components
 
@@ -258,7 +258,7 @@ Paddock Green Lifted, a Brass hairline on top, a Besley headline in Brass ("Hiri
 Motion explains what changed and otherwise stays out of the way. It lives in `styles/motion.css` and `src/lib/motion.ts`.
 
 - **Tokens.** One arrival curve, `--ease-out` (cubic-bezier(0.16, 1, 0.3, 1)), and `--ease-in` for exits. Durations: `--dur-press` 110ms (press, tab release), `--dur-hover` 180ms (link and button colour), `--dur-state` 260ms (small state changes), `--dur-enter` 420ms (arrivals). Exits are faster than entrances.
-- **Focal moment: the contour field.** Points of light walk along the hero's contour lines, on the same polylines as the SVG, and a nearby pointer lifts their brightness and pace. Points only travel where they can be seen (where the mask is at least half open and not behind the portrait), every visible stretch of line gets one before any gets more, and neighbouring contours flow in opposite directions. One canvas, at most 72 points (30 on phones), paused off screen and in hidden tabs.
+- **Focal moment: the contour field.** Points of light walk along the hero's contour lines, on the same polylines as the SVG, and a nearby pointer lifts their brightness and pace. Points only travel where they can be seen (near enough to the portrait for the rings to show, clear of the text, not behind the photo) and fade with distance from it, as the rings do; every visible stretch of line gets one before any gets more, and neighbouring contours flow in opposite directions. One canvas, at most 72 points (30 on phones), paused off screen and in hidden tabs.
 - **Hero entrance.** The opening text rises in 10px with a 40ms step; everything has arrived by about 580ms.
 - **Ledger.** Section heads rise while their double rule is ruled in from the left; rows below the fold rise in once; method diagrams draw their lines the first time they scroll into view. Changing the track filter fades out rows that no longer match, then slides the rest into place and fades new ones in.
 - **Top bar.** One crimson underline slides to the section in view; a 2px crimson line along the bar's bottom edge shows reading progress where scroll-driven animation is supported.

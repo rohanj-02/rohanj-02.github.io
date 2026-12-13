@@ -151,8 +151,6 @@ nav.top .ind[data-on] {
 	inset: 0;
 	z-index: -1;
 	pointer-events: none;
-	-webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 75%);
-	mask-image: linear-gradient(90deg, transparent 20%, #000 75%);
 }
 .fl .hero .field canvas {
 	display: block;
@@ -166,8 +164,6 @@ nav.top .ind[data-on] {
 }
 @media (max-width: 860px) {
 	.fl .hero .field {
-		-webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
-		mask-image: linear-gradient(180deg, #000, transparent 70%);
 		opacity: 0.8;
 	}
 }

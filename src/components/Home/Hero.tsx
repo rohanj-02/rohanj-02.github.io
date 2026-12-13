@@ -20,13 +20,6 @@ export default function Hero() {
 					<path d={BLOB_PATH} />
 				</clipPath>
 			</svg>
-			<svg
-				className="topo"
-				aria-hidden="true"
-				viewBox={TOPO_VIEWBOX}
-				preserveAspectRatio="xMidYMid slice"
-				dangerouslySetInnerHTML={{ __html: TOPO_INNER }}
-			/>
 			<ContourField />
 			<div className="wrap">
 				<div className="hcopy">
@@ -62,16 +55,25 @@ export default function Hero() {
 						<p className="avail">{hero.availability}</p>
 					</div>
 				</div>
-				<figure className="portrait">
-					<Image
-						src="/images/rohan-portrait-v7.jpg"
-						alt={profile.name}
-						width={800}
-						height={1000}
-						sizes="(max-width: 860px) 0px, 380px"
-						priority
+				{/* The contour rings are anchored to the portrait's frame, so they always ring the blob. */}
+				<div className="pframe">
+					<svg
+						className="topo"
+						aria-hidden="true"
+						viewBox={TOPO_VIEWBOX}
+						dangerouslySetInnerHTML={{ __html: TOPO_INNER }}
 					/>
-				</figure>
+					<figure className="portrait">
+						<Image
+							src="/images/rohan-portrait-v7.jpg"
+							alt={profile.name}
+							width={800}
+							height={1000}
+							sizes="(max-width: 860px) 0px, 304px"
+							priority
+						/>
+					</figure>
+				</div>
 			</div>
 		</header>
 	);

@@ -137,19 +137,33 @@ nav.top .r a[aria-current] {
 	isolation: isolate;
 	background: linear-gradient(180deg, var(--ground) 0%, var(--g2) 100%);
 }
+.fl .hero .pframe {
+	position: relative;
+}
+/* The contour SVG is 8 x 5.25 portrait widths; the blob's box (TOPO_BLOB in art.ts) sits 5.5
+   widths from its left and 2 widths from its top, so these percentages put it on the photo. */
 .fl .hero .topo {
 	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
+	left: -550%;
+	top: -160%;
+	width: 800%;
+	height: 420%;
 	z-index: -1;
+	pointer-events: none;
 	color: var(--topo, var(--metal));
-	-webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 75%);
-	mask-image: linear-gradient(90deg, transparent 20%, #000 75%);
+	-webkit-mask-image: radial-gradient(
+		circle at 75% 50%,
+		#000 14%,
+		transparent 54%
+	);
+	mask-image: radial-gradient(circle at 75% 50%, #000 14%, transparent 54%);
+}
+.fl .hero .topo path {
+	vector-effect: non-scaling-stroke;
 }
 .fl .hero .wrap {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) clamp(220px, 27vw, 380px);
+	grid-template-columns: minmax(0, 1fr) clamp(176px, 21.6vw, 304px);
 	gap: 0 clamp(48px, 6vw, 96px);
 	align-items: center;
 }
@@ -1101,9 +1115,15 @@ nav.top .r a[aria-current] {
 	.fl .hero {
 		padding: 7vh 0 10vh;
 	}
+	/* No portrait on phones, but its frame stays, off the top-right corner, so the rings still
+	   centre on the same spot. */
+	.fl .hero .pframe {
+		position: absolute;
+		top: -6vw;
+		right: -22vw;
+		width: 56vw;
+	}
 	.fl .hero .topo {
-		-webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
-		mask-image: linear-gradient(180deg, #000, transparent 70%);
 		opacity: 0.7;
 	}
 	.fl h1 {
@@ -1112,8 +1132,8 @@ nav.top .r a[aria-current] {
 	.fl .hero .wrap {
 		display: block;
 	}
-	.fl .portrait {
-		display: none;
+	.fl .portrait img {
+		visibility: hidden;
 	}
 	.fl .id .av {
 		display: block;

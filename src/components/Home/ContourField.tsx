@@ -1,19 +1,25 @@
 import { useEffect, useRef } from 'react';
-import { TOPO_INNER } from './art';
+import { TOPO_BLOB, TOPO_INNER, TOPO_VIEWBOX } from './art';
 import { REDUCED_MOTION, prefersReducedMotion, watchMedia } from '@/lib/motion';
 
 /*
  * Points of light that walk along the hero's contour lines, like survey markers being carried
- * across the map. They use the same polylines as the SVG behind them (art.ts), mapped with the
- * same "xMidYMid slice" fit, so every point sits exactly on a drawn line. A pointer nearby lifts
- * their brightness and pace a little.
+ * across the map. They use the same polylines as the SVG behind them (art.ts), mapped onto that
+ * SVG's box on screen, so every point sits exactly on a drawn line. They fade out with distance
+ * from the portrait, as the rings do. A pointer nearby lifts their brightness and pace a little.
  *
  * One canvas, created only when motion is allowed. It runs on requestAnimationFrame, stops when
  * the hero is off screen or the tab is hidden, and is never in the accessibility tree.
  */
 
-const VB_W = 1440;
-const VB_H = 760;
+const VB_W = Number(TOPO_VIEWBOX.split(' ')[2]);
+const BLOB_CX = TOPO_BLOB.x + TOPO_BLOB.w / 2;
+const BLOB_CY = TOPO_BLOB.y + TOPO_BLOB.h / 2;
+/** Fade with distance from the blob's centre, in portrait widths (matches the SVG's mask). */
+const fade = (x: number, y: number) => {
+	const d = Math.hypot(x - BLOB_CX, y - BLOB_CY) / TOPO_BLOB.w;
+	return Math.max(0, Math.min(1, (3.2 - d) / 1.6));
+};
 
 type Line = {
 	level: number; // which contour (one SVG path); a path can hold several runs
@@ -153,6 +159,7 @@ export default function ContourField() {
 				q.line = sp.line;
 				const room = sp.hi - sp.lo;
 				q.s = sp.lo + room * (0.1 + Math.random() * 0.8);
+				[q.hx, q.hy] = pointAt(L[sp.line], q.s);
 				// Neighbouring lines flow in opposite directions; every point on a line goes the same way.
 				q.v = (L[sp.line].level % 2 ? -1 : 1) * (14 + Math.random() * 26);
 				q.trail = 26 + Math.random() * 46;
@@ -181,14 +188,22 @@ export default function ContourField() {
 				dpr = Math.min(window.devicePixelRatio || 1, 2);
 				canvas.width = Math.round(W * dpr);
 				canvas.height = Math.round(H * dpr);
-				scale = Math.max(W / VB_W, H / VB_H);
-				ox = (W - VB_W * scale) / 2;
-				oy = (H - VB_H * scale) / 2;
-				// Points only go where you can see them: where the mask is at least half open (right of
-				// the text on wide screens, the top of the hero on narrow ones; see .hero .topo in
-				// field-ledger.css) and not behind the portrait. A line can break into several runs.
-				const wide = W > 860;
+				// Map viewBox units onto the contour SVG's box, wherever the layout has put it.
 				const hr = hero.getBoundingClientRect();
+				const tr = hero.querySelector('.topo')?.getBoundingClientRect();
+				if (tr && tr.width) {
+					scale = tr.width / VB_W;
+					ox = tr.left - hr.left;
+					oy = tr.top - hr.top;
+				}
+				// Points only go where you can see them: near enough to the portrait for the rings to
+				// show, clear of the text on wide screens and of everything but the top on narrow
+				// ones, and not behind the portrait. A line can break into several runs.
+				const wide = W > 860;
+				const cr = hero.querySelector('.hcopy')?.getBoundingClientRect();
+				const textRight = wide && cr ? cr.right - hr.left + 12 : -1;
+				const hl = hero.querySelector('.hello')?.getBoundingClientRect();
+				const textTop = hl ? hl.top - hr.top - 12 : H * 0.2;
 				const pr = hero.querySelector('.portrait')?.getBoundingClientRect();
 				const pad = 14;
 				const px0 = pr && pr.width ? pr.left - hr.left - pad : 1e9;
@@ -200,7 +215,8 @@ export default function ContourField() {
 					const sy = oy + y * scale;
 					if (sx < 0 || sx > W || sy < 0 || sy > H) return false;
 					if (sx > px0 && sx < px1 && sy > py0 && sy < py1) return false;
-					return wide ? sx > W * 0.47 : sy < H * 0.38;
+					if (fade(x, y) < 0.35) return false;
+					return wide ? sx > textRight : sy < textTop;
 				};
 				const found: Span[] = [];
 				L.forEach((l, line) => {
@@ -274,7 +290,8 @@ export default function ContourField() {
 					// Fade in after spawning and out near either end of the line.
 					const sp = spans[p.span];
 					const edge = Math.min(1, Math.min(p.s - sp.lo, sp.hi - p.s) / 60);
-					const a = p.alpha * p.life * edge * (1 + p.boost * 0.6);
+					const a =
+						p.alpha * p.life * edge * fade(p.hx, p.hy) * (1 + p.boost * 0.6);
 					if (a <= 0.01) continue;
 					ctx.strokeStyle = ctx.fillStyle = p.warm ? warm : cool;
 					ctx.lineWidth = (1.2 + p.boost * 0.6) * px1;
