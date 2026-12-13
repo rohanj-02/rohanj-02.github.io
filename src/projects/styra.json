@@ -1,6 +1,6 @@
 {
 	"name": "Styra",
-	"description": "A chrome extension that detects change in browser surfing behaviour of the user and alerts the user when they are distracted. It helps you stay productive and on track of your goals. This project won the 1st prize in HackPSU'21.",
+	"description": "A Chrome extension that detects changes in the user's browsing behaviour and alerts them when they are distracted. It helps you stay productive and on track with your goals. This project won first prize at HackPSU 2021.",
 	"images": [
 		"/images/Styra/Styra-Cover.webp",
 		"/images/Styra/Styra-1.webp",
@@ -33,9 +33,9 @@
 	"github": "https://github.com/manage-me-hack",
 	"technologies": [
 		"JavaScript",
-		"ChromeExtension",
+		"Chrome extension",
 		"Python",
-		"Tensorflow",
+		"TensorFlow",
 		"Keras",
 		"Django"
 	],

@@ -1,6 +1,6 @@
 {
 	"name": "Rummy",
-	"description": "The popular card game, Rummy implemented using python's pygame library. The game is played between player and computer. The project was made in the Introduction To Programming course in my 1st semester of BTech.",
+	"description": "The popular card game Rummy, implemented using Python's Pygame library. The game is played between the player and the computer. The project was made in the Introduction to Programming course in my 1st semester of B.Tech.",
 	"images": [
 		"/images/Rummy/Homescreen.webp",
 		"/images/Rummy/Gamescreen.webp",

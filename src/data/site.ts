@@ -12,7 +12,7 @@ export const profile = {
 	subline:
 		'Software engineer (3 years at Goldman Sachs), now an MCS student at UIUC working on LLM evaluation, NLP and robot learning.',
 	description:
-		'Rohan Jain is a software engineer moving into AI systems: MCS student at UIUC, formerly a Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He works on LLM evaluation, NLP and robot learning.',
+		'Rohan Jain is a software engineer moving into AI systems: an MCS student at UIUC, formerly a Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He works on LLM evaluation, NLP and robot learning.',
 	location: 'Urbana, IL',
 	email: 'rohan.jain02@gmail.com',
 	seeking:
@@ -74,7 +74,7 @@ export const experience: Role[] = [
 		dates: 'Fall 2026 – present',
 		points: [
 			'Forecasting how railway track alignment degrades between maintenance cycles from repeated inspection-car runs.',
-			'Methods: aligning inspection runs to each other, measuring sensor noise, and gradient-boosted forecasting models across 1 to 12 month horizons.',
+			'Methods: aligning inspection runs to each other, measuring sensor noise, and forecasting with gradient-boosted models across 1 to 12 month horizons.',
 		],
 	},
 	{
@@ -109,7 +109,7 @@ export const experience: Role[] = [
 		place: 'New Delhi, India',
 		dates: 'Jul 2019 – Jun 2023',
 		points: [
-			'NLP research in the LCS2 lab (Jan 2022 – Aug 2023), which led to the EROS paper.',
+			'NLP research in the LCS2 lab (Jan 2022 to Aug 2023), which led to the EROS paper.',
 			'Awarded the Chanakya Fellowship for NLP research; won HackPSU 2021.',
 		],
 	},
@@ -133,7 +133,7 @@ export const publications: Publication[] = [
 			{ label: 'arXiv', href: 'https://arxiv.org/abs/2403.00141' },
 		],
 		summary:
-			'Controlled summarization of privacy policies that keeps the privacy entities users care about. Introduced the PD-Sum dataset (150 policy documents, 9,094 labeled entities) and a span-based entity extractor that set the state of the art on privacy-entity extraction (0.58 F1); summaries are steered toward those entities with PPO.',
+			'Controlled summarization of privacy policies that keeps the privacy entities users care about. Introduced the PD-Sum dataset (150 policy documents, 9,094 labelled entities) and a span-based entity extractor that set the state of the art on privacy-entity extraction (0.58 F1); summaries are steered toward those entities with PPO.',
 	},
 ];
 
