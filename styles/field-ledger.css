@@ -295,16 +295,36 @@ nav.top .r a[aria-current] {
 	margin: 0;
 }
 
-/* Opening screen */
+/* Opening screen. Two parts on the ledger's own grid (150px | 1fr | 1.1fr): who, on the map,
+   with the portrait as the summit; then, below a rule, the record: the latest finding set as the
+   ledger's first row, and the contact links. */
 .fl .hero {
 	position: relative;
 	overflow: hidden;
-	padding: 48px 0 64px;
+	padding: 44px 0 36px;
 	isolation: isolate;
 	background: linear-gradient(180deg, var(--ground) 0%, var(--g2) 100%);
 }
+.fl .hero .wrap {
+	display: grid;
+	grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.1fr);
+	grid-template-areas:
+		'copy copy pic'
+		'proof proof proof'
+		'row row row';
+	gap: 0 32px;
+}
+.fl .hcopy {
+	grid-area: copy;
+	align-self: center;
+}
 .fl .hero .pframe {
+	grid-area: pic;
 	position: relative;
+	justify-self: end;
+	align-self: end;
+	width: clamp(176px, 18vw, 264px);
+	margin-right: clamp(0px, 4vw, 64px);
 }
 /* The contour SVG is 8 x 5.25 portrait widths; the blob's box (TOPO_BLOB in art.ts) sits 5.5
    widths from its left and 2 widths from its top, so these percentages put it on the photo. */
@@ -327,33 +347,28 @@ nav.top .r a[aria-current] {
 .fl .hero .topo path {
 	vector-effect: non-scaling-stroke;
 }
-.fl .hero .wrap {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) clamp(176px, 21.6vw, 304px);
-	gap: 0 clamp(48px, 6vw, 96px);
-	align-items: center;
-}
 .fl .hello {
 	margin: 0;
 	max-width: none;
-	font: 400 clamp(40px, 4.8vw, 66px) / 1.08 var(--serif);
-	letter-spacing: -0.01em;
+	font: 400 clamp(44px, 6.1vw, 92px) / 1 var(--serif);
+	letter-spacing: -0.025em;
 	color: var(--on);
 }
 .fl .hello span {
+	display: block;
 	color: var(--metal);
 }
 .fl .cred {
-	margin-top: 14px;
+	margin-top: 18px;
 	color: var(--on2);
 	font-size: 16px;
 }
 .fl .lead {
-	margin-top: 24px;
-	max-width: 32ch;
-	font: 500 clamp(21px, 2vw, 27px) / 1.35 var(--sans);
+	margin-top: 22px;
+	max-width: 36ch;
+	font: 500 clamp(19px, 1.7vw, 23px) / 1.4 var(--sans);
 	color: var(--on);
-	text-wrap: balance;
+	text-wrap: pretty;
 }
 .fl .id {
 	display: flex;
@@ -368,42 +383,62 @@ nav.top .r a[aria-current] {
 	object-position: 50% 30%;
 	border-radius: 50%;
 }
-.fl .id p {
-	line-height: 1.35;
-}
-.fl .id .n {
-	font-weight: 600;
-	font-size: 18px;
-}
-.fl .id .s {
-	color: var(--on2);
-	font-size: 16px;
-}
+
+/* The record: the ledger's first row, on the cover. */
 .fl .proof {
-	margin: 26px 0 0;
-	max-width: 52ch;
+	grid-area: proof;
+	display: grid;
+	grid-template-columns: subgrid;
+	position: relative;
+	margin-top: 36px;
+	padding: 22px 0 10px;
+	border-top: 1px solid color-mix(in oklab, var(--on2) 45%, transparent);
+	border-bottom: 1px solid color-mix(in oklab, var(--on2) 22%, transparent);
+}
+.fl .p-when {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding-top: 5px;
+	font: 400 14px/1.45 var(--sans);
+	font-variant-numeric: tabular-nums;
 	color: var(--on2);
 }
-.fl .proof b {
-	display: block;
-	margin-bottom: 2px;
-	color: var(--metal-text, var(--metal));
+.fl .p-when b {
+	margin-bottom: 6px;
 	font-weight: 600;
-	font-size: 15px;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	color: var(--metal-text, var(--metal));
 }
-.fl .proof a {
+.fl .p-when .d {
 	color: var(--on);
 	font-weight: 600;
+}
+.fl .p-found {
+	grid-column: 2 / -1;
+}
+/* The result line, in the serif like every result in the ledger. */
+.fl .found {
+	max-width: 46ch;
+	font: 400 clamp(22px, 2.1vw, 30px) / 1.28 var(--serif);
+	letter-spacing: -0.005em;
+	color: var(--on);
+	text-wrap: pretty;
+}
+.fl .proof a {
+	display: inline-block;
+	margin-top: 6px;
+	padding: 10px 0;
+	font: 600 16px/1.5 var(--sans);
+	color: var(--on);
 	white-space: nowrap;
 }
 .fl .row {
+	grid-area: row;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 10px 26px;
-	margin-top: 32px;
+	margin-top: 20px;
 }
 .fl .btn {
 	display: inline-flex;
@@ -424,6 +459,7 @@ nav.top .r a[aria-current] {
 	padding: 12px 0;
 }
 .fl .avail {
+	margin-left: auto;
 	color: var(--on);
 	font-weight: 500;
 }
@@ -1208,6 +1244,13 @@ nav.top .r a[aria-current] {
 	text-underline-offset: 4px;
 }
 
+/* Availability sits at the end of the contact line while it fits, and on its own line below. */
+@media (max-width: 1060px) {
+	.fl .avail {
+		flex-basis: 100%;
+		margin-left: 0;
+	}
+}
 @media (max-width: 980px) {
 	.fl .archive-grid.is-compact {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1279,18 +1322,17 @@ nav.top .r a[aria-current] {
 		text-align: left;
 	}
 	.fl .hero {
-		padding: 7vh 0 10vh;
+		padding: 40px 0 7vh;
 	}
-	/* No portrait on phones, but its frame stays, off the top-right corner, so the rings still
-	   centre on the same spot. */
+	/* No portrait on phones: the round photo sits beside the greeting instead, and the portrait's
+	   frame (photo hidden) is centred on it, so the contour rings ring the photo there too. The
+	   frame is 120 x 150 and the photo 76 x 76, top right of the column. */
 	.fl .hero .pframe {
 		position: absolute;
-		top: -6vw;
-		right: -22vw;
-		width: 56vw;
-	}
-	.fl .hero .topo {
-		opacity: 0.7;
+		top: calc(40px + 38px - 75px);
+		right: calc(24px + 38px - 60px);
+		width: 120px;
+		margin: 0;
 	}
 	.fl h1 {
 		margin-top: 32px;
@@ -1301,9 +1343,44 @@ nav.top .r a[aria-current] {
 	.fl .portrait img {
 		visibility: hidden;
 	}
+	.fl .hcopy {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 16px;
+	}
+	.fl .hcopy > * {
+		grid-column: 1 / -1;
+	}
+	.fl .hcopy > .id {
+		grid-area: 1 / 2;
+		align-self: start;
+	}
+	.fl .hcopy > .hello {
+		grid-area: 1 / 1;
+	}
 	.fl .id .av {
 		display: block;
-		margin-bottom: 24px;
+	}
+	/* The record stacks the way the ledger rows do: When on one line, then the result. */
+	.fl .proof {
+		display: block;
+		margin-top: 28px;
+		padding: 16px 0 6px;
+	}
+	.fl .p-when {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 2px 14px;
+		margin-bottom: 8px;
+		padding: 0;
+	}
+	.fl .p-when b {
+		margin: 0;
+	}
+	.fl .avail {
+		flex-basis: 100%;
+		margin-left: 0;
 	}
 	.fl .contact {
 		padding: 72px 0 80px;
@@ -1312,6 +1389,9 @@ nav.top .r a[aria-current] {
 @media (max-width: 560px) {
 	.wrap {
 		padding: 0 16px;
+	}
+	.fl .hero .pframe {
+		right: calc(16px + 38px - 60px);
 	}
 	nav.top {
 		gap: 12px;
@@ -1335,6 +1415,9 @@ nav.top .r a[aria-current] {
 @media (max-width: 420px) {
 	nav.top > a strong {
 		display: none;
+	}
+	.fl .hello {
+		font-size: 41px;
 	}
 	nav.top .r {
 		gap: 14px;

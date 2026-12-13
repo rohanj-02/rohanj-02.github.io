@@ -185,6 +185,21 @@ nav.top .ind[data-on] {
 	.js .fl .hero .row {
 		animation-delay: 160ms;
 	}
+	/* The record's rule is ruled in from the left, as the section heads' rules are. */
+	.js .fl .hero .proof {
+		border-top-color: transparent;
+	}
+	.js .fl .hero .proof::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: -1px;
+		height: 1px;
+		background: color-mix(in oklab, var(--on2) 45%, transparent);
+		transform-origin: 0 50%;
+		animation: rule-in 760ms var(--ease-out) 120ms both;
+	}
 	.js .fl .hero .portrait {
 		animation: settle 560ms var(--ease-out) both;
 	}
@@ -278,6 +293,11 @@ nav.top .ind[data-on] {
 	from {
 		opacity: 0.01;
 		transform: scale(0.97);
+	}
+}
+@keyframes rule-in {
+	from {
+		transform: scaleX(0);
 	}
 }
 @keyframes fade-in {
