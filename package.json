@@ -1,51 +1,51 @@
 {
-  "name": "rohan-jain-portfolio",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "type-check": "tsc --pretty --noEmit",
-    "format": "prettier --write \"{,!(node_modules)/**/}*.{js,jsx,ts,tsx,html,css,json}\"",
-    "lint": "eslint . --fix",
-    "prepare": "husky",
-    "prebuild": "node scripts/sitemap.mjs && node scripts/llms.mjs"
-  },
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.1.1",
-    "motion": "^15.0.2",
-    "next": "^16.5.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-icons": "^5.7.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^24.19.5",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.1",
-    "eslint-config-prettier": "^10.2.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "postcss": "^8.5.35",
-    "prettier": "^3.10.2",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,html,css,json,md,yaml,yml,graphql}": [
-      "npm run format"
-    ],
-    "*.{js,jsx,ts,tsx}": [
-      "npm run format",
-      "npm run lint"
-    ]
-  },
-  "engines": {
-    "node": ">=20.9"
-  }
+	"name": "rohan-jain-portfolio",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev",
+		"build": "next build",
+		"start": "next start",
+		"type-check": "tsc --pretty --noEmit",
+		"format": "prettier --write \"{,!(node_modules)/**/}*.{js,jsx,ts,tsx,html,css,json}\"",
+		"lint": "eslint . --fix",
+		"prepare": "husky",
+		"prebuild": "node scripts/sitemap.mjs && node scripts/llms.mjs"
+	},
+	"dependencies": {
+		"@vercel/analytics": "^2.0.1",
+		"@vercel/speed-insights": "^2.1.1",
+		"motion": "^15.0.2",
+		"next": "^16.5.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-icons": "^5.7.0"
+	},
+	"devDependencies": {
+		"@tailwindcss/postcss": "^4.3.5",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"eslint": "^9.39.5",
+		"eslint-config-next": "^16.5.1",
+		"eslint-config-prettier": "^10.2.0",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.7.0",
+		"postcss": "^8.5.35",
+		"prettier": "^3.10.2",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3"
+	},
+	"lint-staged": {
+		"*.{js,jsx,ts,tsx,html,css,json,md,yaml,yml,graphql}": [
+			"npm run format"
+		],
+		"*.{js,jsx,ts,tsx}": [
+			"npm run format",
+			"npm run lint"
+		]
+	},
+	"engines": {
+		"node": "24.x"
+	}
 }
