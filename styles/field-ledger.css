@@ -87,6 +87,172 @@ nav.top .r a[aria-current] {
 	border-bottom-color: var(--metal);
 }
 
+/* Construction crew (ConstructionCrew.tsx): one overlay layer over the whole site. */
+.site {
+	position: relative;
+}
+.crew {
+	position: absolute;
+	inset: 0;
+	z-index: 15; /* over the page, under the sticky bar (40) and the case-study contents (20) */
+	overflow: hidden;
+	pointer-events: none;
+	contain: strict;
+}
+.cw {
+	position: absolute;
+	width: 64px;
+	height: 64px;
+	color: var(--ink);
+	contain: layout style;
+}
+.cw[data-dark] {
+	color: var(--on);
+}
+.cw-move {
+	position: relative;
+	width: 64px;
+	height: 64px;
+}
+.cw-fig {
+	position: relative;
+	width: 64px;
+	height: 64px;
+}
+/* Every part is a full-size box holding one SVG; only the boxes move. */
+.cw-fig div {
+	position: absolute;
+	inset: 0;
+}
+.cw-fig svg {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+/* Facing: his own way while working, the way he's going (or looking) once he moves. */
+.cw[data-dir='left'] .cw-move:not([data-move]) .cw-fig,
+.cw-move[data-face='left'] .cw-fig {
+	transform: scaleX(-1);
+}
+/* After wandering he may face the other way, and his sign moves round with him. */
+.cw .cw-move[data-wdir='left']:not([data-move]) .cw-fig {
+	transform: scaleX(-1);
+}
+.cw .cw-move[data-wdir='right']:not([data-move]) .cw-fig {
+	transform: none;
+}
+/* Working pose by default; the upright figure once he's startled, running or walking back. */
+.cw-fig .w-run,
+.cw-move[data-move] .w-pose {
+	visibility: hidden;
+}
+.cw-move[data-move] .w-run {
+	visibility: visible;
+}
+.cw .w-limb {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.cw .w-thick {
+	stroke-width: 3.4;
+}
+.cw .w-torso {
+	stroke: currentColor;
+	stroke-width: 6.2;
+	stroke-linecap: round;
+}
+.cw .w-hatfill {
+	fill: var(--metal);
+}
+.cw .w-brim {
+	stroke: var(--metal);
+}
+.cw .w-handle {
+	stroke: #b07a4a;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+}
+.cw .w-head {
+	stroke: #8a93a3;
+	stroke-width: 3.6;
+}
+.cw .w-spark {
+	stroke: var(--metal-text, var(--metal));
+	stroke-width: 1.3;
+	stroke-linecap: round;
+	fill: none;
+	opacity: 0;
+}
+.cw-tag {
+	position: absolute;
+	bottom: 12px; /* beside him, behind his back */
+	right: 54px;
+	padding: 5px 7px 4px;
+	border: 1px solid currentColor;
+	border-radius: 3px;
+	background: color-mix(in oklab, var(--paper) 88%, transparent);
+	font: 600 11px/1 var(--sans);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transform-origin: 100% 100%; /* grows out from beside him */
+	transition:
+		opacity 220ms ease-out,
+		transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.cw[data-dark] .cw-tag {
+	background: color-mix(in oklab, var(--ground) 88%, transparent);
+}
+.cw[data-tag='right'] .cw-tag {
+	right: auto;
+	left: 54px;
+	transform-origin: 0 100%;
+}
+/* Standing: the sign is the thing he's nailing up, level with his hammer. */
+.cw[data-pose='stand'] .cw-tag {
+	bottom: 20px;
+	right: 47px;
+}
+.cw[data-pose='stand'][data-tag='right'] .cw-tag {
+	right: auto;
+	left: 47px;
+}
+/* The sign is what he's saying while he works: it closes as soon as he moves (a stroll, a
+   fright, a run) and pops back up when he gets back to work. */
+.cw-move[data-move] .cw-tag {
+	opacity: 0;
+	transform: scale(0.8);
+	transition-duration: 140ms;
+}
+/* The "!?" over his head when he's startled. */
+.cw-alarm {
+	position: absolute;
+	left: 22px;
+	top: -14px;
+	font: 800 20px/1 var(--sans);
+	letter-spacing: -0.04em;
+	color: var(--metal-text, var(--metal));
+	opacity: 0;
+	transform: scale(0.3) translateY(6px);
+	transform-origin: 50% 100%;
+	pointer-events: none;
+}
+.cw-move[data-face='left'] .cw-alarm {
+	left: 26px;
+}
+@media (max-width: 600px) {
+	.cw-tag {
+		padding: 4px 6px 3px;
+		font-size: 9.5px;
+	}
+}
+
 .site-footer {
 	background: var(--g2);
 	color: var(--on2);
