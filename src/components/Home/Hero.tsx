@@ -33,7 +33,7 @@ export default function Hero() {
 					<div className="id">
 						<Image
 							className="av"
-							src="/images/rohan-face-v2.jpg"
+							src="/images/rohan-face-v3.jpg"
 							alt=""
 							width={480}
 							height={480}
@@ -64,7 +64,7 @@ export default function Hero() {
 				</div>
 				<figure className="portrait">
 					<Image
-						src="/images/rohan-portrait-v2.jpg"
+						src="/images/rohan-portrait-v3.jpg"
 						alt={profile.name}
 						width={800}
 						height={1000}
