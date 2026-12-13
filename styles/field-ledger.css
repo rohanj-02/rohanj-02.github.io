@@ -201,6 +201,10 @@ nav.top .r a[aria-current] {
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	white-space: nowrap;
+	transform-origin: 100% 100%; /* grows out from beside him */
+	transition:
+		opacity 220ms ease-out,
+		transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .cw[data-dark] .cw-tag {
 	background: color-mix(in oklab, var(--ground) 88%, transparent);
@@ -208,6 +212,7 @@ nav.top .r a[aria-current] {
 .cw[data-tag='right'] .cw-tag {
 	right: auto;
 	left: 54px;
+	transform-origin: 0 100%;
 }
 /* Standing: the sign is the thing he's nailing up, level with his hammer. */
 .cw[data-pose='stand'] .cw-tag {
@@ -218,10 +223,12 @@ nav.top .r a[aria-current] {
 	right: auto;
 	left: 47px;
 }
-/* He carries his sign on a stroll; it's dropped out of sight while he's startled or running. */
-.cw-move:is([data-move='spook'], [data-move='run'], [data-move='walk'])
-	.cw-tag {
+/* The sign is what he's saying while he works: it closes as soon as he moves (a stroll, a
+   fright, a run) and pops back up when he gets back to work. */
+.cw-move[data-move] .cw-tag {
 	opacity: 0;
+	transform: scale(0.8);
+	transition-duration: 140ms;
 }
 /* The "!?" over his head when he's startled. */
 .cw-alarm {
