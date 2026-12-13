@@ -13,8 +13,9 @@ import {
  * in the page content, and are anchored to elements found by selector (SPOTS below), so the
  * content stays as it is. Any "TODO" placeholder on a preview build gets a worker too.
  *
- * Get the pointer right up to a worker and he drops his tag and runs off the nearest edge of the screen.
- * Move away and he walks back and gets on with it. On touch, a tap near him does the same, and
+ * Get the pointer right up to a worker and he startles (a jump, his hat pops, "!?"), looks at
+ * you, then runs off the nearest edge of the screen. Move away and he walks back and gets on
+ * with it. On touch, a tap near him does the same, and
  * he comes back by himself. With reduced motion they hold still and never run.
  */
 
@@ -41,7 +42,7 @@ const OOPS = [
 ];
 
 const SPOTS: Spot[] = [
-	// Home
+	// Home: five in all. The portrait and the top of the project list always; the rest further down.
 	{
 		page: /^\/$/,
 		sel: '.hero .pframe',
@@ -52,115 +53,91 @@ const SPOTS: Spot[] = [
 	},
 	{
 		page: /^\/$/,
-		sel: '#work .head',
-		at: 'bottom',
-		x: 1,
+		sel: '#work ol.ledger',
+		at: 'top',
+		x: 0.97,
+		dy: 10,
 		tag: 'Working on it',
 	},
 	{
 		page: /^\/$/,
-		sel: '#work .tabs button',
-		nth: -1,
+		sel: '#work ol.ledger > li:not([hidden]) figure.art',
+		nth: 1,
 		at: 'top',
-		x: 0.85,
+		x: 0.82,
+		tag: 'Improvements are coming',
+	},
+	{
+		page: /^\/$/,
+		sel: '#experience ol.ledger > li',
+		nth: 2,
+		at: 'top',
+		x: 0.97,
+		dy: 18,
 		tag: 'Under maintenance',
 	},
 	{
 		page: /^\/$/,
-		sel: '#work ol.ledger > li:not([hidden])',
+		sel: '.contact .row',
+		at: 'top',
+		x: 0.5,
+		dy: 10,
+		tag: 'Hammering out the details',
+	},
+	// Projects archive: on the cards, not the headings.
+	{
+		page: /^\/projects\/?$/,
+		sel: '.archive-grid > li',
+		nth: 1,
+		at: 'top',
+		x: 0.85,
+		dy: 4,
+		tag: 'Under construction',
+	},
+	{
+		page: /^\/projects\/?$/,
+		sel: '.archive-grid > li',
+		nth: 4,
+		at: 'top',
+		x: 0.8,
+		dy: 4,
+		tag: 'Working on it',
+	},
+	{
+		page: /^\/projects\/?$/,
+		sel: '.archive-grid.is-compact > li',
+		nth: 2,
+		at: 'top',
+		x: 0.8,
+		dy: 4,
+		tag: 'Improvements are coming',
+	},
+	{
+		page: /^\/projects\/?$/,
+		sel: '.archive-grid.is-compact > li',
+		nth: 6,
+		at: 'top',
+		x: 0.8,
+		dy: 4,
+		tag: 'Under maintenance',
+	},
+	// Case studies: on the body, never on the sticky contents bar or the headings.
+	{
+		page: /^\/projects\/.+/,
+		sel: '.case-meta',
+		at: 'top',
+		x: 0.97,
+		dy: 4,
+		tag: 'Under construction',
+	},
+	{
+		page: /^\/projects\/.+/,
+		sel: '.case-sections > section',
 		nth: 1,
 		at: 'top',
 		x: 0.97,
-		tag: 'Improvements are coming',
-	},
-	{
-		page: /^\/$/,
-		sel: '#experience ol.ledger',
-		at: 'bottom',
-		x: 1,
-		tag: 'Under maintenance',
-	},
-	{
-		page: /^\/$/,
-		sel: '#experience .head h2',
-		at: 'top',
-		x: 1,
-		text: true,
-		tag: 'Still adding to this',
-	},
-	{
-		page: /^\/$/,
-		sel: '.contact h2',
-		at: 'top',
-		x: 1,
-		text: true,
-		tag: 'Hammering out the details',
-	},
-	// Projects archive
-	{
-		page: /^\/projects\/?$/,
-		sel: '.archive-title',
-		at: 'top',
-		x: 1,
-		text: true,
-		tag: 'Under construction',
-	},
-	{
-		page: /^\/projects\/?$/,
-		sel: '.archive-section-h',
-		at: 'bottom',
-		x: 1,
+		dy: 26,
 		tag: 'Working on it',
-	},
-	{
-		page: /^\/projects\/?$/,
-		sel: '.archive-section-h',
-		nth: 1,
-		at: 'bottom',
-		x: 1,
-		tag: 'Improvements are coming',
-	},
-	{
-		page: /^\/projects\/?$/,
-		sel: '.archive-grid > *',
-		nth: 2,
-		at: 'top',
-		x: 0.9,
-		tag: 'Under maintenance',
-	},
-	// Case studies
-	{
-		page: /^\/projects\/.+/,
-		sel: '.case-title',
-		at: 'top',
-		x: 1,
-		text: true,
-		tag: 'Under construction',
-	},
-	{
-		page: /^\/projects\/.+/,
-		sel: '.case-toc',
-		at: 'top',
-		x: 1,
-		tag: 'Working on it',
-	},
-	{
-		page: /^\/projects\/.+/,
-		sel: '.case-sections h2',
-		nth: 1,
-		at: 'top',
-		x: 1,
-		text: true,
-		tag: 'Improvements are coming',
-	},
-	{
-		page: /^\/projects\/.+/,
-		sel: '.case-sections h2',
-		nth: 3,
-		at: 'top',
-		x: 1,
-		text: true,
-		tag: 'Under maintenance',
 	},
 	{
 		page: /^\/projects\/.+/,
@@ -169,12 +146,21 @@ const SPOTS: Spot[] = [
 		x: 0.92,
 		tag: 'Still decorating',
 	},
+	{
+		page: /^\/projects\/.+/,
+		sel: '.case-related-grid > li',
+		at: 'top',
+		x: 0.9,
+		tag: 'Improvements are coming',
+	},
 ];
 
-const MAX_OOPS = 3;
+const MAX_CREW = 5; // per page, TODO placeholders included: more than this and the page drags
+const MAX_OOPS = 2;
 const FIG = 64; // worker box, px
 const NEAR = 46; // pointer distance from his middle that scares him off: practically touching
 const CLEAR = 200; // how far the pointer must be before he comes back
+const SPOOK_MS = 620; // the double take before he runs
 
 type Placed = {
 	key: string;
@@ -186,62 +172,84 @@ type Placed = {
 	delay: number;
 };
 
-function rectOf(el: Element, text?: boolean): DOMRect {
-	if (text) {
-		const r = document.createRange();
-		r.selectNodeContents(el);
-		const rects = Array.from(r.getClientRects()).filter(q => q.width > 0);
-		// The first line's top, the last line's right end.
-		if (rects.length) {
-			const first = rects[0];
-			const last = rects[rects.length - 1];
-			return new DOMRect(
-				first.left,
-				first.top,
-				last.right - first.left,
-				last.bottom - first.top
-			);
-		}
+/** An element's box in document coordinates, from layout offsets: transforms (the rise-in
+ * reveals) and scrolling don't move it, so the workers stay put. */
+function pageBox(el: HTMLElement) {
+	let x = 0;
+	let y = 0;
+	let e: HTMLElement | null = el;
+	while (e) {
+		x += e.offsetLeft;
+		y += e.offsetTop;
+		e = e.offsetParent as HTMLElement | null;
 	}
-	return el.getBoundingClientRect();
+	return { x, y, w: el.offsetWidth, h: el.offsetHeight };
 }
 
 function place(path: string, root: HTMLElement): Placed[] {
-	const base = root.getBoundingClientRect();
+	const base = pageBox(root);
 	const out: Placed[] = [];
-	const add = (key: string, el: Element, s: Omit<Spot, 'page' | 'sel'>) => {
-		const r = rectOf(el, s.text);
-		if (!r.width || !r.height) return; // hidden (filtered out, display: none)
-		const style = getComputedStyle(el);
-		if (style.visibility === 'hidden') return;
-		const edge = s.at === 'top' ? r.top + 4 : r.bottom - 3;
-		let x = r.left + r.width * s.x - base.left;
-		x = Math.max(8 + FIG / 2, Math.min(base.width - 8 - FIG / 2, x));
+	const add = (key: string, el: HTMLElement, s: Omit<Spot, 'page' | 'sel'>) => {
+		if (!el.offsetParent || !el.offsetWidth) return; // hidden (filtered out, display: none)
+		if (getComputedStyle(el).visibility === 'hidden') return;
+		const b = pageBox(el);
+		let left = b.x;
+		let width = b.w;
+		let top = b.y;
+		if (s.text) {
+			// Measure the words, not the box: offsets from the element's own rect, so any
+			// transform on it cancels out.
+			const range = document.createRange();
+			range.selectNodeContents(el);
+			const rects = Array.from(range.getClientRects()).filter(q => q.width > 0);
+			const r = el.getBoundingClientRect();
+			if (rects.length) {
+				left = b.x + rects[0].left - r.left;
+				top = b.y + rects[0].top - r.top;
+				width = rects[rects.length - 1].right - rects[0].left;
+			}
+		}
+		const edge = s.at === 'top' ? top + 4 : b.y + b.h - 3;
+		let x = left + width * s.x - base.x;
+		x = Math.max(8 + FIG / 2, Math.min(base.w - 8 - FIG / 2, x));
 		out.push({
 			key,
 			x,
-			y: edge - base.top + (s.dy ?? 0),
+			y: edge - base.y + (s.dy ?? 0),
 			tag: s.tag,
 			dark: !!el.closest('.dark'),
 			tagRight: x < 300,
-			delay: -((key.length * 173) % 1100),
+			delay: -((key.length * 173 + x) % 1100),
 		});
 	};
+	const oops: Placed[] = [];
+	Array.from(root.querySelectorAll<HTMLElement>('[data-placeholder]'))
+		.slice(0, MAX_OOPS)
+		.forEach((el, i) => {
+			const before = out.length;
+			add(`p${i}`, el, { at: 'top', x: 1, tag: OOPS[i % OOPS.length] });
+			if (out.length > before) oops.push(out.pop()!);
+		});
 	SPOTS.forEach((s, i) => {
 		if (!s.page.test(path)) return;
-		const all = Array.from(root.querySelectorAll(s.sel));
-		const el = all[(s.nth ?? 0) < 0 ? all.length + (s.nth ?? 0) : (s.nth ?? 0)];
+		const all = Array.from(root.querySelectorAll<HTMLElement>(s.sel));
+		const n = s.nth ?? 0;
+		const el = all[n < 0 ? all.length + n : n];
 		if (el) add(`s${i}`, el, s);
 	});
-	Array.from(root.querySelectorAll('[data-placeholder]'))
-		.slice(0, MAX_OOPS)
-		.forEach((el, i) =>
-			add(`p${i}`, el, { at: 'top', x: 1, tag: OOPS[i % OOPS.length] })
-		);
-	return out;
+	return [...out.slice(0, MAX_CREW - oops.length), ...oops];
 }
 
-type Mode = 'work' | 'flee' | 'away' | 'back';
+type Mode = 'work' | 'spook' | 'flee' | 'away' | 'back';
+type Run = {
+	mode: Mode;
+	timer: number;
+	// Where he is along his run, so nothing has to measure the page mid-move.
+	from: number;
+	to: number;
+	t0: number;
+	ms: number;
+};
 
 export default function ConstructionCrew() {
 	const { asPath } = useRouter();
@@ -250,7 +258,7 @@ export default function ConstructionCrew() {
 	const [crew, setCrew] = useState<Placed[]>([]);
 	const movers = useRef(new Map<string, HTMLDivElement>());
 
-	// Find the spots, and keep them in place as the layout moves.
+	// Find the spots, and keep them in place as the layout changes (filters, fonts, resizes).
 	useEffect(() => {
 		const root = layer.current?.parentElement;
 		if (!root) return;
@@ -269,9 +277,11 @@ export default function ConstructionCrew() {
 		};
 		update();
 		const ro = new ResizeObserver(update);
-		ro.observe(document.body);
+		ro.observe(root);
 		window.addEventListener('resize', update);
-		const t = window.setInterval(update, 1200);
+		const t = window.setInterval(() => {
+			if (!document.hidden) update();
+		}, 2500);
 		document.fonts?.ready.then(update);
 		return () => {
 			cancelAnimationFrame(raf);
@@ -281,28 +291,62 @@ export default function ConstructionCrew() {
 		};
 	}, [path]);
 
-	// Running away and coming back.
+	// Workers off screen stop hammering, so only the ones in view cost anything.
+	useEffect(() => {
+		const io = new IntersectionObserver(
+			entries =>
+				entries.forEach(e => {
+					const el = e.target as HTMLElement;
+					if (e.isIntersecting) delete el.dataset.off;
+					else el.dataset.off = '';
+				}),
+			{ rootMargin: '120px 0px' }
+		);
+		movers.current.forEach(el => io.observe(el.parentElement!));
+		return () => io.disconnect();
+	}, [crew]);
+
+	// The double take, running away and coming back.
 	useEffect(() => {
 		const root = layer.current?.parentElement;
 		if (!root || prefersReducedMotion()) return;
-		const state = new Map<string, { mode: Mode; timer: number }>();
+		const base = pageBox(root);
+		const home = new Map(
+			crew.map(w => [w.key, { x: base.x + w.x, y: base.y + w.y - FIG / 2 }])
+		);
+		const state = new Map<string, Run>();
 		const get = (k: string) => {
 			let s = state.get(k);
-			if (!s) state.set(k, (s = { mode: 'work', timer: 0 }));
+			if (!s)
+				state.set(
+					k,
+					(s = { mode: 'work', timer: 0, from: 0, to: 0, t0: 0, ms: 0 })
+				);
 			return s;
 		};
+		const offset = (s: Run) => {
+			if (!s.ms) return s.to;
+			const t = Math.min(1, (performance.now() - s.t0) / s.ms);
+			return s.from + (s.to - s.from) * t;
+		};
+		// Pointer in document coordinates.
+		let cx = -1e5;
+		let cy = -1e5;
 		let px = -1e5;
 		let py = -1e5;
+		let lastDx = 0;
+		const sync = () => {
+			px = cx + window.scrollX;
+			py = cy + window.scrollY;
+		};
 
 		const go = (k: string, el: HTMLDivElement, mode: Mode, dx: number) => {
 			const s = get(k);
-			s.mode = mode;
-			const cur = el.getBoundingClientRect();
-			const home = el.parentElement!.getBoundingClientRect();
-			const from = cur.left - home.left;
+			const from = offset(s);
 			const dist = Math.abs(dx - from);
 			const speed = mode === 'flee' ? 380 : 200; // px per second
 			const ms = Math.max(mode === 'flee' ? 900 : 1000, (dist / speed) * 1000);
+			Object.assign(s, { mode, from, to: dx, t0: performance.now(), ms });
 			el.dataset.move = mode === 'flee' ? 'run' : 'walk';
 			el.dataset.face = dx < from ? 'left' : 'right';
 			el.style.transition = `transform ${ms}ms ${
@@ -311,11 +355,12 @@ export default function ConstructionCrew() {
 			el.style.transform = `translateX(${dx}px)`;
 			window.clearTimeout(s.timer);
 			s.timer = window.setTimeout(() => {
+				s.ms = 0;
 				if (mode === 'flee') {
 					s.mode = 'away';
 					// He peeks back after a beat: if the pointer has gone, he returns now,
 					// without waiting for it to move again.
-					s.timer = window.setTimeout(check, 700);
+					s.timer = window.setTimeout(() => check(false), 700);
 				} else {
 					s.mode = 'work';
 					delete el.dataset.move;
@@ -324,67 +369,91 @@ export default function ConstructionCrew() {
 			}, ms);
 		};
 
-		const flee = (k: string, el: HTMLDivElement) => {
-			const home = el.parentElement!.getBoundingClientRect();
-			const vw = window.innerWidth;
-			const right = px < home.left + FIG / 2; // run away from the pointer
-			const dx = right ? vw + 140 - home.left : -home.left - 260;
-			go(k, el, 'flee', dx);
+		// Startled: he jumps, his hat pops, "!?", he looks at you, then he legs it.
+		const spook = (k: string, el: HTMLDivElement) => {
+			const s = get(k);
+			const h = home.get(k)!;
+			// Away from the pointer: come at him from his left and he runs right, from his right and
+			// he runs left. Dead centre, he goes the way the pointer was heading.
+			const right = Math.abs(px - h.x) > 10 ? px < h.x : lastDx >= 0;
+			s.mode = 'spook';
+			s.from = s.to = offset(s);
+			s.ms = 0;
+			el.style.transition = 'none';
+			el.style.transform = `translateX(${s.to}px)`;
+			el.dataset.move = 'spook';
+			el.dataset.face = right ? 'left' : 'right'; // facing the pointer
+			window.clearTimeout(s.timer);
+			s.timer = window.setTimeout(() => {
+				const vw = window.innerWidth;
+				const left = h.x - FIG / 2 - window.scrollX; // his home, on screen
+				go(k, el, 'flee', right ? vw + 140 - left : -left - 260);
+			}, SPOOK_MS);
 		};
 
-		const check = () => {
+		// moved: the pointer itself moved. Scrolling alone never scares anyone off;
+		// it can only let a worker come back.
+		const check = (moved: boolean) => {
 			movers.current.forEach((el, k) => {
+				const h = home.get(k);
+				if (!h) return;
 				const s = get(k);
-				const r = el.getBoundingClientRect();
-				const home = el.parentElement!.getBoundingClientRect();
-				const cx = r.left + r.width / 2;
-				const cy = r.top + r.height / 2;
-				const near = Math.hypot(px - cx, py - cy) < NEAR;
-				const hx = home.left + FIG / 2;
-				const hy = home.top + FIG / 2;
-				const clear = Math.hypot(px - hx, py - hy) > CLEAR;
-				if ((s.mode === 'work' || s.mode === 'back') && near) flee(k, el);
-				else if (s.mode === 'away' && clear) go(k, el, 'back', 0);
+				const d = Math.hypot(px - (h.x + offset(s)), py - h.y);
+				if (moved && (s.mode === 'work' || s.mode === 'back') && d < NEAR)
+					spook(k, el);
+				else if (s.mode === 'away' && Math.hypot(px - h.x, py - h.y) > CLEAR)
+					go(k, el, 'back', 0);
 			});
 		};
 
+		let raf = 0;
+		let moved = false;
+		const schedule = (m: boolean) => {
+			moved = moved || m;
+			if (raf) return;
+			raf = requestAnimationFrame(() => {
+				raf = 0;
+				sync();
+				check(moved);
+				moved = false;
+			});
+		};
 		const onMove = (e: PointerEvent) => {
 			if (e.pointerType === 'touch') return;
-			px = e.clientX;
-			py = e.clientY;
-			check();
+			if (e.clientX !== cx && cx > -1e4) lastDx = e.clientX - cx;
+			cx = e.clientX;
+			cy = e.clientY;
+			schedule(true);
 		};
 		const onLeave = () => {
-			px = py = -1e5;
-			check();
+			cx = cy = -1e5;
+			schedule(false);
 		};
-		// Touch: a tap near a worker sends him off; he comes back by himself.
+		// Touch: a tap near a worker startles him; he comes back by himself.
 		const onDown = (e: PointerEvent) => {
 			if (e.pointerType !== 'touch') return;
+			cx = e.clientX;
+			cy = e.clientY;
+			sync();
 			movers.current.forEach((el, k) => {
-				const r = el.getBoundingClientRect();
-				const d = Math.hypot(
-					e.clientX - (r.left + r.width / 2),
-					e.clientY - (r.top + r.height / 2)
-				);
-				if (d < NEAR && get(k).mode === 'work') {
-					px = e.clientX;
-					py = e.clientY;
-					flee(k, el);
+				const h = home.get(k);
+				if (!h || get(k).mode !== 'work') return;
+				if (Math.hypot(px - h.x, py - h.y) < NEAR) {
+					spook(k, el);
 					window.setTimeout(() => {
 						if (get(k).mode === 'away') go(k, el, 'back', 0);
-					}, 2600);
+					}, SPOOK_MS + 2600);
 				}
 			});
 		};
-		// Scrolling moves the page under a still pointer.
-		const onScroll = () => check();
+		const onScroll = () => schedule(false);
 
 		window.addEventListener('pointermove', onMove, { passive: true });
 		document.addEventListener('pointerleave', onLeave);
 		window.addEventListener('pointerdown', onDown, { passive: true });
 		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => {
+			cancelAnimationFrame(raf);
 			window.removeEventListener('pointermove', onMove);
 			document.removeEventListener('pointerleave', onLeave);
 			window.removeEventListener('pointerdown', onDown);
@@ -422,6 +491,7 @@ export default function ConstructionCrew() {
 						}}
 					>
 						<span className="cw-tag">{w.tag}</span>
+						<span className="cw-alarm">!?</span>
 						<Figure />
 					</div>
 				</div>
