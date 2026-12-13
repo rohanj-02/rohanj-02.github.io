@@ -1,12 +1,21 @@
 import Image from 'next/image';
-import { hero } from '@/data/home';
+import { hero, ledger } from '@/data/home';
 import { profile, socials, hasResume, RESUME_PATH } from '@/data/site';
 import { BLOB_PATH, TOPO_INNER, TOPO_VIEWBOX } from './art';
 import ContourField from './ContourField';
 
 const linkedin = socials.find(s => s.kind === 'linkedin');
 const github = socials.find(s => s.kind === 'github');
+// The finding on the cover is the first entry of the ledger below, so it carries that entry's
+// When and Where. Whichever row the finding links to supplies them.
+const source = ledger.find(e => `#p-${e.key}` === hero.findingLink.href);
 
+/*
+ * The opening screen in two parts. On top, who: the greeting, the credential and the one
+ * statement, with the portrait as the summit the contour lines are drawn around. Below a rule,
+ * the record: the latest finding as the ledger's first row (same When column, result in the
+ * serif), then the contact links and availability.
+ */
 export default function Hero() {
 	return (
 		<header className="hero dark" id="top">
@@ -38,22 +47,6 @@ export default function Hero() {
 					</h1>
 					<p className="cred">{hero.credential}</p>
 					<p className="lead">{profile.tagline}</p>
-					<p className="proof">
-						<b>{hero.findingLabel}</b>
-						{hero.finding}{' '}
-						<a href={hero.findingLink.href}>
-							{hero.findingLink.label} <span className="arr">&rarr;</span>
-						</a>
-					</p>
-					<div className="row">
-						<a className="btn" href={`mailto:${profile.email}`}>
-							Email me
-						</a>
-						{linkedin && <a href={linkedin.href}>LinkedIn</a>}
-						{github && <a href={github.href}>GitHub</a>}
-						{hasResume && <a href={RESUME_PATH}>Résumé (PDF)</a>}
-						<p className="avail">{hero.availability}</p>
-					</div>
 				</div>
 				{/* The contour rings are anchored to the portrait's frame, so they always ring the blob. */}
 				<div className="pframe">
@@ -73,6 +66,32 @@ export default function Hero() {
 							priority
 						/>
 					</figure>
+				</div>
+				<div className="proof">
+					<p className="p-when">
+						<b>{hero.findingLabel}</b>
+						{source && (
+							<>
+								<span className="d">{source.when}</span>
+								<span>{source.where}</span>
+							</>
+						)}
+					</p>
+					<div className="p-found">
+						<p className="found">{hero.finding}</p>
+						<a href={hero.findingLink.href}>
+							{hero.findingLink.label} <span className="arr">&rarr;</span>
+						</a>
+					</div>
+				</div>
+				<div className="row">
+					<a className="btn" href={`mailto:${profile.email}`}>
+						Email me
+					</a>
+					{linkedin && <a href={linkedin.href}>LinkedIn</a>}
+					{github && <a href={github.href}>GitHub</a>}
+					{hasResume && <a href={RESUME_PATH}>Résumé (PDF)</a>}
+					<p className="avail">{hero.availability}</p>
 				</div>
 			</div>
 		</header>

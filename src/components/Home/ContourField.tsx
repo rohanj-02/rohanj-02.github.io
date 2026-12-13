@@ -197,13 +197,22 @@ export default function ContourField() {
 					oy = tr.top - hr.top;
 				}
 				// Points only go where you can see them: near enough to the portrait for the rings to
-				// show, clear of the text on wide screens and of everything but the top on narrow
-				// ones, and not behind the portrait. A line can break into several runs.
+				// show, clear of the text (on wide screens, right of the greeting and above the
+				// record below it; on narrow ones, above everything) and not behind the portrait. A
+				// line can break into several runs.
 				const wide = W > 860;
 				const cr = hero.querySelector('.hcopy')?.getBoundingClientRect();
 				const textRight = wide && cr ? cr.right - hr.left + 12 : -1;
+				const rr = hero.querySelector('.proof')?.getBoundingClientRect();
+				const textBottom = wide && rr ? rr.top - hr.top - 12 : H;
 				const hl = hero.querySelector('.hello')?.getBoundingClientRect();
 				const textTop = hl ? hl.top - hr.top - 12 : H * 0.2;
+				// On narrow screens the round photo sits beside the greeting; points may also circle it.
+				const av = wide
+					? null
+					: hero.querySelector('.av')?.getBoundingClientRect();
+				const avLeft = av && av.width ? av.left - hr.left - 10 : 1e9;
+				const avBottom = av && av.width ? av.bottom - hr.top + 30 : -1;
 				const pr = hero.querySelector('.portrait')?.getBoundingClientRect();
 				const pad = 14;
 				const px0 = pr && pr.width ? pr.left - hr.left - pad : 1e9;
@@ -216,7 +225,8 @@ export default function ContourField() {
 					if (sx < 0 || sx > W || sy < 0 || sy > H) return false;
 					if (sx > px0 && sx < px1 && sy > py0 && sy < py1) return false;
 					if (fade(x, y) < 0.35) return false;
-					return wide ? sx > textRight : sy < textTop;
+					if (wide) return sx > textRight && sy < textBottom;
+					return sy < textTop || (sx > avLeft && sy < avBottom);
 				};
 				const found: Span[] = [];
 				L.forEach((l, line) => {
