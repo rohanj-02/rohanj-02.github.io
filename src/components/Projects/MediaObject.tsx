@@ -181,7 +181,7 @@ export default function MediaObject({
 					className={`${className} bg-secondary flex flex-col items-center justify-center p-8 text-center`}
 				>
 					<h2 className="doc-preview-title text-2xl font-semibold mb-4 text-primary">
-						Document Preview
+						Document preview
 					</h2>
 					<p className="mb-6 text-primary">
 						This document needs to be opened externally to view its contents.
@@ -206,7 +206,7 @@ export default function MediaObject({
 							className="bg-primary px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors"
 							style={{ color: 'var(--ink)' }}
 						>
-							Open in New Tab
+							Open in new tab
 						</motion.a>
 					</div>
 				</motion.div>

@@ -1,6 +1,6 @@
 {
 	"name": "Memboro",
-	"description": "A social media platform that connects a content creator with their fans. Fans can subscribe to tiers and get access to exclusive content",
+	"description": "A social media platform that connects a content creator with their fans. Fans can subscribe to tiers and get access to exclusive content.",
 	"images": ["/images/Memboro/Memboro.webp"],
 	"mediaMeta": {
 		"/images/Memboro/Memboro.webp": {
@@ -9,7 +9,7 @@
 	},
 	"website": "https://www.memboro.com",
 	"github": "",
-	"technologies": ["React", "Redux", "Razorpay", "Nextjs", "Django"],
+	"technologies": ["React", "Redux", "Razorpay", "Next.js", "Django"],
 	"era": "earlier",
 	"docs": []
 }
