@@ -203,7 +203,7 @@ Deep motor-racing green with brass fittings, over warm surveyor's paper.
 
 ## Layout
 
-A centred column, max 1240px wide with 56px side padding (24px at 860px and below). The cover is a two-column grid: copy on the left, portrait on the right at clamp(220px, 27vw, 380px) with a clamp(48px, 6vw, 96px) gap; at 860px and below the portrait drops and a small blob avatar sits beside the name. The cover is kept short (48px top, 64px bottom) so the Work heading is on the first screen at 1440x900.
+A centred column, max 1240px wide with 56px side padding (24px at 860px and below). The cover is a two-column grid: copy on the left, portrait on the right at clamp(220px, 27vw, 380px) with a clamp(48px, 6vw, 96px) gap; at 860px and below the portrait drops and a small round avatar sits above the name. The cover is kept short (48px top, 64px bottom) so the Work heading is on the first screen at 1440x900.
 
 The ledger is a three-column grid (150px | 1fr | 1.1fr, 32px gap) with 32px row padding and a 1px rule between rows; Experience uses the same grid with 22px rows. At 980px and below the columns stack and each result gets a small "What it showed" label. Sections on paper use 88px top padding (56px for Work, 24px for Experience) and 96px bottom. Breakpoints: 980px (ledger stacks), 860px (cover stacks, side padding 24px), 560px (tabs tighten), 420px (nav trims).
 
@@ -221,7 +221,7 @@ Flat. Depth comes from tonal layers: Paddock Green for the bar, a vertical gradi
 
 Mostly square. The primary button has a 4px radius; filter tabs are folder tabs with 6px top corners and a 3px bottom edge; everything else (rows, sections, bands) is square-cornered with 1px rules. Section heads sit on a 3px double rule in Tarnished Brass.
 
-The one organic shape is the portrait: an irregular eight-point blob (SVG `clipPath` in object-bounding-box units) with four Brass contour rings around it at falling opacity (0.85, 0.55, 0.32, 0.16). The same blob clips the small avatar on phones. The background contours are generated contour lines at 0.2 opacity, masked to fade out behind the text.
+The one organic shape is the portrait: a soft, lopsided blob traced from Rohan's own reference (SVG `clipPath` in object-bounding-box units, `BLOB_PATH` in `art.ts`) on a 9:10 frame, with the photo cropped so the head sits in the blob's widest part. No rings. Phones show a round avatar instead. The background contours are generated contour lines at 0.2 opacity, masked to fade out behind the text.
 
 ## Components
 
@@ -247,7 +247,7 @@ When | What I did | What it showed. The When column has the date (600, Ledger In
 
 ### Blob portrait (signature component)
 
-The portrait clipped to the blob with four Brass contour rings, placed right of the opening statement. Its alt text is the name; on phones the avatar version beside the name uses empty alt.
+The portrait clipped to the blob, placed right of the opening statement. Its alt text is the name; on phones the avatar version beside the name uses empty alt.
 
 ### Contact band
 
@@ -281,7 +281,7 @@ Motion explains what changed and otherwise stays out of the way. It lives in `st
 - **Do** keep the cover short enough that the Work heading shows on the first screen at 1440x900.
 - **Do** use tabular figures (`font-variant-numeric: tabular-nums`) for dates and numbers.
 - **Do** keep tap targets at 44px or more and contrast at 4.5:1 or more for body text (Tarnished Brass only for text 24px and up).
-- **Do** keep the blob shape for the portrait and its phone avatar only.
+- **Do** keep the blob shape for the portrait only.
 
 ### Don't:
 

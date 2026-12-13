@@ -64,9 +64,9 @@ export default function Hero() {
 				</div>
 				<figure className="portrait">
 					<Image
-						src="/images/rohan-portrait-v5.jpg"
+						src="/images/rohan-portrait-v6.jpg"
 						alt={profile.name}
-						width={800}
+						width={900}
 						height={1000}
 						sizes="(max-width: 860px) 0px, 380px"
 						priority

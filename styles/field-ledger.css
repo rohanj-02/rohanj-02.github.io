@@ -266,7 +266,7 @@ nav.top .r a[aria-current] {
 	display: block;
 	width: 100%;
 	height: auto;
-	aspect-ratio: 4/5;
+	aspect-ratio: 9/10;
 	object-fit: cover;
 	clip-path: url(#blob);
 }
