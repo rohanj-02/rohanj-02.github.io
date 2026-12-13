@@ -13,6 +13,9 @@ export const profile = {
 		'Software engineer (3 years at Goldman Sachs), now an MCS student at UIUC working on LLM evaluation, NLP and robot learning.',
 	description:
 		'Rohan Jain is a software engineer moving into AI systems: an MCS student at UIUC, formerly a Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He works on LLM evaluation, NLP and robot learning.',
+	disambiguatingDescription:
+		'Rohan Jain is a Master of Computer Science (MCS) student at the University of Illinois Urbana-Champaign (UIUC) and track-geometry data science researcher at RailTEC (University of Illinois), formerly a Software Engineer II at Goldman Sachs in Bengaluru and a B.Tech Computer Science graduate of IIIT Delhi (LCS2 lab) who co-authored the LREC-COLING 2024 paper EROS: Entity-Driven Controlled Policy Document Summarization.',
+	alternateNames: ['rohanj-02', 'rohanj02', 'rohanj_02'] as const,
 	location: 'Urbana, IL',
 	email: 'rohan.jain02@gmail.com',
 	seeking:
@@ -22,11 +25,16 @@ export const profile = {
 export type SocialLink = {
 	name: string;
 	href: string;
-	kind: 'linkedin' | 'github' | 'email' | 'scholar';
+	kind:
+		| 'linkedin'
+		| 'github'
+		| 'email'
+		| 'scholar'
+		| 'alphaxiv'
+		| 'x'
+		| 'huggingface'
+		| 'instagram';
 };
-
-// TODO: add your Google Scholar profile URL. The Scholar icon only shows once this is set.
-const SCHOLAR_URL = '';
 
 export const socials: SocialLink[] = [
 	{
@@ -35,10 +43,28 @@ export const socials: SocialLink[] = [
 		kind: 'linkedin',
 	},
 	{ name: 'GitHub', href: 'https://github.com/rohanj-02', kind: 'github' },
+	{
+		name: 'Google Scholar',
+		href: 'https://scholar.google.com/citations?user=pOmyB_IAAAAJ&hl=en',
+		kind: 'scholar',
+	},
+	{
+		name: 'alphaXiv',
+		href: 'https://www.alphaxiv.org/@rohan-jain-2',
+		kind: 'alphaxiv',
+	},
+	{ name: 'X', href: 'https://x.com/rohanj_02', kind: 'x' },
+	{
+		name: 'Hugging Face',
+		href: 'https://huggingface.co/rohanj02',
+		kind: 'huggingface',
+	},
+	{
+		name: 'Instagram',
+		href: 'https://www.instagram.com/rohanj_02/',
+		kind: 'instagram',
+	},
 	{ name: 'Email', href: `mailto:${profile.email}`, kind: 'email' },
-	...(SCHOLAR_URL
-		? [{ name: 'Google Scholar', href: SCHOLAR_URL, kind: 'scholar' as const }]
-		: []),
 ];
 
 // The résumé link appears only when public/resume-rohan-jain.pdf exists at build time
