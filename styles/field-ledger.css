@@ -218,6 +218,11 @@ nav.top .r a[aria-current] {
 	right: auto;
 	left: 47px;
 }
+/* He carries his sign on a stroll; it's dropped out of sight while he's startled or running. */
+.cw-move:is([data-move='spook'], [data-move='run'], [data-move='walk'])
+	.cw-tag {
+	opacity: 0;
+}
 /* The "!?" over his head when he's startled. */
 .cw-alarm {
 	position: absolute;

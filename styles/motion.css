@@ -576,20 +576,27 @@ nav.top .r a[aria-current]:hover {
 	.cw-move[data-move='run'] .w-run {
 		animation: uc-hop 0.42s ease-in-out infinite;
 	}
-	.cw-move[data-move='walk'] .w-run {
+	.cw-move:is([data-move='walk'], [data-move='stroll']) .w-run {
 		animation: uc-step 0.6s ease-in-out infinite;
 	}
-	.cw-move:is([data-move='run'], [data-move='walk']) .w-leg-a,
-	.cw-move:is([data-move='run'], [data-move='walk']) .w-arm-hammer {
+	.cw-move[data-move='stroll'] .w-run {
+		animation-duration: 0.85s;
+	}
+	.cw-move[data-move] .w-leg-a,
+	.cw-move[data-move] .w-arm-hammer {
 		animation: uc-stride 0.42s ease-in-out infinite alternate;
 	}
-	.cw-move:is([data-move='run'], [data-move='walk']) .w-leg-b,
-	.cw-move:is([data-move='run'], [data-move='walk']) .w-arm-back {
+	.cw-move[data-move] .w-leg-b,
+	.cw-move[data-move] .w-arm-back {
 		animation: uc-stride 0.42s ease-in-out infinite alternate-reverse;
 	}
 	.cw-move[data-move='walk'] :is(.w-leg, .w-arm) {
 		animation-name: uc-stride-sm;
 		animation-duration: 0.6s;
+	}
+	.cw-move[data-move='stroll'] :is(.w-leg, .w-arm) {
+		animation-name: uc-stride-sm;
+		animation-duration: 0.85s;
 	}
 
 	/* The double take: a jump, hands up, hat off his head, "!?", a shiver. */
@@ -606,9 +613,11 @@ nav.top .r a[aria-current]:hover {
 		animation: uc-hands-up-h 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 	}
 	.cw-move[data-move='spook'] .w-leg-a {
+		animation: none;
 		transform: rotate(14deg);
 	}
 	.cw-move[data-move='spook'] .w-leg-b {
+		animation: none;
 		transform: rotate(-12deg);
 	}
 	.cw-move[data-move='spook'] .cw-alarm {

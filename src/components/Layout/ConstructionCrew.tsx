@@ -222,7 +222,7 @@ const NEAR = 69; // pointer distance from his middle that scares him off: close,
 const CLEAR = 200; // how far the pointer must be before he comes back
 const SPOOK_MS = 620; // the double take before he runs
 const WANDER = 110; // how far either side of his spot he may wander, px
-const STROLL = 70; // walking speed between jobs, px per second
+const STROLL = 38; // walking speed between jobs, px per second: an amble
 
 type Placed = {
 	key: string;
@@ -326,10 +326,14 @@ function place(path: string, root: HTMLElement): Placed[] {
 				)
 			),
 		});
-		// His sign stays at his spot, so he wanders off the other way.
+		// He carries his sign as he wanders: keep it on the page. (Its width is estimated from
+		// the text, so nothing has to be measured.)
 		const me = out[out.length - 1];
-		if (tagSide === 'left') me.lo = Math.max(me.lo, -18);
-		else me.hi = Math.min(me.hi, 18);
+		const signW = s.tag.length * (window.innerWidth <= 600 ? 6.8 : 7.8) + 18;
+		if (tagSide === 'left') me.lo = Math.max(me.lo, 62 + signW - x);
+		else me.hi = Math.min(me.hi, base.w - 62 - signW - x);
+		me.lo = Math.min(0, me.lo);
+		me.hi = Math.max(0, me.hi);
 	};
 	const oops: Placed[] = [];
 	Array.from(root.querySelectorAll<HTMLElement>('[data-placeholder]'))
@@ -440,7 +444,7 @@ export default function ConstructionCrew() {
 			crew.map(w => [w.key, { x: base.x + w.x, y: base.y + w.y - FIG / 2 }])
 		);
 		const info = new Map(crew.map(w => [w.key, w]));
-		const pause = () => 3300 + Math.random() * 4400; // three to seven knocks
+		const pause = () => 5500 + Math.random() * 4400; // five to nine knocks (1.1s each)
 		const state = new Map<string, Run>();
 		const get = (k: string) => {
 			let s = state.get(k);
@@ -451,7 +455,7 @@ export default function ConstructionCrew() {
 						mode: 'work',
 						timer: 0,
 						spot: 0,
-						next: performance.now() + 1500 + Math.random() * 5000,
+						next: performance.now() + pause(),
 						from: 0,
 						to: 0,
 						t0: 0,
@@ -482,11 +486,12 @@ export default function ConstructionCrew() {
 			const dist = Math.abs(dx - from);
 			const speed = mode === 'flee' ? 380 : mode === 'stroll' ? STROLL : 200; // px/s
 			const ms = Math.max(
-				mode === 'flee' ? 900 : mode === 'stroll' ? 600 : 1000,
+				mode === 'flee' ? 900 : mode === 'stroll' ? 1000 : 1000,
 				(dist / speed) * 1000
 			);
 			Object.assign(s, { mode, from, to: dx, t0: performance.now(), ms });
-			el.dataset.move = mode === 'flee' ? 'run' : 'walk';
+			el.dataset.move =
+				mode === 'flee' ? 'run' : mode === 'stroll' ? 'stroll' : 'walk';
 			el.dataset.face = dx < from ? 'left' : 'right';
 			el.style.transition = `transform ${ms}ms ${
 				mode === 'flee' ? 'cubic-bezier(.3,0,.6,1)' : 'cubic-bezier(.2,0,.3,1)'
@@ -506,8 +511,7 @@ export default function ConstructionCrew() {
 			}, ms);
 		};
 
-		// Back at work, at his current spot. After a stroll he may turn round. His sign stays
-		// where it was put, at his first spot.
+		// Back at work, at his current spot. After a stroll he may turn round.
 		const settle = (k: string, el: HTMLDivElement, turn: boolean) => {
 			const s = get(k);
 			const w = info.get(k);
@@ -664,7 +668,6 @@ export default function ConstructionCrew() {
 						['--cw-d' as string]: `${w.delay}ms`,
 					}}
 				>
-					<span className="cw-tag">{w.tag}</span>
 					<div
 						className="cw-move"
 						ref={el => {
@@ -672,6 +675,7 @@ export default function ConstructionCrew() {
 							else movers.current.delete(w.key);
 						}}
 					>
+						<span className="cw-tag">{w.tag}</span>
 						<span className="cw-alarm">!?</span>
 						<Figure pose={w.pose} />
 					</div>
