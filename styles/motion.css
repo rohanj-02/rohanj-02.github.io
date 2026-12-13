@@ -533,70 +533,83 @@ nav.top .r a[aria-current]:hover {
 }
 
 /* ---------- Construction crew ---------- */
-@media (prefers-reduced-motion: no-preference) {
-	.cw .w-arm {
-		transform-origin: 24px 24px;
-		animation: uc-swing 1.1s infinite;
-		animation-delay: var(--cw-d, 0ms);
-	}
-	.cw .w-body {
-		transform-origin: 20px 44px;
-		animation: uc-bob 1.1s ease-in-out infinite;
-		animation-delay: var(--cw-d, 0ms);
-	}
-	.cw .w-spark {
-		transform-origin: 41px 44px;
-		animation: uc-spark 1.1s linear infinite;
-		animation-delay: var(--cw-d, 0ms);
-	}
-	/* Running off (fast) and walking back (slow): legs scissor, hammer held up. */
-	.cw-move[data-move] .w-spark {
-		animation: none;
-		opacity: 0;
-	}
-	.cw-move[data-move] .w-arm {
-		animation: none;
-		transform: rotate(-55deg);
-	}
-	.cw-move[data-move] .w-body {
-		animation: uc-hop 0.46s ease-in-out infinite;
-	}
-	.cw-move[data-move='walk'] .w-body {
-		animation-duration: 0.6s;
-	}
-	.cw-move[data-move] .w-leg {
-		transform-origin: 20px 34px;
-	}
-	.cw-move[data-move] .w-leg-a {
-		animation: uc-leg 0.46s ease-in-out infinite alternate;
-	}
-	.cw-move[data-move] .w-leg-b {
-		animation: uc-leg 0.46s ease-in-out infinite alternate-reverse;
-	}
-	.cw-move[data-move='walk'] :is(.w-leg-a, .w-leg-b) {
-		animation-duration: 0.6s;
-	}
+/* Only transform and opacity on whole boxes, so all of this runs on the compositor. */
+.cw-fig :is(.w-pose, .w-ua, .w-fa, .w-spark, .w-run, .w-leg, .w-arm, .w-hat) {
+	will-change: transform;
 }
-/* Off screen: stop hammering. */
+/* Off screen: stop. */
 .cw[data-off] * {
 	animation-play-state: paused !important;
 }
 @media (prefers-reduced-motion: no-preference) {
-	/* The double take: jump, hat pops off, hammer flies up, "!?", a shiver, then he runs. */
-	.cw-move[data-move='spook'] .w-body {
+	/* Hammering from the elbow: the upper arm lifts a little, the forearm does the work. */
+	.cw .w-ua {
+		animation: uc-ua 1.1s infinite;
+		animation-delay: var(--cw-d, 0ms);
+	}
+	.cw .w-fa {
+		animation: uc-fa 1.1s infinite;
+		animation-delay: var(--cw-d, 0ms);
+	}
+	.cw .w-spark {
+		animation: uc-spark 1.1s linear infinite;
+		animation-delay: var(--cw-d, 0ms);
+	}
+	.cw .w-pose {
+		animation: uc-bob 1.1s ease-in-out infinite;
+		animation-delay: var(--cw-d, 0ms);
+	}
+	/* Standing at his sign: shorter, flatter knocks. */
+	.cw[data-pose='stand'] .w-ua {
+		animation-name: uc-ua-s;
+	}
+	.cw[data-pose='stand'] .w-fa {
+		animation-name: uc-fa-s;
+	}
+	/* Nothing in the working pose moves while he's away from it. */
+	.cw-move[data-move] .w-pose,
+	.cw-move[data-move] .w-pose * {
+		animation: none;
+	}
+
+	/* Running off and walking back: legs scissor, arms pump, hammer swinging low. */
+	.cw-move[data-move='run'] .w-run {
+		animation: uc-hop 0.42s ease-in-out infinite;
+	}
+	.cw-move[data-move='walk'] .w-run {
+		animation: uc-step 0.6s ease-in-out infinite;
+	}
+	.cw-move:is([data-move='run'], [data-move='walk']) .w-leg-a,
+	.cw-move:is([data-move='run'], [data-move='walk']) .w-arm-hammer {
+		animation: uc-stride 0.42s ease-in-out infinite alternate;
+	}
+	.cw-move:is([data-move='run'], [data-move='walk']) .w-leg-b,
+	.cw-move:is([data-move='run'], [data-move='walk']) .w-arm-back {
+		animation: uc-stride 0.42s ease-in-out infinite alternate-reverse;
+	}
+	.cw-move[data-move='walk'] :is(.w-leg, .w-arm) {
+		animation-name: uc-stride-sm;
+		animation-duration: 0.6s;
+	}
+
+	/* The double take: a jump, hands up, hat off his head, "!?", a shiver. */
+	.cw-move[data-move='spook'] .w-run {
 		animation: uc-startle 0.62s cubic-bezier(0.2, 0, 0.3, 1) both;
 	}
-	.cw-move[data-move='spook'] :is(.w-hat, .w-brim) {
-		transform-origin: 24px 16px;
+	.cw-move[data-move='spook'] .w-hat {
 		animation: uc-hatpop 0.62s cubic-bezier(0.2, 0, 0.3, 1) both;
 	}
-	.cw-move[data-move='spook'] .w-arm {
-		animation: none;
-		transform: rotate(-95deg);
-		transition: transform 0.12s ease-out;
+	.cw-move[data-move='spook'] .w-arm-back {
+		animation: uc-hands-up 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 	}
-	.cw-move[data-move='spook'] :is(.w-leg-a, .w-leg-b) {
-		animation: none;
+	.cw-move[data-move='spook'] .w-arm-hammer {
+		animation: uc-hands-up-h 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+	}
+	.cw-move[data-move='spook'] .w-leg-a {
+		transform: rotate(14deg);
+	}
+	.cw-move[data-move='spook'] .w-leg-b {
+		transform: rotate(-12deg);
 	}
 	.cw-move[data-move='spook'] .cw-alarm {
 		animation: uc-alarm 0.62s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
@@ -605,102 +618,79 @@ nav.top .r a[aria-current]:hover {
 		animation: uc-alarm-out 0.35s ease-in both;
 	}
 }
-@keyframes uc-startle {
+@keyframes uc-ua {
 	0% {
-		transform: translateY(0) scale(1, 1);
-	}
-	10% {
-		transform: translateY(1px) scale(1.06, 0.92);
-	}
-	26% {
-		transform: translateY(-9px) scale(0.95, 1.07);
-	}
-	42% {
-		transform: translateY(0) scale(1.04, 0.96);
-	}
-	54% {
-		transform: translateX(-1.2px);
-	}
-	64% {
-		transform: translateX(1.2px);
-	}
-	74% {
-		transform: translateX(-1.2px);
-	}
-	84%,
-	100% {
-		transform: translateX(0) rotate(-4deg);
-	}
-}
-@keyframes uc-hatpop {
-	0%,
-	12% {
-		transform: translateY(0) rotate(0);
-	}
-	30% {
-		transform: translateY(-7px) rotate(-22deg);
-	}
-	50% {
-		transform: translateY(-1px) rotate(-8deg);
-	}
-	62%,
-	100% {
-		transform: translateY(0) rotate(-6deg);
-	}
-}
-@keyframes uc-alarm {
-	0%,
-	14% {
-		opacity: 0;
-		transform: scale(0.3) translateY(6px);
-	}
-	30% {
-		opacity: 1;
-		transform: scale(1.25) translateY(-2px);
-	}
-	42%,
-	100% {
-		opacity: 1;
-		transform: scale(1) translateY(0);
-	}
-}
-@keyframes uc-alarm-out {
-	from {
-		opacity: 1;
-		transform: scale(1) translateY(0);
-	}
-	to {
-		opacity: 0;
-		transform: scale(0.8) translateY(-8px);
-	}
-}
-@keyframes uc-hop {
-	0%,
-	100% {
-		transform: translateY(0) rotate(6deg);
-	}
-	50% {
-		transform: translateY(-2px) rotate(6deg);
-	}
-}
-@keyframes uc-leg {
-	from {
-		transform: rotate(-28deg);
-	}
-	to {
-		transform: rotate(22deg);
-	}
-}
-@keyframes uc-swing {
-	0% {
-		transform: rotate(-20deg);
+		transform: rotate(0deg);
 		animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
 	}
 	45% {
-		transform: rotate(-82deg);
+		transform: rotate(-30deg);
 	}
 	58% {
-		transform: rotate(-86deg);
+		transform: rotate(-32deg);
+		animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6);
+	}
+	72% {
+		transform: rotate(0deg);
+		animation-timing-function: ease-out;
+	}
+	80% {
+		transform: rotate(-3deg);
+		animation-timing-function: ease-in;
+	}
+	88%,
+	100% {
+		transform: rotate(0deg);
+	}
+}
+@keyframes uc-fa {
+	0% {
+		transform: rotate(0deg);
+		animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+	}
+	45% {
+		transform: rotate(-100deg);
+	}
+	58% {
+		transform: rotate(-106deg);
+		animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6);
+	}
+	72% {
+		transform: rotate(0deg);
+		animation-timing-function: ease-out;
+	}
+	80% {
+		transform: rotate(-12deg);
+		animation-timing-function: ease-in;
+	}
+	88%,
+	100% {
+		transform: rotate(0deg);
+	}
+}
+@keyframes uc-ua-s {
+	0%,
+	100% {
+		transform: rotate(0deg);
+	}
+	45%,
+	58% {
+		transform: rotate(-14deg);
+	}
+	72% {
+		transform: rotate(0deg);
+	}
+}
+@keyframes uc-fa-s {
+	0% {
+		transform: rotate(0deg);
+		animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+	}
+	45% {
+		transform: rotate(-72deg);
+	}
+	58% {
+		transform: rotate(-76deg);
 		animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6);
 	}
 	72% {
@@ -740,5 +730,128 @@ nav.top .r a[aria-current]:hover {
 	}
 	73% {
 		transform: translateY(0.8px);
+	}
+}
+@keyframes uc-hop {
+	0%,
+	100% {
+		transform: translateY(0) rotate(9deg);
+	}
+	50% {
+		transform: translateY(-3px) rotate(9deg);
+	}
+}
+@keyframes uc-step {
+	0%,
+	100% {
+		transform: translateY(0) rotate(2deg);
+	}
+	50% {
+		transform: translateY(-1.5px) rotate(2deg);
+	}
+}
+@keyframes uc-stride {
+	from {
+		transform: rotate(-32deg);
+	}
+	to {
+		transform: rotate(30deg);
+	}
+}
+@keyframes uc-stride-sm {
+	from {
+		transform: rotate(-20deg);
+	}
+	to {
+		transform: rotate(18deg);
+	}
+}
+@keyframes uc-startle {
+	0% {
+		transform: translateY(0) scale(1, 1);
+	}
+	10% {
+		transform: translateY(1px) scale(1.06, 0.92);
+	}
+	26% {
+		transform: translateY(-9px) scale(0.95, 1.07);
+	}
+	42% {
+		transform: translateY(0) scale(1.04, 0.96);
+	}
+	54% {
+		transform: translateX(-1.2px);
+	}
+	64% {
+		transform: translateX(1.2px);
+	}
+	74% {
+		transform: translateX(-1.2px);
+	}
+	84%,
+	100% {
+		transform: translateX(0) rotate(-5deg);
+	}
+}
+@keyframes uc-hatpop {
+	0%,
+	12% {
+		transform: translateY(0) rotate(0);
+	}
+	30% {
+		transform: translateY(-8px) rotate(-24deg);
+	}
+	50% {
+		transform: translateY(-1px) rotate(-8deg);
+	}
+	62%,
+	100% {
+		transform: translateY(0) rotate(-6deg);
+	}
+}
+@keyframes uc-hands-up {
+	0%,
+	12% {
+		transform: rotate(0);
+	}
+	30%,
+	100% {
+		transform: rotate(-150deg);
+	}
+}
+@keyframes uc-hands-up-h {
+	0%,
+	12% {
+		transform: rotate(0);
+	}
+	30%,
+	100% {
+		transform: rotate(-125deg);
+	}
+}
+@keyframes uc-alarm {
+	0%,
+	14% {
+		opacity: 0;
+		transform: scale(0.3) translateY(6px);
+	}
+	30% {
+		opacity: 1;
+		transform: scale(1.25) translateY(-2px);
+	}
+	42%,
+	100% {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+@keyframes uc-alarm-out {
+	from {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+	to {
+		opacity: 0;
+		transform: scale(0.8) translateY(-8px);
 	}
 }

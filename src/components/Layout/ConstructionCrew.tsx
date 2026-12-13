@@ -37,7 +37,13 @@ type Spot = {
 	narrow?: { x?: number; dy?: number };
 	/** Only place him if this element inside the target is visible. */
 	need?: string;
+	/** How he works: kneeling at the edge, sitting beside it, or standing, nailing up his sign. */
+	pose?: Pose;
+	/** Which way he faces while he works. */
+	dir?: Dir;
 };
+type Pose = 'kneel' | 'sit' | 'stand';
+type Dir = 'left' | 'right';
 
 const OOPS = [
 	"Oops, you weren't supposed to see this",
@@ -50,6 +56,8 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/$/,
 		sel: '.hero .pframe',
+		pose: 'sit',
+		dir: 'right',
 		need: 'img',
 		at: 'top',
 		x: 0.44,
@@ -60,6 +68,8 @@ const SPOTS: Spot[] = [
 		// Phones: the round photo beside the name stands in for the portrait.
 		page: /^\/$/,
 		sel: '.hero img.av',
+		pose: 'sit',
+		dir: 'right',
 		at: 'top',
 		x: 0.5,
 		dy: 6,
@@ -68,6 +78,8 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/$/,
 		sel: '#work ol.ledger',
+		pose: 'stand',
+		dir: 'right',
 		at: 'top',
 		x: 0.36,
 		dy: 10,
@@ -77,14 +89,19 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/$/,
 		sel: '#work ol.ledger > li:not([hidden]) figure.art',
+		pose: 'kneel',
+		dir: 'left',
 		nth: 1,
 		at: 'top',
 		x: 0.82,
+		narrow: { dy: 34 }, // phones: down on the diagram, clear of the sentence above it
 		tag: 'Improvements are coming',
 	},
 	{
 		page: /^\/$/,
 		sel: '#experience ol.ledger > li',
+		pose: 'sit',
+		dir: 'left',
 		nth: 2,
 		at: 'top',
 		x: 0.97,
@@ -94,9 +111,12 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/$/,
 		sel: '.contact .row',
+		pose: 'stand',
+		dir: 'left',
 		at: 'top',
 		x: 0.5,
 		dy: 10,
+		narrow: { x: 0.98, dy: 4 }, // phones: at the end of the row, clear of the address
 		tag: 'Hammering out the details',
 	},
 	// Projects archive: on the cards, not the headings.
@@ -104,6 +124,8 @@ const SPOTS: Spot[] = [
 		page: /^\/projects\/?$/,
 		sel: '.archive-grid > li',
 		nth: 1,
+		pose: 'kneel',
+		dir: 'right',
 		at: 'top',
 		x: 0.85,
 		dy: 4,
@@ -113,6 +135,8 @@ const SPOTS: Spot[] = [
 		page: /^\/projects\/?$/,
 		sel: '.archive-grid > li',
 		nth: 4,
+		pose: 'stand',
+		dir: 'left',
 		at: 'top',
 		x: 0.8,
 		dy: 4,
@@ -122,6 +146,8 @@ const SPOTS: Spot[] = [
 		page: /^\/projects\/?$/,
 		sel: '.archive-grid.is-compact > li',
 		nth: 2,
+		pose: 'sit',
+		dir: 'right',
 		at: 'top',
 		x: 0.8,
 		dy: 4,
@@ -131,6 +157,8 @@ const SPOTS: Spot[] = [
 		page: /^\/projects\/?$/,
 		sel: '.archive-grid.is-compact > li',
 		nth: 6,
+		pose: 'kneel',
+		dir: 'left',
 		at: 'top',
 		x: 0.8,
 		dy: 4,
@@ -140,6 +168,8 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/projects\/.+/,
 		sel: '.case-meta',
+		pose: 'stand',
+		dir: 'left',
 		at: 'top',
 		x: 0.97,
 		dy: 4,
@@ -148,6 +178,8 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/projects\/.+/,
 		sel: '.case-sections > section',
+		pose: 'kneel',
+		dir: 'right',
 		nth: 1,
 		at: 'top',
 		x: 0.97,
@@ -157,6 +189,8 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/projects\/.+/,
 		sel: '.case-media',
+		pose: 'sit',
+		dir: 'right',
 		at: 'top',
 		x: 0.92,
 		tag: 'Still decorating',
@@ -164,6 +198,8 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/projects\/.+/,
 		sel: '.case-related-grid > li',
+		pose: 'kneel',
+		dir: 'left',
 		at: 'top',
 		x: 0.9,
 		tag: 'Improvements are coming',
@@ -185,7 +221,11 @@ type Placed = {
 	y: number;
 	tag: string;
 	dark: boolean;
-	tagRight: boolean;
+	pose: Pose;
+	dir: Dir;
+	/** Which side of him the sign sits: behind him while he kneels or sits, in front while he
+	 * stands and nails it up. */
+	tagSide: Dir;
 	delay: number;
 };
 
@@ -234,13 +274,27 @@ function place(path: string, root: HTMLElement): Placed[] {
 		const edge = s.at === 'top' ? top + 4 : b.y + b.h - 3;
 		let x = left + width * s.x - base.x;
 		x = Math.max(8 + FIG / 2, Math.min(base.w - 8 - FIG / 2, x));
+		const pose = s.pose ?? 'kneel';
+		let dir: Dir = s.dir ?? 'right';
+		const other = (d: Dir): Dir => (d === 'left' ? 'right' : 'left');
+		let tagSide = pose === 'stand' ? dir : other(dir);
+		// Turn him round if his sign would run off the edge of the page.
+		if (
+			(tagSide === 'left' && x < 220) ||
+			(tagSide === 'right' && x > base.w - 220)
+		) {
+			dir = other(dir);
+			tagSide = other(tagSide);
+		}
 		out.push({
 			key,
 			x,
 			y: edge - base.y + (s.dy ?? 0),
 			tag: s.tag,
 			dark: !!el.closest('.dark'),
-			tagRight: x < 300,
+			pose,
+			dir,
+			tagSide,
 			delay: -((key.length * 173 + x) % 1100),
 		});
 	};
@@ -510,7 +564,9 @@ export default function ConstructionCrew() {
 					key={w.key}
 					className="cw"
 					data-dark={w.dark ? '' : undefined}
-					data-tag={w.tagRight ? 'right' : 'left'}
+					data-pose={w.pose}
+					data-dir={w.dir}
+					data-tag={w.tagSide}
 					style={{
 						left: w.x - FIG / 2,
 						top: w.y - FIG,
@@ -526,7 +582,7 @@ export default function ConstructionCrew() {
 					>
 						<span className="cw-tag">{w.tag}</span>
 						<span className="cw-alarm">!?</span>
-						<Figure />
+						<Figure pose={w.pose} />
 					</div>
 				</div>
 			))}
@@ -534,58 +590,214 @@ export default function ConstructionCrew() {
 	);
 }
 
-function Figure() {
+/*
+ * The figure, in a 48-unit box drawn at 64px. Each moving part is its own small SVG in its own
+ * full-size box, and only those boxes move (transform and opacity), so the browser animates
+ * them on the compositor without layout or paint. Two figures share the box: the working pose
+ * (kneeling, sitting or standing, hammering from the elbow) and an upright one for the double
+ * take, the run and the walk back (arms pumping, hammer held low).
+ */
+const VB = '0 0 48 48';
+type Pt = [number, number];
+const at = ([x, y]: Pt) => ({
+	transformOrigin: `${((x / 48) * 100).toFixed(2)}% ${((y / 48) * 100).toFixed(2)}%`,
+});
+
+type PoseArt = {
+	/** Legs, torso, head and the free arm, in one still drawing. */
+	body: string[];
+	torso: string;
+	head: Pt;
+	shoulder: Pt;
+	elbow: Pt;
+	hand: Pt;
+	/** Hammer handle (from the hand) and head, at the moment of the strike. */
+	handle: string;
+	hammer: string;
+	spark: string[];
+	sparkAt: Pt;
+	feet: Pt;
+};
+
+const POSES: Record<Pose, PoseArt> = {
+	// Down on one knee at the edge, hammering it.
+	kneel: {
+		body: [
+			'M20 34 L24.5 43.6',
+			'M20 34 L14.5 38.8 L9.5 43.6',
+			'M22 26.5 L25.6 32.4',
+		],
+		torso: 'M22.6 24.5 L20 34',
+		head: [23.8, 17.4],
+		shoulder: [23.2, 24.8],
+		elbow: [27.4, 30.4],
+		hand: [32.4, 34.6],
+		handle: 'M32.4 34.6 L37.4 41.2',
+		hammer: 'M35.3 43 L39.7 39.6',
+		spark: [
+			'M33.4 42.8 L31.2 41.6',
+			'M33.8 40.7 L32.6 38.6',
+			'M37.6 43.4 L40 43',
+		],
+		sparkAt: [35.3, 43.4],
+		feet: [20, 43.6],
+	},
+	// Sitting on the ledge, legs tucked to one side and an elbow on his knee, tapping away on
+	// the other side.
+	sit: {
+		body: [
+			'M20.2 43.2 L14.2 37.2 L9.6 43.6',
+			'M20.2 43.4 L11.6 43.6',
+			'M21.2 31.6 L17 35.8 L14.4 37',
+		],
+		torso: 'M20.4 42.4 L21.2 31.2',
+		head: [21.8, 24.6],
+		shoulder: [21.3, 31.8],
+		elbow: [25.6, 36.4],
+		hand: [30.8, 38.4],
+		handle: 'M30.8 38.4 L35 41.8',
+		hammer: 'M33.3 44 L36.7 39.6',
+		spark: [
+			'M32 43.2 L30.4 41.8',
+			'M35.6 43.6 L38 43.2',
+			'M34.4 41.4 L35.4 39.6',
+		],
+		sparkAt: [33.4, 43.6],
+		feet: [20, 43.6],
+	},
+	// On his feet, holding a nail to his sign and knocking it in.
+	stand: {
+		body: [
+			'M21 32.5 L18.6 43.6',
+			'M21 32.5 L24.6 43.6',
+			'M22 24.2 L26.8 28.4 L31.4 25.4',
+		],
+		torso: 'M21.8 22.4 L21 32.5',
+		head: [22.3, 15.6],
+		shoulder: [22, 23.6],
+		elbow: [24.2, 29.6],
+		hand: [29.6, 27.8],
+		handle: 'M29.6 27.8 L32.8 23.4',
+		hammer: 'M31.2 21.4 L34.6 25.4',
+		spark: [
+			'M36 23.4 L38.6 23.4',
+			'M35.6 21 L37.6 19.2',
+			'M35.6 25.8 L37.6 27.6',
+		],
+		sparkAt: [35, 23.4],
+		feet: [21, 43.6],
+	},
+};
+
+function Hat({ head: [x, y] }: { head: Pt }) {
 	return (
-		<svg className="cw-fig" viewBox="0 0 48 48">
-			<g className="w-body">
-				<path className="w-leg w-leg-a" d="M20 34 L24.5 43.6" />
-				<path className="w-leg w-leg-b" d="M20 34 L14.5 38.8 L9.5 43.6" />
-				<path
-					d="M22.6 24.5 L20 34"
-					stroke="currentColor"
-					strokeWidth="6.2"
-					strokeLinecap="round"
-				/>
-				<path
-					className="w-free"
-					d="M22 26.5 L26.5 32.5"
-					stroke="currentColor"
-					strokeWidth="2.8"
-					strokeLinecap="round"
-				/>
-				<circle cx="23.8" cy="17.4" r="4.3" fill="currentColor" />
-				<path className="w-hat" d="M19.1 16.6a4.8 4.8 0 0 1 9.6 0Z" />
-				<path
-					className="w-brim"
-					d="M18 16.7H30"
-					strokeWidth="1.6"
-					strokeLinecap="round"
-				/>
-				<g className="w-arm">
-					<path
-						d="M24 24 L32.5 32.5"
-						stroke="currentColor"
-						strokeWidth="2.8"
-						strokeLinecap="round"
+		<>
+			<path
+				className="w-hatfill"
+				d={`M${x - 4.7} ${y - 0.8}a4.8 4.8 0 0 1 9.6 0Z`}
+			/>
+			<path
+				className="w-brim"
+				d={`M${x - 5.8} ${y - 0.7}H${x + 6.2}`}
+				strokeWidth="1.6"
+				strokeLinecap="round"
+			/>
+		</>
+	);
+}
+
+// The upright figure: hip, shoulder and head.
+const RUN = {
+	hip: [22.2, 32] as Pt,
+	shoulder: [23.3, 23.6] as Pt,
+	head: [24.4, 16] as Pt,
+	leg: 'M22.2 32 L24.4 37.8 L23.2 43.6',
+	arm: 'M23.3 23.6 L23.4 29.6 L28.2 29',
+};
+
+function Figure({ pose }: { pose: Pose }) {
+	const P = POSES[pose];
+	const [hx, hy] = P.head;
+	return (
+		<div className="cw-fig">
+			<div className="w-pose" style={at(P.feet)}>
+				<svg viewBox={VB}>
+					{P.body.map((d, i) => (
+						// Legs first (thicker), the free arm last.
+						<path
+							key={d}
+							className={i < P.body.length - 1 ? 'w-limb w-thick' : 'w-limb'}
+							d={d}
+						/>
+					))}
+					<path className="w-torso" d={P.torso} />
+					<circle cx={hx} cy={hy} r="4.3" fill="currentColor" />
+					<Hat head={P.head} />
+				</svg>
+				<div className="w-ua" style={at(P.shoulder)}>
+					<svg viewBox={VB}>
+						<path
+							className="w-limb"
+							d={`M${P.shoulder.join(' ')} L${P.elbow.join(' ')}`}
+						/>
+					</svg>
+					<div className="w-fa" style={at(P.elbow)}>
+						<svg viewBox={VB}>
+							<path className="w-handle" d={P.handle} />
+							<path className="w-head" d={P.hammer} />
+							<path
+								className="w-limb"
+								d={`M${P.elbow.join(' ')} L${P.hand.join(' ')}`}
+							/>
+						</svg>
+					</div>
+				</div>
+				<div className="w-spark" style={at(P.sparkAt)}>
+					<svg viewBox={VB}>
+						{P.spark.map(d => (
+							<path key={d} d={d} />
+						))}
+					</svg>
+				</div>
+			</div>
+			<div className="w-run" style={at([22, 43.6])}>
+				<div className="w-arm w-arm-back" style={at(RUN.shoulder)}>
+					<svg viewBox={VB}>
+						<path className="w-limb" d={RUN.arm} />
+					</svg>
+				</div>
+				<div className="w-leg w-leg-a" style={at(RUN.hip)}>
+					<svg viewBox={VB}>
+						<path className="w-limb w-thick" d={RUN.leg} />
+					</svg>
+				</div>
+				<div className="w-leg w-leg-b" style={at(RUN.hip)}>
+					<svg viewBox={VB}>
+						<path className="w-limb w-thick" d={RUN.leg} />
+					</svg>
+				</div>
+				<svg viewBox={VB}>
+					<path className="w-torso" d="M23.4 22.6 L22.2 32" />
+					<circle
+						cx={RUN.head[0]}
+						cy={RUN.head[1]}
+						r="4.3"
+						fill="currentColor"
 					/>
-					<path
-						className="w-handle"
-						d="M32 32 L38.6 39.8"
-						strokeWidth="1.8"
-						strokeLinecap="round"
-					/>
-					<path
-						className="w-head"
-						d="M36.2 42.4 L41.6 37.6"
-						strokeWidth="3.6"
-					/>
-				</g>
-			</g>
-			<g className="w-spark" strokeWidth="1.3" strokeLinecap="round">
-				<path d="M41 41.5 L41 38.5" />
-				<path d="M43.6 42.2 L45.8 40" />
-				<path d="M38.4 42.2 L36.4 40.2" />
-			</g>
-		</svg>
+				</svg>
+				<div className="w-hat" style={at([RUN.head[0], RUN.head[1] - 1])}>
+					<svg viewBox={VB}>
+						<Hat head={RUN.head} />
+					</svg>
+				</div>
+				<div className="w-arm w-arm-hammer" style={at(RUN.shoulder)}>
+					<svg viewBox={VB}>
+						<path className="w-handle" d="M28.2 29 L28.8 36.2" />
+						<path className="w-head" d="M26.4 36.5 L31.2 35.9" />
+						<path className="w-limb" d={RUN.arm} />
+					</svg>
+				</div>
+			</div>
+		</div>
 	);
 }
