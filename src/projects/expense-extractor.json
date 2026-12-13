@@ -1,0 +1,18 @@
+{
+	"name": "Expense extractor",
+	"summary": "An LLM pipeline that turns bank statements and transaction emails into clean expense records, with a ground-truth evaluation set built before the features.",
+	"description": "A personal AI expense-tracking system: schema-constrained LLM extraction, embedding-based deduplication and a ground-truth evaluation harness, with human review before anything is saved.",
+	"era": "recent",
+	"year": "2026",
+	"context": "Personal project",
+	"role": "Solo: design, pipeline, evaluation and review UI.",
+	"tracks": ["ai-engineering"],
+	"problem": "The same purchase shows up in a bank statement and in one or more confirmation emails, in different formats. Totals are wrong unless every transaction is extracted correctly and counted once.",
+	"approach": "Ingest statements and transaction emails from Gmail through idempotent pipeline stages. Extract with schema-constrained LLM calls, match merchants through a lookup cascade, deduplicate with embeddings, and send everything through a local review UI before it reaches the database.",
+	"evaluation": "A hand-labelled ground-truth set that every change is checked against, built before adding features.",
+	"result": "TODO: extraction precision and recall, and duplicate rate, from the ground-truth set.",
+	"next": "An agent layer: an MCP server that answers questions about spending, scored on whether it picks the right tool and returns the right answer.",
+	"images": [],
+	"github": "",
+	"technologies": ["Python", "LLMs", "Embeddings", "FastAPI", "Gmail API"]
+}

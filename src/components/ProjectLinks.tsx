@@ -1,7 +1,7 @@
 import React from 'react';
 import { SiGithub } from 'react-icons/si';
 import { BiGlobe } from 'react-icons/bi';
-import SocialBadge from '../components/Hero/SocialBadge';
+import SocialBadge from './SocialBadge';
 
 type Props = {
 	link?: string;
@@ -9,7 +9,7 @@ type Props = {
 	github?: string;
 };
 
-function ProjectLinks(props: Props): JSX.Element {
+function ProjectLinks(props: Props) {
 	const { link, website, github } = props;
 	const iconStyle = { fontSize: 28 };
 	if (!link && !github && !website) {

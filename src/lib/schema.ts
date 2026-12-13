@@ -1,0 +1,287 @@
+import {
+	SITE_URL,
+	experience,
+	profile,
+	publications,
+	socials,
+} from '@/data/site';
+import { isPlaceholder } from '@/lib/placeholder';
+import { absoluteUrl, truncateMetaDescription } from '@/lib/seo';
+import { ProjectSlug } from '@/types/project';
+
+export type JsonLdObject = {
+	'@context': 'https://schema.org';
+	'@graph': Record<string, unknown>[];
+};
+
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const IMAGE_EXT_RE = /\.(webp|jpe?g|png|gif)$/i;
+
+function clean(value?: string): string | undefined {
+	if (!value) return undefined;
+	const trimmed = value.trim();
+	if (!trimmed || isPlaceholder(trimmed)) return undefined;
+	return trimmed;
+}
+
+function buildPersonNode(): Record<string, unknown> {
+	const sameAs = socials
+		.filter(s => s.kind !== 'email' && /^https?:\/\//i.test(s.href))
+		.map(s => s.href);
+
+	const uiuc = experience.find(e => e.org.includes('Illinois'));
+	const iiitd = experience.find(e => e.org.includes('IIIT Delhi'));
+	const goldman = experience.find(e => e.org.includes('Goldman Sachs'));
+	const railtec = experience.find(e => e.org.includes('RailTEC'));
+
+	const affiliation: Record<string, unknown>[] = [];
+	if (uiuc) {
+		affiliation.push({
+			'@type': 'CollegeOrUniversity',
+			name: uiuc.org,
+			...(uiuc.orgUrl ? { url: uiuc.orgUrl } : {}),
+		});
+	}
+	if (railtec) {
+		affiliation.push({
+			'@type': 'Organization',
+			name: railtec.org,
+			...(railtec.orgUrl ? { url: railtec.orgUrl } : {}),
+		});
+	}
+
+	const alumniOf: Record<string, unknown>[] = [];
+	if (iiitd) {
+		alumniOf.push({
+			'@type': 'CollegeOrUniversity',
+			name: iiitd.org,
+			...(iiitd.orgUrl ? { url: iiitd.orgUrl } : {}),
+		});
+	}
+	if (goldman) {
+		alumniOf.push({
+			'@type': 'Organization',
+			name: goldman.org,
+			...(goldman.orgUrl ? { url: goldman.orgUrl } : {}),
+		});
+	}
+
+	return {
+		'@type': 'Person',
+		'@id': PERSON_ID,
+		name: profile.name,
+		url: SITE_URL,
+		image: absoluteUrl('/images/rohan-portrait-v7.jpg'),
+		jobTitle: 'Master of Computer Science Student & Software Engineer',
+		description: profile.description,
+		email: `mailto:${profile.email}`,
+		address: {
+			'@type': 'PostalAddress',
+			addressLocality: 'Urbana',
+			addressRegion: 'IL',
+			addressCountry: 'US',
+		},
+		...(affiliation.length > 0 ? { affiliation } : {}),
+		...(alumniOf.length > 0 ? { alumniOf } : {}),
+		knowsAbout: [
+			'AI Systems',
+			'LLM Evaluation',
+			'Natural Language Processing',
+			'Robot Learning',
+			'Computer Vision',
+			'Software Engineering',
+			'Python',
+			'PyTorch',
+			'Hugging Face',
+			'React',
+			'Java',
+			'Spring Boot',
+			'AWS',
+		],
+		sameAs,
+	};
+}
+
+function buildWebSiteNode(): Record<string, unknown> {
+	return {
+		'@type': 'WebSite',
+		'@id': WEBSITE_ID,
+		url: SITE_URL,
+		name: profile.name,
+		description: profile.description,
+		inLanguage: 'en-US',
+		author: { '@id': PERSON_ID },
+	};
+}
+
+function buildPublicationNodes(): Record<string, unknown>[] {
+	return publications.map((pub, idx) => {
+		const primaryLink = pub.links[0]?.href;
+		const otherLinks = pub.links.slice(1).map(l => l.href);
+		return {
+			'@type': 'ScholarlyArticle',
+			'@id': `${SITE_URL}/#publication-${idx + 1}`,
+			name: pub.title,
+			headline: pub.title,
+			description: pub.summary,
+			isPartOf: {
+				'@type': 'PublicationEvent',
+				name: pub.venue,
+			},
+			author: { '@id': PERSON_ID },
+			...(primaryLink ? { url: primaryLink } : {}),
+			...(otherLinks.length > 0 ? { sameAs: otherLinks } : {}),
+		};
+	});
+}
+
+export function buildHomeJsonLd(pageTitle: string): JsonLdObject {
+	return {
+		'@context': 'https://schema.org',
+		'@graph': [
+			buildWebSiteNode(),
+			buildPersonNode(),
+			{
+				'@type': 'ProfilePage',
+				'@id': `${SITE_URL}/#webpage`,
+				url: SITE_URL,
+				name: pageTitle,
+				description: profile.description,
+				isPartOf: { '@id': WEBSITE_ID },
+				mainEntity: { '@id': PERSON_ID },
+			},
+			...buildPublicationNodes(),
+		],
+	};
+}
+
+export function buildProjectsJsonLd(
+	projects: ProjectSlug[],
+	pageTitle: string,
+	pageDescription: string
+): JsonLdObject {
+	const pageUrl = absoluteUrl('/projects');
+	const listId = `${pageUrl}#itemlist`;
+
+	return {
+		'@context': 'https://schema.org',
+		'@graph': [
+			buildWebSiteNode(),
+			{
+				'@type': 'CollectionPage',
+				'@id': `${pageUrl}#webpage`,
+				url: pageUrl,
+				name: pageTitle,
+				description: pageDescription,
+				isPartOf: { '@id': WEBSITE_ID },
+				author: { '@id': PERSON_ID },
+				mainEntity: { '@id': listId },
+			},
+			{
+				'@type': 'ItemList',
+				'@id': listId,
+				name: `Projects by ${profile.name}`,
+				numberOfItems: projects.length,
+				itemListElement: projects.map((project, index) => ({
+					'@type': 'ListItem',
+					position: index + 1,
+					name: project.name,
+					url: absoluteUrl(`/projects/${project.slug}`),
+					description: truncateMetaDescription(
+						clean(project.summary) || project.description
+					),
+				})),
+			},
+			{
+				'@type': 'BreadcrumbList',
+				'@id': `${pageUrl}#breadcrumb`,
+				itemListElement: [
+					{
+						'@type': 'ListItem',
+						position: 1,
+						name: 'Home',
+						item: SITE_URL,
+					},
+					{
+						'@type': 'ListItem',
+						position: 2,
+						name: 'Projects',
+						item: pageUrl,
+					},
+				],
+			},
+		],
+	};
+}
+
+export function buildProjectDetailJsonLd(project: ProjectSlug): JsonLdObject {
+	const pageUrl = absoluteUrl(`/projects/${project.slug}`);
+	const github = clean(project.github);
+	const website = clean(project.website);
+	const summary = clean(project.summary);
+	const description = truncateMetaDescription(summary || project.description);
+	const validImages = (project.images || [])
+		.filter(img => IMAGE_EXT_RE.test(img))
+		.map(img => absoluteUrl(img));
+	const docs = (project.docs || []).map(doc => ({
+		'@type': 'DigitalDocument',
+		url: absoluteUrl(doc),
+	}));
+	const technologies = (project.technologies || []).filter(Boolean);
+
+	const workNode: Record<string, unknown> = {
+		'@type': github ? 'SoftwareSourceCode' : 'CreativeWork',
+		'@id': `${pageUrl}#work`,
+		name: project.name,
+		url: pageUrl,
+		description,
+		author: {
+			'@type': 'Person',
+			'@id': PERSON_ID,
+			name: profile.name,
+			url: SITE_URL,
+		},
+		isPartOf: { '@id': WEBSITE_ID },
+		...(github ? { codeRepository: github } : {}),
+		...(website ? { sameAs: website } : {}),
+		...(validImages.length === 1
+			? { image: validImages[0] }
+			: validImages.length > 1
+				? { image: validImages }
+				: {}),
+		...(technologies.length > 0 ? { keywords: technologies } : {}),
+		...(docs.length > 0 ? { associatedMedia: docs } : {}),
+	};
+
+	return {
+		'@context': 'https://schema.org',
+		'@graph': [
+			workNode,
+			{
+				'@type': 'BreadcrumbList',
+				'@id': `${pageUrl}#breadcrumb`,
+				itemListElement: [
+					{
+						'@type': 'ListItem',
+						position: 1,
+						name: 'Home',
+						item: SITE_URL,
+					},
+					{
+						'@type': 'ListItem',
+						position: 2,
+						name: 'Projects',
+						item: absoluteUrl('/projects'),
+					},
+					{
+						'@type': 'ListItem',
+						position: 3,
+						name: project.name,
+						item: pageUrl,
+					},
+				],
+			},
+		],
+	};
+}

@@ -1,0 +1,178 @@
+// Copy for the home page (the "Field Ledger" design in DESIGN.md).
+// Profile facts, links and experience come from site.ts; this file holds the
+// wording that only the home page uses. Edit the text here.
+import { Track } from '@/types/project';
+
+export const hero = {
+	// The greeting from the original site; the name follows in the accent colour.
+	greeting: 'Hello, I am',
+	credential: 'MCS at UIUC · 3 years at Goldman Sachs',
+	findingLabel: 'Latest finding',
+	finding:
+		'When I tested LLM judges, position bias showed up mainly in older small models.',
+	findingLink: { label: 'See the test', href: '#p-word-before-the-verdict' },
+	availability:
+		'Open to Summer 2027 AI/ML and software engineering internships',
+};
+
+export const workSection = {
+	title: 'Work, and what it showed',
+	intro:
+		'Newest first: what I tested or built, and what it showed. Pick a tab for your track.',
+	more: 'Older projects are on',
+};
+
+export const experienceSection = {
+	title: 'Experience',
+	intro:
+		'Three years shipping production software at Goldman Sachs, then graduate work at UIUC.',
+	tools: 'I work mostly in Python, PyTorch, Hugging Face, React and Java.',
+};
+
+export const contactSection = {
+	title: 'Hiring for Summer 2027?',
+	// One personal line, kept short on purpose.
+	offClock:
+		"Off the clock, I'm training for a marathon by mid-2027 and photographing landscapes wherever I travel.",
+};
+
+export type DiagramKind = 'swap' | 'grid45' | 'runs' | 'pipe';
+
+export type LedgerLink = { label: string; href: string; external?: boolean };
+
+export type LedgerEntry = {
+	/** Anchor id is `p-<key>`. */
+	key: string;
+	title: string;
+	when: string;
+	where: string;
+	tracks: Track[];
+	what: string;
+	role: string;
+	/** "result": the project has a finding (set in the serif). "status": still in progress. */
+	kind: 'result' | 'status';
+	showed?: string;
+	rest?: string;
+	diagram?: DiagramKind;
+	caption?: string;
+	/** EROS shows its paper's numbers instead of a diagram. */
+	numbers?: { label: string; value: string }[][];
+	links: LedgerLink[];
+};
+
+export const ledger: LedgerEntry[] = [
+	{
+		key: 'word-before-the-verdict',
+		title: 'Word Before the Verdict',
+		when: 'Fall 2026',
+		where: 'CS 546, UIUC',
+		tracks: ['nlp', 'ai-engineering'],
+		what: 'Whether LLM judges change their verdict when the answer order, a cited source or recency changes, across open models on JudgeBench and RewardBench. A bias only counts if it beats the noise between repeated runs.',
+		role: 'Built the shared evaluation harness for a six-person team: JudgeBench and RewardBench ingestion, overnight sweeps and a results dashboard.',
+		kind: 'result',
+		showed:
+			'Position bias showed up mainly in older small models such as Llama 3.1 8B and Mistral 7B.',
+		rest: 'A meta-judge overcorrected; only a reviewer stronger than the judge reliably helped.',
+		diagram: 'swap',
+		caption: 'How the bias test works.',
+		links: [
+			{ label: 'Read the write-up', href: '/projects/word-before-the-verdict' },
+			// TODO: confirm the team is happy for the repo to be linked.
+			{
+				label: 'Code',
+				href: 'https://github.com/rohanj-02/word-before-verdict',
+				external: true,
+			},
+		],
+	},
+	{
+		key: 'binocular',
+		title: 'Binocular',
+		when: 'Fall 2026',
+		where: 'CS 444, UIUC',
+		tracks: ['robotics', 'ai-engineering'],
+		what: 'Fusing two frozen foundation models, SAM3 and DINOv3, into an attention-gated U-Net for binary segmentation of cluttered and camouflaged scenes.',
+		role: 'Data pipelines, validation tuning and the evaluation code. With Kinjalk Parth and Yashwin Agrawal.',
+		kind: 'result',
+		showed:
+			"Before trusting any comparison, our evaluation code reproduced SAM2-UNeXT's published scores from its released prediction maps on 45 of 45 dataset and metric pairs.",
+		rest: 'In controlled swaps, DINOv3 beat ViT-L by 0.57 S-measure points on a 0 to 100 scale.',
+		diagram: 'grid45',
+		caption: '45 of 45 published scores reproduced before any comparison.',
+		links: [
+			{ label: 'Read the write-up', href: '/projects/binocular' },
+			{
+				label: 'Code',
+				href: 'https://github.com/MasterKinjalk/Binocular',
+				external: true,
+			},
+		],
+	},
+	{
+		key: 'railtec',
+		title: 'Railway track forecasting',
+		when: 'Fall 2026 to now',
+		where: 'RailTEC, UIUC',
+		tracks: ['robotics', 'ai-engineering'],
+		what: 'Forecasting how railway track alignment degrades between maintenance cycles, from repeated inspection-car runs that are noisy and never line up exactly.',
+		role: 'Data pipeline, noise analysis and forecasting models.',
+		kind: 'status',
+		rest: 'Method so far: align runs along the track, measure how much of each signal is sensor noise, then forecast peak alignment 1 to 12 months out with gradient-boosted models. Results stay internal for now.',
+		diagram: 'runs',
+		caption: 'Method sketch, not real data: align the runs, then forecast.',
+		links: [{ label: 'Read the write-up', href: '/projects/railtec' }],
+	},
+	{
+		key: 'expense-extractor',
+		title: 'Expense extractor',
+		when: '2026',
+		where: 'Personal project',
+		tracks: ['ai-engineering'],
+		what: 'An LLM pipeline that turns bank statements and transaction emails into expense records, each purchase counted once.',
+		role: 'Solo: design, pipeline, evaluation and review UI.',
+		kind: 'status',
+		rest: 'Built the hand-labelled ground-truth set first, so every change is checked against it. Nothing reaches the database without passing a review screen.',
+		diagram: 'pipe',
+		caption: 'Every change checked against a hand-labelled set.',
+		links: [
+			{ label: 'Read the write-up', href: '/projects/expense-extractor' },
+			// TODO: confirm the repo is public.
+			{
+				label: 'Code',
+				href: 'https://github.com/rohanj-02/expense-tracker-ai',
+				external: true,
+			},
+		],
+	},
+	{
+		key: 'eros',
+		title: 'EROS: entity-driven policy summarization',
+		when: '2024',
+		where: 'LREC-COLING 2024, Torino',
+		tracks: ['nlp'],
+		what: 'Privacy policies bury the details people care about. We built PD-Sum, a dataset of labelled privacy entities, and steered summaries toward those entities with PPO.',
+		role: 'Co-author, with Joykirat Singh, Sehban Fazili and Md. Shad Akhtar.',
+		kind: 'result',
+		showed:
+			'Our span-based extractor set the state of the art on privacy-entity extraction at 0.58 F1.',
+		numbers: [
+			[
+				{ label: 'Policies in PD-Sum', value: '150' },
+				{ label: 'Labelled entities', value: '9,094' },
+			],
+			[{ label: 'Our extractor, F1', value: '0.58' }],
+		],
+		links: [
+			{
+				label: 'Read the paper',
+				href: 'https://aclanthology.org/2024.lrec-main.551',
+				external: true,
+			},
+			{
+				label: 'arXiv',
+				href: 'https://arxiv.org/abs/2403.00141',
+				external: true,
+			},
+		],
+	},
+];

@@ -6,7 +6,7 @@ type Props = {
 	inverted?: boolean;
 };
 
-function Technologies(props: Props): JSX.Element {
+function Technologies(props: Props) {
 	const { tech, inverted } = props;
 	// console.log(tech);
 	return (

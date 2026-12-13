@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I · Forest, full</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f2f1ea}
+a{color:#1e4d3a;text-decoration:none}a:hover{color:#101310}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; background: #f2f1ea; color: #1a1d1a; min-height: 100vh">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+
+<nav style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 28px 0">
+<a href="#top" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 4px; background: #1e4d3a; color: #f2f1ea; font-family: Fraunces, Georgia, serif; font-weight: 700">RJ</a>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; font-weight: 500; font-size: 15px">
+<a href="#work" style="color: #1a1d1a">Work</a><a href="#paper" style="color: #1a1d1a">Research</a><a href="#path" style="color: #1a1d1a">Experience</a><a href="#contact" style="color: #1a1d1a">Contact</a>
+</div>
+</nav>
+
+<header id="top" style="display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 0">
+<div style="flex: 2 1 600px; min-width: 0; padding: 28px; border-radius: 6px; background: #fcfbf6; border: 1px solid #d7d5c8; padding: 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; min-height: 380px">
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 84px; line-height: 0.95; letter-spacing: -0.02em; font-weight: 600; color: #101310">Rohan<br>Jain</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.5; max-width: 620px">Three years building security tools at Goldman Sachs. Now at UIUC, finding out which models still work once the data gets messy.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; border-radius: 6px; overflow: hidden; background: #e4e3d8; min-height: 380px; position: relative">
+<img src="/_blob/f5ea219e7912abc12efb3cc4b58a8c91" alt="Rohan Jain" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</div>
+<div style="flex: 2 1 600px; min-width: 0; padding: 28px; border-radius: 6px; background: #fcfbf6; border: 1px solid #d7d5c8">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: #1e4d3a">RIGHT NOW</p>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.5">
+<li>Forecasting railway track wear with RailTEC</li>
+<li>Writing up the LLM bias study from CS 546</li>
+<li>[PLANNED] A flow-matching robot policy on PushT over winter break</li>
+</ul>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding: 28px; border-radius: 6px; background: #fcfbf6; border: 1px solid #d7d5c8; background: #1e4d3a; color: #f2f1ea; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em">SUMMER 2027</p>
+<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.2">Looking for an AI engineering, ML or SWE internship.</p>
+<a href="#contact" style="color: #f2f1ea; font-weight: 600; text-decoration: underline">Get in touch</a>
+</div>
+</header>
+
+<section id="work" style="padding: 64px 0 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: end; margin-bottom: 24px">
+<div>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 44px; letter-spacing: -0.02em; color: #101310">Work</h2>
+<p style="margin: 6px 0 0; font-size: 15px; color: #5f655d">{{countLabel}} · <a href="{{resumeHref}}" style="color: #1e4d3a; font-weight: 600; text-decoration: underline">{{resumeLabel}}</a></p>
+</div>
+<div role="group" aria-label="Filter projects by track" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<sc-if value="{{c.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{c.pick}}" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 4px; font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid #1e4d3a; background: #1e4d3a; color: #f2f1ea">{{c.label}}</button></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{c.pick}}" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 4px; font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid #c4c2b2; background: transparent; color: #1a1d1a">{{c.label}}</button></sc-if>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 16px">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="5">
+<article style="min-width: 0; padding: 28px; border-radius: 6px; background: #fcfbf6; border: 1px solid #d7d5c8; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #1e4d3a">{{p.trackText}}</p>
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 27px; color: #101310"><a href="{{p.href}}" style="color: inherit">{{p.name}}</a></h3>
+<p style="margin: 0; font-size: 14px; color: #5f655d">{{p.when}} · {{p.where}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">{{p.blurb}}</p>
+<p style="margin: 4px 0 0; padding: 14px 16px; border-radius: 4px; background: #f2f1ea; font-size: 14px; line-height: 1.55; color: #363b35">{{p.check}}</p>
+<div style="margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 10px"><a href="{{p.href}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px; font-weight: 600; font-size: 15px; background: #1e4d3a; color: #f2f1ea">Read the write-up →</a><sc-if value="{{p.hasCode}}" hint-placeholder-val="{{ true }}"><a href="{{p.code}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px; font-weight: 600; font-size: 15px; border: 1px solid #c4c2b2; color: #101310">Code on GitHub</a></sc-if></div>
+</article>
+</sc-for>
+</div>
+<p style="margin: 20px 0 0"><a href="https://github.com/rohanj-02" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 4px; font-weight: 600; font-size: 15px; border: 1px solid #c4c2b2; color: #101310">All 70+ projects on GitHub →</a></p>
+</section>
+
+<section id="path" style="padding: 48px 0 16px">
+<h2 style="margin: 0 0 28px; font-family: Fraunces, Georgia, serif; font-size: 44px; letter-spacing: -0.02em; color: #101310">Experience</h2>
+<ol style="margin: 0; padding: 8px 32px; list-style: none; position: relative; background: #fcfbf6; border: 1px solid #d7d5c8; border-radius: 6px">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="5">
+<li style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 26px 0 26px 28px; border-left: 2px solid #c4c2b2; position: relative">
+<span aria-hidden="true" style="position: absolute; left: -8px; top: 32px; width: 14px; height: 14px; border-radius: 50%; background: #1e4d3a; border: 3px solid #fcfbf6"></span>
+<div style="flex: 0 0 190px; font-size: 14px; font-weight: 600; color: #1e4d3a; padding-top: 4px">{{r.dates}}</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<strong style="display: block; font-family: Fraunces, Georgia, serif; font-size: 23px; font-weight: 600; color: #101310">{{r.org}}</strong>
+<span style="display: block; margin-top: 4px; font-size: 16px; color: #5f655d">{{r.title}}</span>
+<ul style="margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.55; color: #363b35">
+<sc-for list="{{r.points}}" as="pt" hint-placeholder-count="2"><li>{{pt.t}}</li></sc-for>
+</ul>
+</div>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section id="tools" style="padding: 32px 0 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 22px 28px; border: 1px solid #d7d5c8; border-radius: 6px; background: #fcfbf6">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: #1e4d3a">TOOLS I USE MOST</span>
+<span style="font-size: 16px; color: #101310">Python · PyTorch · Hugging Face · TypeScript · React · Next.js · Java · [EDIT THIS LIST]</span>
+</div>
+</section>
+
+<section id="paper" style="padding: 48px 0 16px; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 100%; min-width: 0; border-radius: 6px; background: #fcfbf6; border: 1px solid #d7d5c8; padding: 40px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: #1e4d3a">PAPER · LREC-COLING 2024</p>
+<h2 style="margin: 14px 0 0; font-family: Fraunces, Georgia, serif; font-size: 30px; line-height: 1.2; color: #101310">EROS: Entity-Driven Controlled Policy Document Summarization</h2>
+<p style="margin: 10px 0 0; font-size: 15px; color: #5f655d">Singh, Fazili, <strong style="color: #101310">Jain</strong>, Akhtar</p>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.65; max-width: 760px">Nobody reads privacy policies. We built PD-Sum, 150 policies with 9,094 labelled entities, and an extractor that set the state of the art at 0.58 F1, then used PPO to keep those entities in the summaries.</p>
+<p style="margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 12px"><a href="https://aclanthology.org/2024.lrec-main.551" style="padding: 12px 20px; border-radius: 4px; background: #1e4d3a; color: #f2f1ea; font-weight: 600">Read the paper</a><a href="https://arxiv.org/abs/2403.00141" style="padding: 12px 20px; border-radius: 4px; border: 1px solid #c4c2b2; color: #1a1d1a; font-weight: 600">arXiv</a></p>
+</div>
+</section>
+
+<footer id="contact" style="margin: 64px 0 64px; padding: 48px; border-radius: 6px; background: #fcfbf6; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: center">
+<div>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 40px; letter-spacing: -0.02em; color: #101310">Say hi.</h2>
+<p style="margin: 8px 0 0; font-size: 17px"><a href="mailto:rohan.jain02@gmail.com">rohan.jain02@gmail.com</a></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://www.linkedin.com/in/rohanj02/" style="padding: 14px 22px; border-radius: 4px; border: 1px solid #c4c2b2; color: #1a1d1a; font-weight: 600">LinkedIn</a>
+<a href="https://github.com/rohanj-02" style="padding: 14px 22px; border-radius: 4px; border: 1px solid #c4c2b2; color: #1a1d1a; font-weight: 600">GitHub</a>
+<a href="{{resumeHref}}" style="padding: 14px 22px; border-radius: 4px; background: #1e4d3a; color: #f2f1ea; font-weight: 600">{{resumeLabel}}</a>
+</div>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { track: 'all' };
+}
+renderVals() {
+const projects = [{"key": "railtec", "name": "Track alignment forecasting", "tracks": ["ai", "robotics"], "trackText": "Data science · RailTEC", "when": "Fall 2026 – now", "where": "RailTEC, UIUC", "blurb": "How fast does railway track drift out of line between repairs? I line up repeated inspection-car runs, measure how noisy the sensors are, then forecast 1 to 12 months ahead.", "check": "Methods: aligning runs to each other, measuring sensor noise, gradient-boosted forecasts.", "href": "/projects/railtec", "code": "", "hasCode": false}, {"key": "binocular", "name": "Binocular", "tracks": ["robotics", "ai"], "trackText": "Vision · AI engineering", "when": "Fall 2026", "where": "CS 444, UIUC, with Kinjalk Parth and Yashwin Agrawal", "blurb": "Two frozen foundation models, SAM3 and DINOv3, working together to pick out one object in a cluttered or camouflaged scene.", "check": "Before comparing anything, our evaluator had to reproduce the published scores. It matched all 45.", "href": "/projects/binocular", "code": "", "hasCode": false}, {"key": "verdict", "name": "Word Before the Verdict", "tracks": ["nlp", "ai"], "trackText": "NLP · LLM evaluation", "when": "Fall 2026", "where": "CS 546, UIUC", "blurb": "LLM judges grade other models' answers. We checked whether they change their minds when only the answer order, source or date changes.", "check": "A bias only counted if it beat the noise from re-running the same prompt. Llama 3.1 8B and Mistral 7B were the worst offenders.", "href": "/projects/verdict", "code": "https://github.com/rohanj-02/word-before-verdict", "hasCode": true}, {"key": "expense", "name": "Expense extractor", "tracks": ["ai"], "trackText": "AI engineering", "when": "2026", "where": "Personal project", "blurb": "Reads bank statements and transaction emails and turns them into clean expense records.", "check": "I labelled a test set before writing any features. [PRECISION / RECALL]", "href": "/projects/expense", "code": "https://github.com/rohanj-02/expense-tracker-ai", "hasCode": true}, {"key": "ifind", "name": "iFind", "tracks": ["robotics"], "trackText": "Vision · mobile", "when": "[YEAR]", "where": "[CONTEXT]", "blurb": "An Android app that helps you find your way with on-device perception, image captions and AR tracking.", "check": "[ONE-LINE RESULT]", "href": "/projects/ifind", "code": "", "hasCode": false}];
+const defs = [
+{ id: 'all', label: 'Everything' },
+{ id: 'ai', label: 'AI engineering' },
+{ id: 'nlp', label: 'NLP' },
+{ id: 'robotics', label: 'Robotics & vision' }
+];
+const track = this.state.track;
+const chips = defs.map((d) => ({
+label: d.label,
+on: d.id === track,
+off: d.id !== track,
+pick: () => this.setState({ track: d.id })
+}));
+const shown = track === 'all' ? projects : projects.filter((p) => p.tracks.indexOf(track) !== -1);
+return {
+chips: chips,
+shown: shown,
+resumeHref: '/resume-rohan-jain' + (track === 'all' ? '' : '-' + track) + '.pdf',
+resumeLabel: track === 'all' ? 'Download résumé' : 'Download the ' + defs.find((d) => d.id === track).label + ' résumé',
+countLabel: track === 'all' ? 'All 5 projects' : shown.length + ' of 5 projects',
+roles: [{"dates": "Aug 2026 – May 2028", "org": "University of Illinois Urbana-Champaign", "title": "Master of Computer Science, focused on AI systems", "points": [{"t": "Fall 2026: CS 444 (deep learning for vision) and CS 546 (advanced NLP)."}, {"t": "Spring 2027: robot learning and autonomous vehicles."}]}, {"dates": "Fall 2026 – now", "org": "RailTEC, UIUC", "title": "[ROLE TITLE]", "points": [{"t": "Forecasting how fast railway track drifts out of line, 1 to 12 months ahead."}, {"t": "Aligning repeated inspection-car runs, measuring sensor noise, gradient-boosted models."}]}, {"dates": "[2023] – 2026", "org": "Goldman Sachs, Bengaluru", "title": "Software Engineer II, Secure-SDLC Engineering", "points": [{"t": "Promoted to Software Engineer II in January 2026."}, {"t": "Built a RAG prototype over internal engineering policies."}, {"t": "[ONE LINE ON THE SECURITY TOOLING YOU SHIPPED, WITH A NUMBER]"}]}, {"dates": "[DATES]", "org": "LCS2 lab, IIIT Delhi", "title": "Undergraduate researcher with Dr. Md. Shad Akhtar", "points": [{"t": "Co-author of EROS, published at LREC-COLING 2024."}]}, {"dates": "2019 – 2023", "org": "IIIT Delhi", "title": "B.Tech, CGPA 9.26", "points": [{"t": "[ONE LINE: A COURSE, TA ROLE OR CLUB YOU'RE PROUD OF]"}]}]
+};
+}
+}
+</script>
+</body>
+</html>

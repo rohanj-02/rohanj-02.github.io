@@ -16,14 +16,16 @@ class MyDocument extends Document {
 		return initialProps;
 	}
 
-	render(): JSX.Element {
+	render() {
 		return (
 			<Html lang="en">
 				<Head>
-					<link rel="preconnect" href="https://fonts.gstatic.com" />
-					<link
-						href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap"
-						rel="stylesheet"
+					{/* Marks that scripts run, before first paint, so the hero's entrance can play
+					    without ever hiding the page from visitors who have JavaScript off. */}
+					<script
+						dangerouslySetInnerHTML={{
+							__html: "document.documentElement.classList.add('js')",
+						}}
 					/>
 				</Head>
 				<body>
