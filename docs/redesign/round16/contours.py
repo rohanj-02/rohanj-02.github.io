@@ -1,8 +1,8 @@
 import json, re, math, sys, numpy as np
-SEED=int(sys.argv[1]) if len(sys.argv)>1 else 8  # the seed on the site
-SLOPE=0.45; WOB=0.16
+SEED=int(sys.argv[1]) if len(sys.argv)>1 else 2  # the seed on the site
+SLOPE=0.75; WOB=0.22; WARP=0.42
 RISES=[(1.9,-1.3,0.55,0.55),(-2.6,2.6,0.9,0.7)]
-# Seeds 3, 5, 8 and 11 were compared in round16/contour-seeds.png; 8 is on the site.
+# Seeds 2, 4, 6, 8, 12 and 15 are compared in round16/contour-seeds.png; 2 is on the site.
 # Regenerates TOPO_INNER for src/components/Home/art.ts from BLOB_PATH there.
 # Run from the repo root: python3 docs/redesign/round16/contours.py  (writes topo.json beside it)
 import pathlib
@@ -44,6 +44,15 @@ def noise(nw, fmin, fmax, decay=1.0):
         out+=np.sin(f*(GX*math.cos(th)+GY*math.sin(th))*2*math.pi+ph)/(1+decay*k)
     return out/np.abs(out).max()
 Dp=np.clip(D,0,None)
+# 0. Warp the plane so the rings grow lobes and dents instead of copying the blob.
+def bilinear(A,fx,fy):
+    fx=np.clip(fx,0,A.shape[1]-1.001); fy=np.clip(fy,0,A.shape[0]-1.001)
+    x0=fx.astype(int); y0=fy.astype(int); tx=fx-x0; ty=fy-y0
+    return (A[y0,x0]*(1-tx)*(1-ty)+A[y0,x0+1]*tx*(1-ty)+A[y0+1,x0]*(1-tx)*ty+A[y0+1,x0+1]*tx*ty)
+amp=WARP*(0.08+np.clip(D,0,None))**0.8
+wx=noise(4,0.12,0.35)*amp; wy=noise(4,0.12,0.35)*amp
+D=bilinear(D,(GX+wx-X0)/R,(GY+wy-Y0)/R)
+Dp=np.clip(D,0,None)
 # 1. Outer rings smooth out: blend towards a blurred (rounder) distance field as we go out.
 sm=gauss_blur(D,0.55/R)
 w=np.clip((Dp-0.25)/1.6,0,1)
@@ -58,10 +67,10 @@ for (px,py,lift,k) in RISES:
     d2=np.hypot(GX-px,(GY-py)*1.15)
     F=smin(F,d2*1.05+lift,k)
 # 4. A little wander that grows with distance, so no two rings are copies.
-F=F+WOB*Dp**0.9*noise(5,0.18,0.5)
-lr=np.random.default_rng(SEED+7); levels=[]; v=0.06
+F=F+WOB*(Dp+0.1)**0.9*noise(5,0.18,0.5)
+lr=np.random.default_rng(SEED+7); levels=[]; v=0.09
 while v<5.6:
-    levels.append(v); v+=(0.1+0.045*v)*lr.uniform(0.6,1.5)
+    levels.append(v); v+=(0.2+0.09*v)*lr.uniform(0.55,1.7)
 def march(F,lv):
     H,W=F.shape; segs=[]
     a=F[:-1,:-1]; b=F[:-1,1:]; c=F[1:,1:]; d=F[1:,:-1]
