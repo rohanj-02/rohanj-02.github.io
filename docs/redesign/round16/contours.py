@@ -1,4 +1,8 @@
-import json, re, math, numpy as np
+import json, re, math, sys, numpy as np
+SEED=int(sys.argv[1]) if len(sys.argv)>1 else 8  # the seed on the site
+SLOPE=0.45; WOB=0.16
+RISES=[(1.9,-1.3,0.55,0.55),(-2.6,2.6,0.9,0.7)]
+# Seeds 3, 5, 8 and 11 were compared in round16/contour-seeds.png; 8 is on the site.
 # Regenerates TOPO_INNER for src/components/Home/art.ts from BLOB_PATH there.
 # Run from the repo root: python3 docs/redesign/round16/contours.py  (writes topo.json beside it)
 import pathlib
@@ -25,13 +29,39 @@ inside=np.zeros(GX.shape,bool)
 for a,b in zip(A,B):
     c=((a[1]>GY)!=(b[1]>GY))&(GX<(b[0]-a[0])*(GY-a[1])/(b[1]-a[1]+1e-12)+a[0]); inside^=c
 D[inside]*=-1
-# topographic wobble that grows with distance
-rng=np.random.default_rng(4); noise=np.zeros_like(D)
-for k in range(6):
-    f=rng.uniform(.35,1.3); th=rng.uniform(0,math.pi); ph=rng.uniform(0,6.3)
-    noise+=np.sin(f*(GX*math.cos(th)+GY*math.sin(th))*2*math.pi/2.2+ph)/(k+1.5)
-F=D+0.11*np.clip(D,0,None)**0.85*noise
-levels=[0.07,0.17,0.29,0.43,0.59,0.77,0.97,1.19,1.43,1.69,1.97,2.27,2.59,2.93,3.29,3.67,4.07,4.49,4.93]
+# --- terrain ---------------------------------------------------------------
+def gauss_blur(A, sig):
+    r=int(3*sig)+1; k=np.exp(-0.5*(np.arange(-r,r+1)/sig)**2); k/=k.sum()
+    P=np.pad(A,r,mode='edge')
+    P=np.apply_along_axis(lambda v:np.convolve(v,k,'valid'),1,P)
+    P=np.apply_along_axis(lambda v:np.convolve(v,k,'valid'),0,P)
+    return P
+rng=np.random.default_rng(SEED)
+def noise(nw, fmin, fmax, decay=1.0):
+    out=np.zeros_like(GX)
+    for k in range(nw):
+        f=rng.uniform(fmin,fmax); th=rng.uniform(0,math.pi); ph=rng.uniform(0,6.3)
+        out+=np.sin(f*(GX*math.cos(th)+GY*math.sin(th))*2*math.pi+ph)/(1+decay*k)
+    return out/np.abs(out).max()
+Dp=np.clip(D,0,None)
+# 1. Outer rings smooth out: blend towards a blurred (rounder) distance field as we go out.
+sm=gauss_blur(D,0.55/R)
+w=np.clip((Dp-0.25)/1.6,0,1)
+F=D*(1-w)+sm*w
+# 2. Slope varies around the summit: steep (rings bunch up) on some sides, gentle on others.
+slope=np.exp(SLOPE*noise(4,0.08,0.22))
+F=F*slope
+# 3. A second, lower rise nearby, merged with a smooth minimum, so the rings bend around it.
+def smin(a,b,k):
+    h=np.clip(0.5+0.5*(b-a)/k,0,1); return b*(1-h)+a*h-k*h*(1-h)
+for (px,py,lift,k) in RISES:
+    d2=np.hypot(GX-px,(GY-py)*1.15)
+    F=smin(F,d2*1.05+lift,k)
+# 4. A little wander that grows with distance, so no two rings are copies.
+F=F+WOB*Dp**0.9*noise(5,0.18,0.5)
+lr=np.random.default_rng(SEED+7); levels=[]; v=0.06
+while v<5.6:
+    levels.append(v); v+=(0.1+0.045*v)*lr.uniform(0.6,1.5)
 def march(F,lv):
     H,W=F.shape; segs=[]
     a=F[:-1,:-1]; b=F[:-1,1:]; c=F[1:,1:]; d=F[1:,:-1]
