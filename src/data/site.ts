@@ -19,6 +19,15 @@ export const profile = {
 		'Looking for Summer 2027 AI/ML and software engineering internships.',
 };
 
+// The "work in progress" note shown once, bottom-left, on every page until dismissed.
+// Bump `id` to show it again to people who already closed it.
+export const wipNote = {
+	id: 'wip-2026-12',
+	title: 'Work in progress',
+	body: 'This site is under construction, and so am I. Improvements are underway on both.',
+	dismiss: 'Got it',
+};
+
 export type SocialLink = {
 	name: string;
 	href: string;
