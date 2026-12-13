@@ -33,6 +33,10 @@ type Spot = {
 	tag: string;
 	/** Optional vertical nudge in px (positive moves the worker down). */
 	dy?: number;
+	/** Overrides for phones (600px and under), where the layout stacks. */
+	narrow?: { x?: number; dy?: number };
+	/** Only place him if this element inside the target is visible. */
+	need?: string;
 };
 
 const OOPS = [
@@ -46,17 +50,28 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/$/,
 		sel: '.hero .pframe',
+		need: 'img',
 		at: 'top',
 		x: 0.44,
 		dy: 8,
 		tag: 'Work in progress',
 	},
 	{
+		// Phones: the round photo beside the name stands in for the portrait.
+		page: /^\/$/,
+		sel: '.hero img.av',
+		at: 'top',
+		x: 0.5,
+		dy: 6,
+		tag: 'Work in progress',
+	},
+	{
 		page: /^\/$/,
 		sel: '#work ol.ledger',
 		at: 'top',
-		x: 0.97,
+		x: 0.36,
 		dy: 10,
+		narrow: { x: 0.95, dy: 30 },
 		tag: 'Working on it',
 	},
 	{
@@ -156,9 +171,11 @@ const SPOTS: Spot[] = [
 ];
 
 const MAX_CREW = 5; // per page, TODO placeholders included: more than this and the page drags
+const PX_PER_WORKER = 1000; // one worker per this much page height, so short pages get fewer
+const MIN_GAP = 520; // px between workers vertically, so you rarely see more than two at once
 const MAX_OOPS = 2;
 const FIG = 64; // worker box, px
-const NEAR = 46; // pointer distance from his middle that scares him off: practically touching
+const NEAR = 69; // pointer distance from his middle that scares him off: close, not across the room
 const CLEAR = 200; // how far the pointer must be before he comes back
 const SPOOK_MS = 620; // the double take before he runs
 
@@ -192,6 +209,11 @@ function place(path: string, root: HTMLElement): Placed[] {
 	const add = (key: string, el: HTMLElement, s: Omit<Spot, 'page' | 'sel'>) => {
 		if (!el.offsetParent || !el.offsetWidth) return; // hidden (filtered out, display: none)
 		if (getComputedStyle(el).visibility === 'hidden') return;
+		if (s.need) {
+			const n = el.querySelector(s.need);
+			if (!n || getComputedStyle(n).visibility === 'hidden') return;
+		}
+		if (window.innerWidth <= 600 && s.narrow) s = { ...s, ...s.narrow };
 		const b = pageBox(el);
 		let left = b.x;
 		let width = b.w;
@@ -237,7 +259,19 @@ function place(path: string, root: HTMLElement): Placed[] {
 		const el = all[n < 0 ? all.length + n : n];
 		if (el) add(`s${i}`, el, s);
 	});
-	return [...out.slice(0, MAX_CREW - oops.length), ...oops];
+	// How many this page gets depends on its length, then they're picked in order (the first
+	// spot, any TODOs, the rest), skipping any too close to one already picked.
+	const cap = Math.max(
+		2,
+		Math.min(MAX_CREW, Math.floor(base.h / PX_PER_WORKER))
+	);
+	const picked: Placed[] = [];
+	for (const w of [...out.slice(0, 1), ...oops, ...out.slice(1)]) {
+		if (picked.length >= cap) break;
+		if (picked.some(q => Math.abs(q.y - w.y) < MIN_GAP)) continue;
+		picked.push(w);
+	}
+	return picked;
 }
 
 type Mode = 'work' | 'spook' | 'flee' | 'away' | 'back';
