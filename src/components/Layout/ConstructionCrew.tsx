@@ -13,6 +13,9 @@ import {
  * in the page content, and are anchored to elements found by selector (SPOTS below), so the
  * content stays as it is. Any "TODO" placeholder on a preview build gets a worker too.
  *
+ * Between bouts of hammering most of them get up, wander a few steps along their edge and start
+ * again there, sometimes facing the other way (the one on the portrait stays put).
+ *
  * Get the pointer right up to a worker and he startles (a jump, his hat pops, "!?"), looks at
  * you, then runs off the nearest edge of the screen. Move away and he walks back and gets on
  * with it. On touch, a tap near him does the same, and
@@ -41,6 +44,8 @@ type Spot = {
 	pose?: Pose;
 	/** Which way he faces while he works. */
 	dir?: Dir;
+	/** Stays on his spot instead of wandering along the edge between bouts of hammering. */
+	stay?: boolean;
 };
 type Pose = 'kneel' | 'sit' | 'stand';
 type Dir = 'left' | 'right';
@@ -56,6 +61,7 @@ const SPOTS: Spot[] = [
 	{
 		page: /^\/$/,
 		sel: '.hero .pframe',
+		stay: true,
 		pose: 'sit',
 		dir: 'right',
 		need: 'img',
@@ -68,6 +74,7 @@ const SPOTS: Spot[] = [
 		// Phones: the round photo beside the name stands in for the portrait.
 		page: /^\/$/,
 		sel: '.hero img.av',
+		stay: true,
 		pose: 'sit',
 		dir: 'right',
 		at: 'top',
@@ -94,7 +101,7 @@ const SPOTS: Spot[] = [
 		nth: 1,
 		at: 'top',
 		x: 0.82,
-		narrow: { dy: 34 }, // phones: down on the diagram, clear of the sentence above it
+		dy: 34, // down on the diagram, clear of the sentence above it
 		tag: 'Improvements are coming',
 	},
 	{
@@ -214,6 +221,8 @@ const FIG = 64; // worker box, px
 const NEAR = 69; // pointer distance from his middle that scares him off: close, not across the room
 const CLEAR = 200; // how far the pointer must be before he comes back
 const SPOOK_MS = 620; // the double take before he runs
+const WANDER = 110; // how far either side of his spot he may wander, px
+const STROLL = 70; // walking speed between jobs, px per second
 
 type Placed = {
 	key: string;
@@ -227,6 +236,10 @@ type Placed = {
 	 * stands and nails it up. */
 	tagSide: Dir;
 	delay: number;
+	stay: boolean;
+	/** How far left (negative) and right he can wander and still be on his edge. */
+	lo: number;
+	hi: number;
 };
 
 /** An element's box in document coordinates, from layout offsets: transforms (the rise-in
@@ -296,7 +309,27 @@ function place(path: string, root: HTMLElement): Placed[] {
 			dir,
 			tagSide,
 			delay: -((key.length * 173 + x) % 1100),
+			stay: !!s.stay,
+			lo: Math.min(
+				0,
+				Math.max(
+					-WANDER,
+					Math.max(left - base.x + FIG / 2 + 6, 8 + FIG / 2) - x
+				)
+			),
+			hi: Math.max(
+				0,
+				Math.min(
+					WANDER,
+					Math.min(left + width - base.x - FIG / 2 - 6, base.w - 8 - FIG / 2) -
+						x
+				)
+			),
 		});
+		// His sign stays at his spot, so he wanders off the other way.
+		const me = out[out.length - 1];
+		if (tagSide === 'left') me.lo = Math.max(me.lo, -18);
+		else me.hi = Math.min(me.hi, 18);
 	};
 	const oops: Placed[] = [];
 	Array.from(root.querySelectorAll<HTMLElement>('[data-placeholder]'))
@@ -328,10 +361,14 @@ function place(path: string, root: HTMLElement): Placed[] {
 	return picked;
 }
 
-type Mode = 'work' | 'spook' | 'flee' | 'away' | 'back';
+type Mode = 'work' | 'spook' | 'flee' | 'away' | 'back' | 'stroll';
 type Run = {
 	mode: Mode;
 	timer: number;
+	/** The spot he's working at now, as an offset from his home spot. */
+	spot: number;
+	/** When he next downs tools and wanders, ms on the performance clock. */
+	next: number;
 	// Where he is along his run, so nothing has to measure the page mid-move.
 	from: number;
 	to: number;
@@ -402,13 +439,24 @@ export default function ConstructionCrew() {
 		const home = new Map(
 			crew.map(w => [w.key, { x: base.x + w.x, y: base.y + w.y - FIG / 2 }])
 		);
+		const info = new Map(crew.map(w => [w.key, w]));
+		const pause = () => 3300 + Math.random() * 4400; // three to seven knocks
 		const state = new Map<string, Run>();
 		const get = (k: string) => {
 			let s = state.get(k);
 			if (!s)
 				state.set(
 					k,
-					(s = { mode: 'work', timer: 0, from: 0, to: 0, t0: 0, ms: 0 })
+					(s = {
+						mode: 'work',
+						timer: 0,
+						spot: 0,
+						next: performance.now() + 1500 + Math.random() * 5000,
+						from: 0,
+						to: 0,
+						t0: 0,
+						ms: 0,
+					})
 				);
 			return s;
 		};
@@ -432,8 +480,11 @@ export default function ConstructionCrew() {
 			const s = get(k);
 			const from = offset(s);
 			const dist = Math.abs(dx - from);
-			const speed = mode === 'flee' ? 380 : 200; // px per second
-			const ms = Math.max(mode === 'flee' ? 900 : 1000, (dist / speed) * 1000);
+			const speed = mode === 'flee' ? 380 : mode === 'stroll' ? STROLL : 200; // px/s
+			const ms = Math.max(
+				mode === 'flee' ? 900 : mode === 'stroll' ? 600 : 1000,
+				(dist / speed) * 1000
+			);
 			Object.assign(s, { mode, from, to: dx, t0: performance.now(), ms });
 			el.dataset.move = mode === 'flee' ? 'run' : 'walk';
 			el.dataset.face = dx < from ? 'left' : 'right';
@@ -450,12 +501,45 @@ export default function ConstructionCrew() {
 					// without waiting for it to move again.
 					s.timer = window.setTimeout(() => check(false), 700);
 				} else {
-					s.mode = 'work';
-					delete el.dataset.move;
-					delete el.dataset.face;
+					settle(k, el, mode === 'stroll');
 				}
 			}, ms);
 		};
+
+		// Back at work, at his current spot. After a stroll he may turn round. His sign stays
+		// where it was put, at his first spot.
+		const settle = (k: string, el: HTMLDivElement, turn: boolean) => {
+			const s = get(k);
+			const w = info.get(k);
+			s.mode = 'work';
+			s.next = performance.now() + pause();
+			delete el.dataset.move;
+			delete el.dataset.face;
+			if (!w || !turn) return;
+			el.dataset.wdir = Math.random() < 0.5 ? 'left' : 'right';
+		};
+
+		// Between bouts of hammering, he gets up, walks a few steps along his edge, and starts
+		// again there. One timer for the whole crew; only workers in view wander.
+		const wander = window.setInterval(() => {
+			const now = performance.now();
+			movers.current.forEach((el, k) => {
+				const w = info.get(k);
+				const s = get(k);
+				if (!w || w.stay || s.mode !== 'work' || now < s.next) return;
+				if (el.parentElement?.dataset.off !== undefined) return;
+				for (let i = 0; i < 6; i++) {
+					const to = w.lo + Math.random() * (w.hi - w.lo);
+					const d = Math.abs(to - s.spot);
+					if (d >= 28 && d <= 90) {
+						s.spot = to;
+						go(k, el, 'stroll', to);
+						return;
+					}
+				}
+				s.next = now + pause();
+			});
+		}, 500);
 
 		// Startled: he jumps, his hat pops, "!?", he looks at you, then he legs it.
 		const spook = (k: string, el: HTMLDivElement) => {
@@ -463,7 +547,8 @@ export default function ConstructionCrew() {
 			const h = home.get(k)!;
 			// Away from the pointer: come at him from his left and he runs right, from his right and
 			// he runs left. Dead centre, he goes the way the pointer was heading.
-			const right = Math.abs(px - h.x) > 10 ? px < h.x : lastDx >= 0;
+			const at = h.x + offset(s); // where he is now
+			const right = Math.abs(px - at) > 10 ? px < at : lastDx >= 0;
 			s.mode = 'spook';
 			s.from = s.to = offset(s);
 			s.ms = 0;
@@ -487,10 +572,14 @@ export default function ConstructionCrew() {
 				if (!h) return;
 				const s = get(k);
 				const d = Math.hypot(px - (h.x + offset(s)), py - h.y);
-				if (moved && (s.mode === 'work' || s.mode === 'back') && d < NEAR)
-					spook(k, el);
-				else if (s.mode === 'away' && Math.hypot(px - h.x, py - h.y) > CLEAR)
-					go(k, el, 'back', 0);
+				const busy =
+					s.mode === 'work' || s.mode === 'back' || s.mode === 'stroll';
+				if (moved && busy && d < NEAR) spook(k, el);
+				else if (
+					s.mode === 'away' &&
+					Math.hypot(px - (h.x + s.spot), py - h.y) > CLEAR
+				)
+					go(k, el, 'back', s.spot);
 			});
 		};
 
@@ -525,11 +614,12 @@ export default function ConstructionCrew() {
 			sync();
 			movers.current.forEach((el, k) => {
 				const h = home.get(k);
-				if (!h || get(k).mode !== 'work') return;
-				if (Math.hypot(px - h.x, py - h.y) < NEAR) {
+				if (!h || (get(k).mode !== 'work' && get(k).mode !== 'stroll')) return;
+				const s = get(k);
+				if (Math.hypot(px - (h.x + offset(s)), py - h.y) < NEAR) {
 					spook(k, el);
 					window.setTimeout(() => {
-						if (get(k).mode === 'away') go(k, el, 'back', 0);
+						if (s.mode === 'away') go(k, el, 'back', s.spot);
 					}, SPOOK_MS + 2600);
 				}
 			});
@@ -542,6 +632,7 @@ export default function ConstructionCrew() {
 		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => {
 			cancelAnimationFrame(raf);
+			window.clearInterval(wander);
 			window.removeEventListener('pointermove', onMove);
 			document.removeEventListener('pointerleave', onLeave);
 			window.removeEventListener('pointerdown', onDown);
@@ -573,6 +664,7 @@ export default function ConstructionCrew() {
 						['--cw-d' as string]: `${w.delay}ms`,
 					}}
 				>
+					<span className="cw-tag">{w.tag}</span>
 					<div
 						className="cw-move"
 						ref={el => {
@@ -580,7 +672,6 @@ export default function ConstructionCrew() {
 							else movers.current.delete(w.key);
 						}}
 					>
-						<span className="cw-tag">{w.tag}</span>
 						<span className="cw-alarm">!?</span>
 						<Figure pose={w.pose} />
 					</div>

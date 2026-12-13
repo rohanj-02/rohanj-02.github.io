@@ -137,6 +137,13 @@ nav.top .r a[aria-current] {
 .cw-move[data-face='left'] .cw-fig {
 	transform: scaleX(-1);
 }
+/* After wandering he may face the other way, and his sign moves round with him. */
+.cw .cw-move[data-wdir='left']:not([data-move]) .cw-fig {
+	transform: scaleX(-1);
+}
+.cw .cw-move[data-wdir='right']:not([data-move]) .cw-fig {
+	transform: none;
+}
 /* Working pose by default; the upright figure once he's startled, running or walking back. */
 .cw-fig .w-run,
 .cw-move[data-move] .w-pose {
@@ -194,7 +201,6 @@ nav.top .r a[aria-current] {
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	white-space: nowrap;
-	transition: opacity 160ms ease;
 }
 .cw[data-dark] .cw-tag {
 	background: color-mix(in oklab, var(--ground) 88%, transparent);
@@ -211,9 +217,6 @@ nav.top .r a[aria-current] {
 .cw[data-pose='stand'][data-tag='right'] .cw-tag {
 	right: auto;
 	left: 47px;
-}
-.cw-move[data-move] .cw-tag {
-	opacity: 0;
 }
 /* The "!?" over his head when he's startled. */
 .cw-alarm {
