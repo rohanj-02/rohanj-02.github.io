@@ -7,6 +7,7 @@ import { profile, SITE_URL } from '@/data/site';
 import SiteBar from './SiteBar';
 import Footer from './Footer';
 import Cursor from './Cursor';
+import ConstructionCrew from './ConstructionCrew';
 
 // Self-hosted at build time by next/font. Roles are set out in DESIGN.md.
 const besley = Besley({
@@ -46,6 +47,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 			<SiteBar />
 			<div id="content">{children}</div>
 			<Footer />
+			<ConstructionCrew />
 			<Cursor />
 			<Analytics />
 			<SpeedInsights />

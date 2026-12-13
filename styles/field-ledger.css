@@ -87,6 +87,96 @@ nav.top .r a[aria-current] {
 	border-bottom-color: var(--metal);
 }
 
+/* Construction crew (ConstructionCrew.tsx): one overlay layer over the whole site. */
+.site {
+	position: relative;
+}
+.crew {
+	position: absolute;
+	inset: 0;
+	z-index: 45;
+	overflow: hidden;
+	pointer-events: none;
+}
+.cw {
+	position: absolute;
+	width: 46px;
+	height: 46px;
+	color: var(--ink);
+}
+.cw[data-dark] {
+	color: var(--on);
+}
+.cw-move {
+	position: relative;
+	width: 46px;
+	height: 46px;
+}
+.cw-fig {
+	display: block;
+	width: 46px;
+	height: 46px;
+	overflow: visible;
+}
+.cw[data-face] .cw-fig,
+.cw-move[data-face='left'] .cw-fig {
+	transform: scaleX(-1);
+}
+.cw .w-leg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 3.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.cw .w-hat {
+	fill: var(--metal);
+}
+.cw .w-brim {
+	stroke: var(--metal);
+}
+.cw .w-handle {
+	stroke: #b07a4a;
+}
+.cw .w-head {
+	stroke: #8a93a3;
+}
+.cw .w-spark {
+	stroke: var(--metal-text, var(--metal));
+	opacity: 0;
+}
+.cw-tag {
+	position: absolute;
+	bottom: 26px;
+	right: 40px;
+	padding: 5px 7px 4px;
+	border: 1px solid currentColor;
+	border-radius: 3px;
+	background: color-mix(in oklab, var(--paper) 88%, transparent);
+	font: 600 10px/1 var(--sans);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transition: opacity 160ms ease;
+}
+.cw[data-dark] .cw-tag {
+	background: color-mix(in oklab, var(--ground) 88%, transparent);
+}
+.cw[data-tag='right'] .cw-tag {
+	right: auto;
+	left: 40px;
+}
+.cw-move[data-move] .cw-tag {
+	opacity: 0;
+}
+@media (max-width: 600px) {
+	.cw-tag {
+		max-width: 46vw;
+		white-space: normal;
+		line-height: 1.25;
+	}
+}
+
 .site-footer {
 	background: var(--g2);
 	color: var(--on2);
