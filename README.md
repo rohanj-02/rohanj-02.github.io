@@ -14,7 +14,7 @@ git tag v1.2.3
 git push origin v1.2.3
 ```
 
-The `Release` workflow (`.github/workflows/release.yml`) builds that exact commit with the Vercel CLI and deploys it to production. The tag, commit and deployment URL appear in the run summary.
+The `Release` workflow (`.github/workflows/release.yml`) builds that exact commit with the Vercel CLI and deploys it to production. It refuses to deploy a tag whose commit is not on `master`. The tag, commit and deployment URL appear in the run summary.
 
 To roll back, re-run the workflow run of an older tag in the Actions tab, or promote an older deployment in the Vercel dashboard.
 

@@ -4,8 +4,10 @@ name: Release
 # Pushes and merges to master only get Vercel previews; nothing goes live
 # until a tag like v1.0.0 is pushed.
 #
-# Flow: tag push -> check out that exact commit -> vercel pull / build / deploy
-# --prod -> tag, commit and production URL written to the run summary.
+# Flow: tag push -> check out that exact commit -> refuse unless it is on
+# master -> vercel pull / build / deploy --prod -> tag, commit and production
+# URL written to the run summary. Secrets are set only on the steps that need
+# them, never on `npm ci`, so dependency install scripts cannot read them.
 #
 # Rolling back: re-run the workflow run of an older tag (it deploys that tag's
 # commit again), or promote an older deployment in the Vercel dashboard.
@@ -33,11 +35,6 @@ concurrency:
   group: production-release
   cancel-in-progress: false
 
-env:
-  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -48,6 +45,10 @@ jobs:
     # environment: production
     steps:
       - name: Check Vercel secrets
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           missing=""
           for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
@@ -61,8 +62,15 @@ jobs:
       # The tag's own commit, so exactly what was tagged gets deployed.
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Check the tag is on master
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/master || {
+            echo "::error::Tag $GITHUB_REF_NAME points at a commit that is not on master; refusing to deploy."
+            exit 1
+          }
 
       - uses: actions/setup-node@v4
         with:
@@ -75,13 +83,25 @@ jobs:
         run: npm install --global vercel@69
 
       - name: Pull production settings
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
 
       - name: Build
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: vercel build --prod --token="$VERCEL_TOKEN"
 
       - name: Deploy
         id: deploy
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
           echo "url=$url" >> "$GITHUB_OUTPUT"
