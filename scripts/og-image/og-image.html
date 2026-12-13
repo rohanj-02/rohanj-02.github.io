@@ -1,0 +1,146 @@
+<!doctype html>
+<!--
+	The link-preview image (public/images/og-image.png), 1200 x 630.
+	This is a template: scripts/og-image/render.mjs fills in the double-brace tokens from the
+	site's own source (the blob, contours, copy and fonts) and screenshots it with headless Chrome.
+	Run: npx next build && node scripts/og-image/render.mjs
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Share image</title>
+		<style>
+			/* The site's fonts, copied from the @font-face rules next/font wrote into .next/ */
+			{{FONT_FACES}}
+
+			/* The midnight theme (styles/globals.css). */
+			:root {
+				--ground: #1a2331;
+				--g2: #222d3f;
+				--metal: #d23047;
+				--on: #fcfbfb;
+				--on2: #b9c1ce;
+				--topo: #56688a;
+				--serif: Besley, Georgia, serif;
+				--sans: 'Libre Franklin', system-ui, sans-serif;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				margin: 0;
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+			}
+			body {
+				position: relative;
+				isolation: isolate;
+				background: linear-gradient(180deg, var(--ground) 0%, var(--g2) 100%);
+				color: var(--on);
+				font-family: var(--sans);
+				-webkit-font-smoothing: antialiased;
+			}
+
+			/* The portrait's frame, 4:5. The contour rings hang off it, as in the hero. */
+			.pframe {
+				position: absolute;
+				left: 708px;
+				top: 55px;
+				width: 416px;
+				height: 520px;
+			}
+			/* Same geometry as .fl .hero .topo in styles/field-ledger.css: the contour SVG is
+			   8 x 5.25 portrait widths with the blob's box 5.5 widths in and 2 widths down. */
+			.topo {
+				position: absolute;
+				left: -550%;
+				top: -160%;
+				width: 800%;
+				height: 420%;
+				z-index: -1;
+				color: var(--topo);
+				-webkit-mask-image: radial-gradient(
+					circle at 75% 50%,
+					#000 14%,
+					transparent 54%
+				);
+				mask-image: radial-gradient(circle at 75% 50%, #000 14%, transparent 54%);
+			}
+			.topo path {
+				vector-effect: non-scaling-stroke;
+			}
+			.portrait {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				clip-path: url(#blob);
+			}
+
+			.copy {
+				position: absolute;
+				left: 88px;
+				top: 176px;
+			}
+			.hello {
+				margin: 0;
+				font: 400 100px/1.06 var(--serif);
+				letter-spacing: -0.01em;
+			}
+			.hello span {
+				display: block;
+				color: var(--metal);
+			}
+			.cred {
+				margin: 26px 0 0;
+				font: 500 30px/1.3 var(--sans);
+				color: var(--on2);
+			}
+			.site {
+				position: absolute;
+				left: 88px;
+				top: 64px;
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				margin: 0;
+				font: 600 28px/1 var(--sans);
+				color: var(--on);
+			}
+			.site img {
+				width: 44px;
+				height: 44px;
+			}
+		</style>
+	</head>
+	<body>
+		<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+			<clipPath id="blob" clipPathUnits="objectBoundingBox">
+				<path d="{{BLOB_PATH}}" />
+			</clipPath>
+		</svg>
+
+		<div class="pframe">
+			<svg class="topo" viewBox="{{TOPO_VIEWBOX}}" aria-hidden="true">
+				{{TOPO_INNER}}
+			</svg>
+			<img class="portrait" src="{{PORTRAIT}}" alt="" />
+		</div>
+		<script>
+			// The lines are drawn heavier than on the site (same opacity, same relative weights)
+			// so they survive being shown at thumbnail size.
+			for (const el of document.querySelectorAll('.topo [stroke-width]')) {
+				el.setAttribute('stroke-width', el.getAttribute('stroke-width') * 1.75);
+			}
+		</script>
+
+		<div class="copy">
+			<h1 class="hello">{{GREETING}} <span>{{NAME}}!</span></h1>
+			<p class="cred">{{CREDENTIAL}}</p>
+		</div>
+
+		<p class="site"><img src="{{LOGO}}" alt="" />{{DOMAIN}}</p>
+	</body>
+</html>
