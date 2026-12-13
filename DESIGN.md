@@ -221,7 +221,7 @@ Flat. Depth comes from tonal layers: Paddock Green for the bar, a vertical gradi
 
 Mostly square. The primary button has a 4px radius; filter tabs are folder tabs with 6px top corners and a 3px bottom edge; everything else (rows, sections, bands) is square-cornered with 1px rules. Section heads sit on a 3px double rule in Tarnished Brass.
 
-The one organic shape is the portrait: a soft, lopsided blob traced from Rohan's own reference (SVG `clipPath` in object-bounding-box units, `BLOB_PATH` in `art.ts`) on a 9:10 frame, with the photo cropped so the head sits in the blob's widest part. No rings. Phones show a round avatar instead. The background contours are generated contour lines at 0.2 opacity, masked to fade out behind the text.
+The one organic shape is the portrait: a soft, lopsided blob from Rohan's own SVG (`clipPath` in object-bounding-box units, `BLOB_PATH` in `art.ts`) on a 4:5 frame, with the photo cropped so the face sits just above the blob's centre. A backup shape, `BLOB_PATH_SHAPE1`, is kept in the same file with its crop in `docs/redesign/round16/`. No rings. Phones show a round avatar instead. The background contours are generated contour lines at 0.2 opacity, masked to fade out behind the text.
 
 ## Components
 
