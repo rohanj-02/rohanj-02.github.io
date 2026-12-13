@@ -72,7 +72,7 @@ function buildPersonNode(): Record<string, unknown> {
 		'@id': PERSON_ID,
 		name: profile.name,
 		url: SITE_URL,
-		image: absoluteUrl('/images/rohan-portrait-crop.jpg'),
+		image: absoluteUrl('/images/rohan-portrait-v2.jpg'),
 		jobTitle: 'Master of Computer Science Student & Software Engineer',
 		description: profile.description,
 		email: `mailto:${profile.email}`,
