@@ -43,12 +43,15 @@ jobs:
       issues: write
       id-token: write
     steps:
-      # Check out the PR's own branch. Comment events otherwise get master,
-      # which lacks PRODUCT.md and DESIGN.md (they live on portfolio-redesign).
+      # Check out trusted code only: the default branch for comment events,
+      # GitHub's default ref for pull_request events. Never the PR's head:
+      # comment-triggered runs have this repo's secrets, so checking out PR
+      # code here would let a PR run its own files with them. Claude reads
+      # the PR's changes through `gh pr diff` instead.
       - uses: actions/checkout@v4
         with:
-          ref: refs/pull/${{ github.event.pull_request.number || github.event.issue.number }}/head
           fetch-depth: 1
+          persist-credentials: false
 
       - uses: anthropics/claude-code-action@v1
         with:
@@ -62,8 +65,10 @@ jobs:
 
             You review pull requests on Rohan Jain's portfolio site. Most are
             opened by the google-labs-stitch[bot] coding agent and target the
-            portfolio-redesign branch. The working directory is the PR's branch:
-            read PRODUCT.md and DESIGN.md there before judging design or copy.
+            portfolio-redesign branch. The working directory is trusted code
+            from the default branch, not the PR: read PRODUCT.md and DESIGN.md
+            there before judging design or copy, and read the PR's changes with
+            gh pr diff and gh pr view.
 
             If EVENT is pull_request: review the PR diff (gh pr diff). Check
             correctness, accessibility, performance, security, and that copy
