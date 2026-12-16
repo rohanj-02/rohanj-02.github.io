@@ -533,15 +533,17 @@ nav.top .r a[aria-current]:hover {
 }
 
 /* ---------- Construction crew ---------- */
-/* Only transform and opacity on whole boxes, so all of this runs on the compositor. */
-.cw-fig :is(.w-pose, .w-ua, .w-fa, .w-spark, .w-run, .w-leg, .w-arm, .w-hat) {
-	will-change: transform;
-}
 /* Off screen: stop. */
 .cw[data-off] * {
 	animation-play-state: paused !important;
 }
 @media (prefers-reduced-motion: no-preference) {
+	/* Only transform and opacity on whole boxes, so all of this runs on the compositor. */
+	.cw:not([data-off])
+		.cw-fig
+		:is(.w-pose, .w-ua, .w-fa, .w-spark, .w-run, .w-leg, .w-arm, .w-hat) {
+		will-change: transform;
+	}
 	/* Hammering from the elbow: the upper arm lifts a little, the forearm does the work. */
 	.cw .w-ua {
 		animation: uc-ua 1.1s infinite;
