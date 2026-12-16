@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import {
 	AdjacentProject,
@@ -113,6 +113,82 @@ export default function Project({
 			? activeState.id
 			: defaultActiveId;
 
+	const tocRef = useRef<HTMLElement>(null);
+	const scrollLockRef = useRef<{
+		active: boolean;
+		idleTimer: number | null;
+		maxTimer: number | null;
+		controller: AbortController | null;
+	}>({
+		active: false,
+		idleTimer: null,
+		maxTimer: null,
+		controller: null,
+	});
+
+	const unlockScrollSpy = useCallback(() => {
+		scrollLockRef.current.active = false;
+		if (scrollLockRef.current.idleTimer !== null) {
+			window.clearTimeout(scrollLockRef.current.idleTimer);
+			scrollLockRef.current.idleTimer = null;
+		}
+		if (scrollLockRef.current.maxTimer !== null) {
+			window.clearTimeout(scrollLockRef.current.maxTimer);
+			scrollLockRef.current.maxTimer = null;
+		}
+		scrollLockRef.current.controller?.abort();
+		scrollLockRef.current.controller = null;
+	}, []);
+
+	const handleTocClick = useCallback(
+		(id: string) => {
+			setActiveState(prev =>
+				prev.id === id && prev.slug === data.slug
+					? prev
+					: { slug: data.slug, id }
+			);
+			if (typeof window === 'undefined') return;
+			unlockScrollSpy();
+			const controller = new AbortController();
+			scrollLockRef.current.active = true;
+			scrollLockRef.current.controller = controller;
+			const { signal } = controller;
+			const scheduleIdleUnlock = (delay: number) => {
+				if (scrollLockRef.current.idleTimer !== null) {
+					window.clearTimeout(scrollLockRef.current.idleTimer);
+				}
+				scrollLockRef.current.idleTimer = window.setTimeout(
+					unlockScrollSpy,
+					delay
+				);
+			};
+			window.addEventListener(
+				'scroll',
+				() => {
+					scheduleIdleUnlock(150);
+				},
+				{ passive: true, signal }
+			);
+			window.addEventListener('scrollend', unlockScrollSpy, {
+				once: true,
+				signal,
+			});
+			window.addEventListener('wheel', unlockScrollSpy, {
+				once: true,
+				passive: true,
+				signal,
+			});
+			window.addEventListener('touchstart', unlockScrollSpy, {
+				once: true,
+				passive: true,
+				signal,
+			});
+			scheduleIdleUnlock(200);
+			scrollLockRef.current.maxTimer = window.setTimeout(unlockScrollSpy, 2500);
+		},
+		[data.slug, unlockScrollSpy]
+	);
+
 	useEffect(() => {
 		if (!('IntersectionObserver' in window) || !spiedKey) return;
 		const ids = spiedKey.split(',');
@@ -129,39 +205,89 @@ export default function Project({
 			window.innerHeight + window.scrollY >=
 				document.documentElement.scrollHeight - 20;
 
-		const io = new IntersectionObserver(
-			entries => {
-				if (isNearBottom() && lastId) {
-					updateActive(lastId);
-					return;
-				}
-				const topVisible = entries
-					.filter(entry => entry.isIntersecting)
-					.sort(
-						(a, b) => a.boundingClientRect.top - b.boundingClientRect.top
-					)[0];
-				if (topVisible) {
-					updateActive(topVisible.target.id);
-				}
-			},
-			{ rootMargin: '-25% 0px -60% 0px' }
-		);
-		ids.forEach(id => {
-			const el = document.getElementById(id);
-			if (el) io.observe(el);
-		});
+		const mobileQuery = window.matchMedia('(max-width: 860px)');
+		let io: IntersectionObserver | null = null;
+
+		const observeSections = () => {
+			io?.disconnect();
+			const els = ids
+				.map(id => document.getElementById(id))
+				.filter((el): el is HTMLElement => el !== null);
+			const computedMargin = els[0]
+				? parseFloat(window.getComputedStyle(els[0]).scrollMarginTop)
+				: NaN;
+			const topMargin =
+				Number.isFinite(computedMargin) && computedMargin > 0
+					? Math.round(computedMargin)
+					: mobileQuery.matches
+						? 140
+						: 156;
+			const rootMargin = `-${topMargin}px 0px -55% 0px`;
+			io = new IntersectionObserver(
+				entries => {
+					if (scrollLockRef.current.active) return;
+					if (isNearBottom() && lastId) {
+						updateActive(lastId);
+						return;
+					}
+					const topVisible = entries
+						.filter(entry => entry.isIntersecting)
+						.sort(
+							(a, b) => a.boundingClientRect.top - b.boundingClientRect.top
+						)[0];
+					if (topVisible) {
+						updateActive(topVisible.target.id);
+					}
+				},
+				{ rootMargin }
+			);
+			els.forEach(el => io?.observe(el));
+		};
+
+		observeSections();
+		mobileQuery.addEventListener('change', observeSections);
 
 		const onScroll = () => {
+			if (scrollLockRef.current.active) return;
 			if (isNearBottom() && lastId) {
 				updateActive(lastId);
 			}
 		};
 		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => {
-			io.disconnect();
+			io?.disconnect();
+			mobileQuery.removeEventListener('change', observeSections);
 			window.removeEventListener('scroll', onScroll);
+			unlockScrollSpy();
 		};
-	}, [data.slug, spiedKey]);
+	}, [data.slug, spiedKey, unlockScrollSpy]);
+
+	useEffect(() => {
+		const nav = tocRef.current;
+		if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+		const activeLink = nav.querySelector<HTMLAnchorElement>(
+			'a[aria-current="location"]'
+		);
+		if (!activeLink) return;
+		const navRect = nav.getBoundingClientRect();
+		const linkRect = activeLink.getBoundingClientRect();
+		const linkCenter =
+			linkRect.left - navRect.left + nav.scrollLeft + linkRect.width / 2;
+		const targetLeft = Math.max(
+			0,
+			Math.min(
+				nav.scrollWidth - nav.clientWidth,
+				linkCenter - nav.clientWidth / 2
+			)
+		);
+		const reducedMotion = window.matchMedia(
+			'(prefers-reduced-motion: reduce)'
+		).matches;
+		nav.scrollTo({
+			left: targetLeft,
+			behavior: reducedMotion ? 'auto' : 'smooth',
+		});
+	}, [activeSection, data.slug]);
 
 	return (
 		<>
@@ -213,7 +339,7 @@ export default function Project({
 						</header>
 
 						{sections.length > 1 && (
-							<nav className="case-toc" aria-label="On this page">
+							<nav ref={tocRef} className="case-toc" aria-label="On this page">
 								<span className="case-toc-label">Jump to</span>
 								<ul className="case-toc-list">
 									{sections.map(s => (
@@ -223,13 +349,7 @@ export default function Project({
 												aria-current={
 													activeSection === s.id ? 'location' : undefined
 												}
-												onClick={() =>
-													setActiveState(prev =>
-														prev.id === s.id && prev.slug === data.slug
-															? prev
-															: { slug: data.slug, id: s.id }
-													)
-												}
+												onClick={() => handleTocClick(s.id)}
 											>
 												{s.label}
 											</a>

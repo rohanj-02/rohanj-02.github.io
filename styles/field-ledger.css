@@ -1034,7 +1034,7 @@ nav.top .r a[aria-current] {
 	gap: 32px;
 }
 .fl .case-section {
-	scroll-margin-top: 148px;
+	scroll-margin-top: 156px;
 }
 .fl .case-section > h2 {
 	font: 600 15px/1.3 var(--sans);
@@ -1260,6 +1260,9 @@ nav.top .r a[aria-current] {
 	}
 	.fl .case-toc-list {
 		flex-wrap: nowrap;
+	}
+	.fl .case-section {
+		scroll-margin-top: 140px;
 	}
 	.fl .archive-grid,
 	.fl .archive-grid.is-compact {
