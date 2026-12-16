@@ -88,6 +88,7 @@ nav.top .r a[aria-current] {
 	border-bottom-color: var(--metal);
 }
 nav.top .motion-toggle {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -113,7 +114,7 @@ nav.top .motion-toggle:hover {
 	border-color: var(--metal-text, var(--metal));
 	background: var(--g2);
 }
-nav.top .motion-toggle[aria-pressed='true'] {
+nav.top .motion-toggle[data-paused='true'] {
 	color: var(--on);
 	border-color: var(--metal-text, var(--metal));
 	background: color-mix(in oklab, var(--metal) 22%, var(--g2));
@@ -1353,8 +1354,8 @@ nav.top .motion-toggle svg {
 }
 @media (max-width: 680px) {
 	nav.top .motion-toggle {
-		min-width: 36px;
-		min-height: 36px;
+		min-width: 44px;
+		min-height: 44px;
 		padding: 0;
 	}
 	nav.top .motion-toggle-label {
@@ -1364,12 +1365,6 @@ nav.top .motion-toggle svg {
 		overflow: hidden;
 		clip: rect(0 0 0 0);
 		white-space: nowrap;
-	}
-}
-@media (max-width: 680px) and (pointer: coarse) {
-	nav.top .motion-toggle {
-		min-width: 44px;
-		min-height: 44px;
 	}
 }
 @media (max-width: 560px) {

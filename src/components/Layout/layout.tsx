@@ -28,14 +28,14 @@ const franklin = Libre_Franklin({
 });
 
 function LayoutShell({ children }: { children: React.ReactNode }) {
-	const { paused } = useMotionPreference();
+	const { paused, ready } = useMotionPreference();
 	const ogImage = `${SITE_URL}/images/og-image.png`;
 	return (
 		// The colour theme lives in styles/globals.css; midnight (navy and crimson) is the default.
 		<div
 			className={`site ${besley.variable} ${franklin.variable}`}
 			data-theme="midnight"
-			data-motion={paused ? 'paused' : undefined}
+			data-motion={ready ? (paused ? 'paused' : 'running') : undefined}
 		>
 			<Head>
 				<link rel="icon" href="/favicon.ico" />

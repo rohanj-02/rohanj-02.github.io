@@ -136,8 +136,7 @@ export default function SiteBar() {
 							<button
 								type="button"
 								className="motion-toggle"
-								aria-pressed={paused}
-								title={motionLabel}
+								data-paused={paused ? 'true' : undefined}
 								onClick={toggle}
 							>
 								{paused ? (
