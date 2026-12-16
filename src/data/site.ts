@@ -162,3 +162,11 @@ export const publications: Publication[] = [
 			'Controlled summarization of privacy policies that keeps the privacy entities users care about. Introduced the PD-Sum dataset (150 policy documents, 9,094 labeled entities) and a span-based entity extractor that set the state of the art on privacy-entity extraction (0.58 F1); summaries are steered toward those entities with PPO.',
 	},
 ];
+
+export const research = {
+	lab: 'LCS2 (Laboratory for Computational Social Systems), IIIT Delhi',
+	labUrl: 'https://lcs2.in/',
+	dates: 'Jan 2022 – Aug 2023',
+	summary:
+		'Undergraduate research in NLP with Dr. Md. Shad Akhtar, which led to the LREC-COLING 2024 paper above.',
+};
