@@ -77,12 +77,7 @@ export const ledger: LedgerEntry[] = [
 		caption: 'How the bias test works.',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/word-before-the-verdict' },
-			// TODO: confirm the team is happy for the repo to be linked.
-			{
-				label: 'Code',
-				href: 'https://github.com/rohanj-02/word-before-verdict',
-				external: true,
-			},
+			// Code link removed while the repo is private: https://github.com/rohanj-02/word-before-verdict. Add it back once the repo is public.
 		],
 	},
 	{
@@ -101,11 +96,7 @@ export const ledger: LedgerEntry[] = [
 		caption: '45 of 45 published scores reproduced before any comparison.',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/binocular' },
-			{
-				label: 'Code',
-				href: 'https://github.com/MasterKinjalk/Binocular',
-				external: true,
-			},
+			// Code link removed while the repo is private: https://github.com/MasterKinjalk/Binocular. Add it back once the repo is public.
 		],
 	},
 	{
@@ -136,12 +127,7 @@ export const ledger: LedgerEntry[] = [
 		caption: 'Every change checked against a hand-labelled set.',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/expense-extractor' },
-			// TODO: confirm the repo is public.
-			{
-				label: 'Code',
-				href: 'https://github.com/rohanj-02/expense-tracker-ai',
-				external: true,
-			},
+			// Code link removed while the repo is private: https://github.com/rohanj-02/expense-tracker-ai. Add it back once the repo is public.
 		],
 	},
 	{
