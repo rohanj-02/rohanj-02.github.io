@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
 	BaseTrackFilter,
 	TrackHashExtensions,
@@ -14,24 +14,26 @@ export function useTrackHashFilter<TExtra extends string = never>(
 ] {
 	type Filter = BaseTrackFilter | TExtra;
 	const [filter, setFilterState] = useState<Filter>('all');
+	const extensionsRef = useRef(extensions);
 
-	const setFilter = useCallback(
-		(next: Filter, focusAll = false) => {
-			setFilterState(next);
-			const { pathname, search } = window.location;
-			history.replaceState(
-				null,
-				'',
-				`${pathname}${search}${formatTrackHash(next, extensions)}`
-			);
-			if (focusAll) {
-				document
-					.querySelector<HTMLButtonElement>('.tabs button[data-track="all"]')
-					?.focus();
-			}
-		},
-		[extensions]
-	);
+	useEffect(() => {
+		extensionsRef.current = extensions;
+	}, [extensions]);
+
+	const setFilter = useCallback((next: Filter, focusAll = false) => {
+		setFilterState(next);
+		const { pathname, search } = window.location;
+		history.replaceState(
+			null,
+			'',
+			`${pathname}${search}${formatTrackHash(next, extensionsRef.current)}`
+		);
+		if (focusAll) {
+			document
+				.querySelector<HTMLButtonElement>('.tabs button[data-track="all"]')
+				?.focus();
+		}
+	}, []);
 
 	// Keep filter state synchronized with #track= URL hashes and browser history.
 	useEffect(() => {
@@ -41,13 +43,13 @@ export function useTrackHashFilter<TExtra extends string = never>(
 				setFilterState('all');
 				return;
 			}
-			const parsed = parseTrackHash(hash, extensions);
+			const parsed = parseTrackHash(hash, extensionsRef.current);
 			if (parsed) setFilterState(parsed);
 		};
 		syncFromHash();
 		window.addEventListener('hashchange', syncFromHash);
 		return () => window.removeEventListener('hashchange', syncFromHash);
-	}, [extensions]);
+	}, []);
 
 	return [filter, setFilter];
 }
