@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { profile } from '@/data/site';
+import { useMotionPreference } from './MotionPreference';
 
 const SECTION_IDS = ['work', 'experience', 'contact'] as const;
 
 /** Sticky top bar with the RJ monogram. On the home page it highlights the section in view. */
 export default function SiteBar() {
 	const { pathname } = useRouter();
+	const { paused, toggle } = useMotionPreference();
 	const isHome = pathname === '/';
 	const [current, setCurrent] = useState<string | null>(null);
 	const linksRef = useRef<HTMLSpanElement>(null);
@@ -80,6 +82,7 @@ export default function SiteBar() {
 		: isProjectDetail
 			? 'true'
 			: undefined;
+	const motionLabel = paused ? 'Resume motion' : 'Pause motion';
 
 	return (
 		<>
@@ -130,6 +133,51 @@ export default function SiteBar() {
 							>
 								Contact
 							</a>
+							<button
+								type="button"
+								className="motion-toggle"
+								data-paused={paused ? 'true' : undefined}
+								onClick={toggle}
+							>
+								{paused ? (
+									<svg
+										viewBox="0 0 12 12"
+										width={12}
+										height={12}
+										aria-hidden="true"
+									>
+										<path
+											d="M2.5 1.75L10.25 6L2.5 10.25V1.75Z"
+											fill="currentColor"
+										/>
+									</svg>
+								) : (
+									<svg
+										viewBox="0 0 12 12"
+										width={12}
+										height={12}
+										aria-hidden="true"
+									>
+										<rect
+											x="2"
+											y="1.75"
+											width="2.75"
+											height="8.5"
+											rx="0.6"
+											fill="currentColor"
+										/>
+										<rect
+											x="7.25"
+											y="1.75"
+											width="2.75"
+											height="8.5"
+											rx="0.6"
+											fill="currentColor"
+										/>
+									</svg>
+								)}
+								<span className="motion-toggle-label">{motionLabel}</span>
+							</button>
 							<span className="ind" aria-hidden="true" ref={indRef} />
 						</span>
 					</nav>

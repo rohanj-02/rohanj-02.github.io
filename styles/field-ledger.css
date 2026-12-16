@@ -75,6 +75,7 @@ nav.top .rj {
 }
 nav.top .r {
 	display: flex;
+	align-items: center;
 	gap: 28px;
 }
 nav.top .r a {
@@ -85,6 +86,48 @@ nav.top .r a {
 nav.top .r a[aria-current] {
 	color: var(--on);
 	border-bottom-color: var(--metal);
+}
+nav.top .motion-toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	flex: none;
+	min-height: 32px;
+	min-width: 132px;
+	padding: 0 11px;
+	border: 1px solid color-mix(in oklab, var(--on2) 45%, transparent);
+	border-radius: 4px;
+	background: transparent;
+	color: var(--on2);
+	font: 500 13px/1 var(--sans);
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		color var(--dur-hover) ease,
+		border-color var(--dur-hover) ease,
+		background-color var(--dur-hover) ease;
+}
+nav.top .motion-toggle:hover {
+	color: var(--on);
+	border-color: var(--metal-text, var(--metal));
+	background: var(--g2);
+}
+nav.top .motion-toggle[data-paused='true'] {
+	color: var(--on);
+	border-color: var(--metal-text, var(--metal));
+	background: color-mix(in oklab, var(--metal) 22%, var(--g2));
+}
+nav.top .motion-toggle svg {
+	flex: none;
+	width: 12px;
+	height: 12px;
+}
+@media (pointer: coarse) {
+	nav.top .motion-toggle {
+		min-height: 44px;
+	}
 }
 
 /* Construction crew (ConstructionCrew.tsx): one overlay layer over the whole site. */
@@ -1309,12 +1352,27 @@ nav.top .r a[aria-current] {
 		padding: 72px 0 80px;
 	}
 }
+@media (max-width: 680px) {
+	nav.top .motion-toggle {
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0;
+	}
+	nav.top .motion-toggle-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+}
 @media (max-width: 560px) {
 	.wrap {
 		padding: 0 16px;
 	}
 	nav.top {
-		gap: 12px;
+		gap: 10px;
 	}
 	nav.top .r {
 		gap: 12px;
@@ -1331,13 +1389,13 @@ nav.top .r a[aria-current] {
 		font-size: 15px;
 	}
 }
-/* On small phones the RJ mark stands in for the name, so all four links fit. */
+/* On small phones the RJ mark stands in for the name, so all four links and the motion toggle fit. */
 @media (max-width: 420px) {
 	nav.top > a strong {
 		display: none;
 	}
 	nav.top .r {
-		gap: 14px;
+		gap: 10px;
 		font-size: 14px;
 	}
 }

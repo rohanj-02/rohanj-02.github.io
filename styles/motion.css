@@ -1,8 +1,9 @@
 /*
  * Motion (see DESIGN.md, "Motion"). One arrival curve and four durations for the whole site.
- * Anything that moves or hides content sits behind prefers-reduced-motion: no-preference, and
- * anything that hides content waits for a class set by script, so the page reads fine without
- * either.
+ * Entrances, reveals and hover transitions sit behind prefers-reduced-motion: no-preference;
+ * continuous crew animations are gated on .site[data-motion='running'] (defaulting to the OS
+ * preference and overridable via the SiteBar motion toggle). Anything that hides content waits
+ * for a class set by script, so the page reads fine without either.
  */
 :root {
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -541,91 +542,98 @@ nav.top .r a[aria-current]:hover {
 .cw[data-off] * {
 	animation-play-state: paused !important;
 }
-@media (prefers-reduced-motion: no-preference) {
-	/* Hammering from the elbow: the upper arm lifts a little, the forearm does the work. */
-	.cw .w-ua {
-		animation: uc-ua 1.1s infinite;
-		animation-delay: var(--cw-d, 0ms);
-	}
-	.cw .w-fa {
-		animation: uc-fa 1.1s infinite;
-		animation-delay: var(--cw-d, 0ms);
-	}
-	.cw .w-spark {
-		animation: uc-spark 1.1s linear infinite;
-		animation-delay: var(--cw-d, 0ms);
-	}
-	.cw .w-pose {
-		animation: uc-bob 1.1s ease-in-out infinite;
-		animation-delay: var(--cw-d, 0ms);
-	}
-	/* Standing at his sign: shorter, flatter knocks. */
-	.cw[data-pose='stand'] .w-ua {
-		animation-name: uc-ua-s;
-	}
-	.cw[data-pose='stand'] .w-fa {
-		animation-name: uc-fa-s;
-	}
-	/* Nothing in the working pose moves while he's away from it. */
-	.cw-move[data-move] .w-pose,
-	.cw-move[data-move] .w-pose * {
-		animation: none;
-	}
+/* Crew animations run only when .site[data-motion='running'] (initialized from prefers-reduced-motion
+   and overridable via the SiteBar motion toggle, so "Resume motion" restores hammering and sparks too). */
+/* Hammering from the elbow: the upper arm lifts a little, the forearm does the work. */
+.site[data-motion='running'] .cw .w-ua {
+	animation: uc-ua 1.1s infinite;
+	animation-delay: var(--cw-d, 0ms);
+}
+.site[data-motion='running'] .cw .w-fa {
+	animation: uc-fa 1.1s infinite;
+	animation-delay: var(--cw-d, 0ms);
+}
+.site[data-motion='running'] .cw .w-spark {
+	animation: uc-spark 1.1s linear infinite;
+	animation-delay: var(--cw-d, 0ms);
+}
+.site[data-motion='running'] .cw .w-pose {
+	animation: uc-bob 1.1s ease-in-out infinite;
+	animation-delay: var(--cw-d, 0ms);
+}
+/* Standing at his sign: shorter, flatter knocks. */
+.site[data-motion='running'] .cw[data-pose='stand'] .w-ua {
+	animation-name: uc-ua-s;
+}
+.site[data-motion='running'] .cw[data-pose='stand'] .w-fa {
+	animation-name: uc-fa-s;
+}
+/* Nothing in the working pose moves while he's away from it. */
+.site[data-motion='running'] .cw-move[data-move] .w-pose,
+.site[data-motion='running'] .cw-move[data-move] .w-pose * {
+	animation: none;
+}
 
-	/* Running off and walking back: legs scissor, arms pump, hammer swinging low. */
-	.cw-move[data-move='run'] .w-run {
-		animation: uc-hop 0.42s ease-in-out infinite;
-	}
-	.cw-move:is([data-move='walk'], [data-move='stroll']) .w-run {
-		animation: uc-step 0.6s ease-in-out infinite;
-	}
-	.cw-move[data-move='stroll'] .w-run {
-		animation-duration: 0.85s;
-	}
-	.cw-move[data-move] .w-leg-a,
-	.cw-move[data-move] .w-arm-hammer {
-		animation: uc-stride 0.42s ease-in-out infinite alternate;
-	}
-	.cw-move[data-move] .w-leg-b,
-	.cw-move[data-move] .w-arm-back {
-		animation: uc-stride 0.42s ease-in-out infinite alternate-reverse;
-	}
-	.cw-move[data-move='walk'] :is(.w-leg, .w-arm) {
-		animation-name: uc-stride-sm;
-		animation-duration: 0.6s;
-	}
-	.cw-move[data-move='stroll'] :is(.w-leg, .w-arm) {
-		animation-name: uc-stride-sm;
-		animation-duration: 0.85s;
-	}
+/* Running off and walking back: legs scissor, arms pump, hammer swinging low. */
+.site[data-motion='running'] .cw-move[data-move='run'] .w-run {
+	animation: uc-hop 0.42s ease-in-out infinite;
+}
+.site[data-motion='running']
+	.cw-move:is([data-move='walk'], [data-move='stroll'])
+	.w-run {
+	animation: uc-step 0.6s ease-in-out infinite;
+}
+.site[data-motion='running'] .cw-move[data-move='stroll'] .w-run {
+	animation-duration: 0.85s;
+}
+.site[data-motion='running'] .cw-move[data-move] .w-leg-a,
+.site[data-motion='running'] .cw-move[data-move] .w-arm-hammer {
+	animation: uc-stride 0.42s ease-in-out infinite alternate;
+}
+.site[data-motion='running'] .cw-move[data-move] .w-leg-b,
+.site[data-motion='running'] .cw-move[data-move] .w-arm-back {
+	animation: uc-stride 0.42s ease-in-out infinite alternate-reverse;
+}
+.site[data-motion='running'] .cw-move[data-move='walk'] :is(.w-leg, .w-arm) {
+	animation-name: uc-stride-sm;
+	animation-duration: 0.6s;
+}
+.site[data-motion='running'] .cw-move[data-move='stroll'] :is(.w-leg, .w-arm) {
+	animation-name: uc-stride-sm;
+	animation-duration: 0.85s;
+}
 
-	/* The double take: a jump, hands up, hat off his head, "!?", a shiver. */
-	.cw-move[data-move='spook'] .w-run {
-		animation: uc-startle 0.62s cubic-bezier(0.2, 0, 0.3, 1) both;
-	}
-	.cw-move[data-move='spook'] .w-hat {
-		animation: uc-hatpop 0.62s cubic-bezier(0.2, 0, 0.3, 1) both;
-	}
-	.cw-move[data-move='spook'] .w-arm-back {
-		animation: uc-hands-up 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-	}
-	.cw-move[data-move='spook'] .w-arm-hammer {
-		animation: uc-hands-up-h 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-	}
-	.cw-move[data-move='spook'] .w-leg-a {
-		animation: none;
-		transform: rotate(14deg);
-	}
-	.cw-move[data-move='spook'] .w-leg-b {
-		animation: none;
-		transform: rotate(-12deg);
-	}
-	.cw-move[data-move='spook'] .cw-alarm {
-		animation: uc-alarm 0.62s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
-	}
-	.cw-move[data-move='run'] .cw-alarm {
-		animation: uc-alarm-out 0.35s ease-in both;
-	}
+/* The double take: a jump, hands up, hat off his head, "!?", a shiver. */
+.site[data-motion='running'] .cw-move[data-move='spook'] .w-run {
+	animation: uc-startle 0.62s cubic-bezier(0.2, 0, 0.3, 1) both;
+}
+.site[data-motion='running'] .cw-move[data-move='spook'] .w-hat {
+	animation: uc-hatpop 0.62s cubic-bezier(0.2, 0, 0.3, 1) both;
+}
+.site[data-motion='running'] .cw-move[data-move='spook'] .w-arm-back {
+	animation: uc-hands-up 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.site[data-motion='running'] .cw-move[data-move='spook'] .w-arm-hammer {
+	animation: uc-hands-up-h 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.site[data-motion='running'] .cw-move[data-move='spook'] .w-leg-a {
+	animation: none;
+	transform: rotate(14deg);
+}
+.site[data-motion='running'] .cw-move[data-move='spook'] .w-leg-b {
+	animation: none;
+	transform: rotate(-12deg);
+}
+.site[data-motion='running'] .cw-move[data-move='spook'] .cw-alarm {
+	animation: uc-alarm 0.62s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+.site[data-motion='running'] .cw-move[data-move='run'] .cw-alarm {
+	animation: uc-alarm-out 0.35s ease-in both;
+}
+.site[data-motion='paused'] .cw,
+.site[data-motion='paused'] .cw * {
+	animation: none !important;
+	transition: none !important;
 }
 @keyframes uc-ua {
 	0% {

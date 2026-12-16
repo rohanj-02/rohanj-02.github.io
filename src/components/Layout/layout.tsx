@@ -8,6 +8,10 @@ import SiteBar from './SiteBar';
 import Footer from './Footer';
 import Cursor from './Cursor';
 import ConstructionCrew from './ConstructionCrew';
+import {
+	MotionPreferenceProvider,
+	useMotionPreference,
+} from './MotionPreference';
 
 // Self-hosted at build time by next/font. Roles are set out in DESIGN.md.
 const besley = Besley({
@@ -23,13 +27,15 @@ const franklin = Libre_Franklin({
 	display: 'swap',
 });
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+function LayoutShell({ children }: { children: React.ReactNode }) {
+	const { paused, ready } = useMotionPreference();
 	const ogImage = `${SITE_URL}/images/og-image.png`;
 	return (
 		// The colour theme lives in styles/globals.css; midnight (navy and crimson) is the default.
 		<div
 			className={`site ${besley.variable} ${franklin.variable}`}
 			data-theme="midnight"
+			data-motion={ready ? (paused ? 'paused' : 'running') : undefined}
 		>
 			<Head>
 				<link rel="icon" href="/favicon.ico" />
@@ -52,5 +58,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 			<Analytics />
 			<SpeedInsights />
 		</div>
+	);
+}
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+	return (
+		<MotionPreferenceProvider>
+			<LayoutShell>{children}</LayoutShell>
+		</MotionPreferenceProvider>
 	);
 }

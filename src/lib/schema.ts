@@ -26,9 +26,16 @@ function clean(value?: string): string | undefined {
 }
 
 function buildPersonNode(): Record<string, unknown> {
-	const sameAs = socials
-		.filter(s => s.kind !== 'email' && /^https?:\/\//i.test(s.href))
-		.map(s => s.href);
+	const sameAs = Array.from(
+		new Set(
+			socials
+				.filter(s => s.kind !== 'email' && /^https?:\/\//i.test(s.href))
+				.map(s => s.href)
+		)
+	);
+
+	const disambiguatingDescription = clean(profile.disambiguatingDescription);
+	const alternateName = [...profile.alternateNames];
 
 	const uiuc = experience.find(e => e.org.includes('Illinois'));
 	const iiitd = experience.find(e => e.org.includes('IIIT Delhi'));
@@ -48,6 +55,15 @@ function buildPersonNode(): Record<string, unknown> {
 			'@type': 'Organization',
 			name: railtec.org,
 			...(railtec.orgUrl ? { url: railtec.orgUrl } : {}),
+			...(uiuc
+				? {
+						parentOrganization: {
+							'@type': 'CollegeOrUniversity',
+							name: uiuc.org,
+							...(uiuc.orgUrl ? { url: uiuc.orgUrl } : {}),
+						},
+					}
+				: {}),
 		});
 	}
 
@@ -71,10 +87,15 @@ function buildPersonNode(): Record<string, unknown> {
 		'@type': 'Person',
 		'@id': PERSON_ID,
 		name: profile.name,
+		givenName: 'Rohan',
+		familyName: 'Jain',
+		...(alternateName.length > 0 ? { alternateName } : {}),
 		url: SITE_URL,
+		mainEntityOfPage: { '@id': `${SITE_URL}/#webpage` },
 		image: absoluteUrl('/images/rohan-portrait-v7.jpg'),
 		jobTitle: 'Master of Computer Science Student & Software Engineer',
 		description: profile.description,
+		...(disambiguatingDescription ? { disambiguatingDescription } : {}),
 		email: `mailto:${profile.email}`,
 		address: {
 			'@type': 'PostalAddress',
