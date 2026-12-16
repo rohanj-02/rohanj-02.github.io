@@ -47,3 +47,7 @@
 .fullscreen:focus-visible {
 	opacity: 1;
 }
+
+.fullscreen:focus-visible {
+	outline-color: var(--metal-text, var(--metal));
+}
