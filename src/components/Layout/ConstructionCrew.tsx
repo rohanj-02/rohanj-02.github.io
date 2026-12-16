@@ -122,8 +122,8 @@ const SPOTS: Spot[] = [
 		dir: 'left',
 		at: 'top',
 		x: 0.96,
-		dy: 0,
-		narrow: { x: 0.98, dy: 0 }, // phones: clear top margin above the heading and address
+		dy: -8,
+		narrow: { x: 0.98, dy: -8 }, // phones: clear top margin above the heading and address
 		tag: 'Hammering out the details',
 	},
 	// Projects archive: on the cards, not the headings.
@@ -259,7 +259,7 @@ type Placement = {
 };
 
 const PROTECTED_SEL =
-	'a.em, .contact .row, .nums dl, .case-related-all, .case-toc, nav.top, nav a';
+	'a.em, .contact h2, .contact p, .contact .row, .nums dl, .case-related-all, .case-toc, nav.top, nav a';
 const CLEAR_PAD = 4;
 const EDGE_MARGIN = 4;
 const SHIFT_STEP = 16;
@@ -404,18 +404,19 @@ function place(path: string, root: HTMLElement): Placement {
 	});
 
 	// Collect visible non-card-wrapper links across all candidate anchor containers up front
-	// so obstacle avoidance does not depend on spot order.
-	const observeSet = new Set<HTMLElement>(seen);
+	// so obstacle avoidance does not depend on spot order. Only observe block-level anchors
+	// and protected containers with ResizeObserver (skip individual inline <a> links).
+	const observeSet = new Set<HTMLElement>();
+	seen.forEach(el => {
+		if (el.tagName !== 'A') observeSet.add(el);
+	});
 	for (const c of candidates) {
 		observeSet.add(c.el);
 		c.el
 			.querySelectorAll<HTMLElement>(
 				'a:not(.archive-card-link):not(.case-related-card)'
 			)
-			.forEach(link => {
-				addProtected(link);
-				observeSet.add(link);
-			});
+			.forEach(addProtected);
 	}
 
 	const placeCandidate = (
@@ -483,10 +484,10 @@ function place(path: string, root: HTMLElement): Placement {
 				delta <= maxSpan + SHIFT_STEP;
 				delta += SHIFT_STEP
 			) {
-				const candidates = [prefX - delta, prefX + delta].filter(
+				const xs = [prefX - delta, prefX + delta].filter(
 					cx => cx >= minEdgeX && cx <= maxEdgeX
 				);
-				for (const cx of candidates) {
+				for (const cx of xs) {
 					chosen = tryAt(cx);
 					if (chosen) break;
 				}
