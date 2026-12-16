@@ -15,12 +15,14 @@
 
 /* ---------- Anchors land below the sticky bar ---------- */
 .fl section[id],
-.fl header[id] {
+.fl header[id],
+.fl .contact-anchor[id] {
 	scroll-margin-top: 68px;
 }
 @media (max-width: 860px) {
 	.fl section[id],
-	.fl header[id] {
+	.fl header[id],
+	.fl .contact-anchor[id] {
 		scroll-margin-top: 60px;
 	}
 }

@@ -710,9 +710,15 @@ nav.top .r a[aria-current] {
 
 /* Contact band */
 .fl .contact {
+	position: relative;
 	padding: 88px 0 96px;
 	background: var(--g2);
 	border-top: 1px solid color-mix(in oklab, var(--metal) 35%, transparent);
+}
+.fl .contact-anchor {
+	position: absolute;
+	top: 0;
+	left: 0;
 }
 .fl .contact h2 {
 	color: var(--metal-text, var(--metal));
