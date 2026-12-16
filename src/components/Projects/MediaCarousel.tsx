@@ -22,8 +22,8 @@ type Props = {
 	showFullScreenButton?: boolean;
 	setOpen?: (arg0: boolean) => void;
 	fullscreenButtonRef?: React.RefObject<HTMLButtonElement | null>;
-	pausedByPath?: Record<string, boolean>;
-	onToggleGifPause?: (filePath: string, nextPaused: boolean) => void;
+	pausedByPath: Record<string, boolean>;
+	onToggleGifPause: (filePath: string, nextPaused: boolean) => void;
 };
 
 const fadeInDistance = 200;
@@ -157,7 +157,7 @@ function MediaCarousel({
 						slideIndex={mediaIndex}
 						meta={currentMeta}
 						mediaProps={mediaProps as unknown as MotionProps}
-						gifPaused={pausedByPath?.[currentFilePath]}
+						gifPaused={pausedByPath[currentFilePath]}
 						onToggleGifPause={onToggleGifPause}
 					/>
 				</AnimatePresence>

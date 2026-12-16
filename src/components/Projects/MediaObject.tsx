@@ -17,7 +17,7 @@ interface Props {
 	slideIndex: number;
 	meta?: MediaMeta;
 	gifPaused?: boolean;
-	onToggleGifPause?: (filePath: string, nextPaused: boolean) => void;
+	onToggleGifPause: (filePath: string, nextPaused: boolean) => void;
 }
 
 function AnimatedGif({
@@ -35,16 +35,14 @@ function AnimatedGif({
 	className: string;
 	mediaProps: MotionProps;
 	gifPaused?: boolean;
-	onToggleGifPause?: (filePath: string, nextPaused: boolean) => void;
+	onToggleGifPause: (filePath: string, nextPaused: boolean) => void;
 }) {
 	const prefersReducedMotion = useReducedMotion();
-	const [localUserPaused, setLocalUserPaused] = useState<boolean | null>(null);
 	const [capturedSrc, setCapturedSrc] = useState<string | null>(null);
 	const imgRef = useRef<HTMLImageElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
-	const userPaused = gifPaused !== undefined ? gifPaused : localUserPaused;
-	const isPaused = userPaused ?? Boolean(prefersReducedMotion);
+	const isPaused = gifPaused ?? Boolean(prefersReducedMotion);
 	const frameCaptured = capturedSrc === filePath;
 
 	const captureFirstFrame = useCallback(() => {
@@ -108,14 +106,7 @@ function AnimatedGif({
 			)}
 			<button
 				type="button"
-				onClick={() => {
-					const nextPaused = !isPaused;
-					if (onToggleGifPause) {
-						onToggleGifPause(filePath, nextPaused);
-					} else {
-						setLocalUserPaused(nextPaused);
-					}
-				}}
+				onClick={() => onToggleGifPause(filePath, !isPaused)}
 				className="absolute bottom-3 left-3 z-10 min-h-[44px] min-w-[44px] rounded-md border border-primary/25 bg-secondary/95 text-primary px-4 py-2 text-xs font-semibold hover:bg-secondary cursor-pointer"
 			>
 				{isPaused ? 'Play animation' : 'Pause animation'}
