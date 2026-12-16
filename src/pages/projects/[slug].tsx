@@ -116,19 +116,25 @@ export default function Project({
 	const tocRef = useRef<HTMLElement>(null);
 	const scrollLockRef = useRef<{
 		active: boolean;
-		timer: number | null;
+		idleTimer: number | null;
+		maxTimer: number | null;
 		controller: AbortController | null;
 	}>({
 		active: false,
-		timer: null,
+		idleTimer: null,
+		maxTimer: null,
 		controller: null,
 	});
 
 	const unlockScrollSpy = useCallback(() => {
 		scrollLockRef.current.active = false;
-		if (scrollLockRef.current.timer !== null) {
-			window.clearTimeout(scrollLockRef.current.timer);
-			scrollLockRef.current.timer = null;
+		if (scrollLockRef.current.idleTimer !== null) {
+			window.clearTimeout(scrollLockRef.current.idleTimer);
+			scrollLockRef.current.idleTimer = null;
+		}
+		if (scrollLockRef.current.maxTimer !== null) {
+			window.clearTimeout(scrollLockRef.current.maxTimer);
+			scrollLockRef.current.maxTimer = null;
 		}
 		scrollLockRef.current.controller?.abort();
 		scrollLockRef.current.controller = null;
@@ -147,6 +153,22 @@ export default function Project({
 			scrollLockRef.current.active = true;
 			scrollLockRef.current.controller = controller;
 			const { signal } = controller;
+			const scheduleIdleUnlock = (delay: number) => {
+				if (scrollLockRef.current.idleTimer !== null) {
+					window.clearTimeout(scrollLockRef.current.idleTimer);
+				}
+				scrollLockRef.current.idleTimer = window.setTimeout(
+					unlockScrollSpy,
+					delay
+				);
+			};
+			window.addEventListener(
+				'scroll',
+				() => {
+					scheduleIdleUnlock(150);
+				},
+				{ passive: true, signal }
+			);
 			window.addEventListener('scrollend', unlockScrollSpy, {
 				once: true,
 				signal,
@@ -161,7 +183,8 @@ export default function Project({
 				passive: true,
 				signal,
 			});
-			scrollLockRef.current.timer = window.setTimeout(unlockScrollSpy, 1000);
+			scheduleIdleUnlock(200);
+			scrollLockRef.current.maxTimer = window.setTimeout(unlockScrollSpy, 2500);
 		},
 		[data.slug, unlockScrollSpy]
 	);
@@ -187,9 +210,19 @@ export default function Project({
 
 		const observeSections = () => {
 			io?.disconnect();
-			const rootMargin = mobileQuery.matches
-				? '-140px 0px -55% 0px'
-				: '-156px 0px -55% 0px';
+			const els = ids
+				.map(id => document.getElementById(id))
+				.filter((el): el is HTMLElement => el !== null);
+			const computedMargin = els[0]
+				? parseFloat(window.getComputedStyle(els[0]).scrollMarginTop)
+				: NaN;
+			const topMargin =
+				Number.isFinite(computedMargin) && computedMargin > 0
+					? Math.round(computedMargin)
+					: mobileQuery.matches
+						? 140
+						: 156;
+			const rootMargin = `-${topMargin}px 0px -55% 0px`;
 			io = new IntersectionObserver(
 				entries => {
 					if (scrollLockRef.current.active) return;
@@ -208,10 +241,7 @@ export default function Project({
 				},
 				{ rootMargin }
 			);
-			ids.forEach(id => {
-				const el = document.getElementById(id);
-				if (el) io?.observe(el);
-			});
+			els.forEach(el => io?.observe(el));
 		};
 
 		observeSections();
