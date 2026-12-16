@@ -9,6 +9,7 @@
     "type-check": "tsc --pretty --noEmit",
     "format": "prettier --write \"{,!(node_modules)/**/}*.{js,jsx,ts,tsx,html,css,json}\"",
     "lint": "eslint . --fix",
+    "verify:schema": "node scripts/verify-schema.mjs",
     "prepare": "husky",
     "prebuild": "node scripts/sitemap.mjs && node scripts/llms.mjs"
   },
