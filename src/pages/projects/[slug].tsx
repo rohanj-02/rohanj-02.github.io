@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import {
 	AdjacentProject,
@@ -113,6 +113,23 @@ export default function Project({
 			? activeState.id
 			: defaultActiveId;
 
+	const mainRef = useRef<HTMLElement>(null);
+	const prevSlugRef = useRef(data.slug);
+
+	useEffect(() => {
+		if (prevSlugRef.current === data.slug) return;
+		prevSlugRef.current = data.slug;
+		const hash = window.location.hash.slice(1);
+		if (hash) {
+			try {
+				if (document.getElementById(decodeURIComponent(hash))) return;
+			} catch {
+				if (document.getElementById(hash)) return;
+			}
+		}
+		mainRef.current?.focus({ preventScroll: true });
+	}, [data.slug]);
+
 	useEffect(() => {
 		if (!('IntersectionObserver' in window) || !spiedKey) return;
 		const ids = spiedKey.split(',');
@@ -172,7 +189,12 @@ export default function Project({
 			/>
 			<JsonLd data={jsonLd} />
 			<div className="fl">
-				<main id="main-content" tabIndex={-1} className="paper scroll-mt-20">
+				<main
+					id="main-content"
+					ref={mainRef}
+					tabIndex={-1}
+					className="paper scroll-mt-20"
+				>
 					<article className="page case-page">
 						<nav className="case-crumb" aria-label="Breadcrumb">
 							<ol>
@@ -334,6 +356,7 @@ export default function Project({
 							<div className="case-pager-slot">
 								{prev && (
 									<Link
+										key={prev.slug}
 										href={`/projects/${prev.slug}`}
 										className="case-pager-link"
 									>
@@ -348,6 +371,7 @@ export default function Project({
 							<div className="case-pager-slot is-next">
 								{next && (
 									<Link
+										key={next.slug}
 										href={`/projects/${next.slug}`}
 										className="case-pager-link"
 									>
