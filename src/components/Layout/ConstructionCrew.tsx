@@ -255,6 +255,7 @@ type Placement = {
 	crew: Placed[];
 	obstacles: Rect[];
 	baseW: number;
+	observeTargets: HTMLElement[];
 };
 
 const PROTECTED_SEL =
@@ -357,6 +358,14 @@ function isPlacementClear(
 	return !obstacles.some(r => intersects(box, r));
 }
 
+function resetMoverDom(el: HTMLDivElement) {
+	el.style.transform = '';
+	el.style.transition = '';
+	delete el.dataset.move;
+	delete el.dataset.face;
+	delete el.dataset.wdir;
+}
+
 function place(path: string, root: HTMLElement): Placement {
 	const base = pageBox(root);
 	const narrow = window.innerWidth <= 600;
@@ -369,18 +378,57 @@ function place(path: string, root: HTMLElement): Placement {
 	};
 	root.querySelectorAll<HTMLElement>(PROTECTED_SEL).forEach(addProtected);
 
-	const out: Placed[] = [];
-	const add = (key: string, el: HTMLElement, s: Omit<Spot, 'page' | 'sel'>) => {
-		if (!el.offsetParent || !el.offsetWidth) return; // hidden (filtered out, display: none)
-		if (getComputedStyle(el).visibility === 'hidden') return;
+	type Candidate = {
+		key: string;
+		el: HTMLElement;
+		spot: Omit<Spot, 'page' | 'sel'>;
+		isOops: boolean;
+	};
+	const candidates: Candidate[] = [];
+	Array.from(root.querySelectorAll<HTMLElement>('[data-placeholder]'))
+		.slice(0, MAX_OOPS)
+		.forEach((el, i) => {
+			candidates.push({
+				key: `p${i}`,
+				el,
+				spot: { at: 'top', x: 1, tag: OOPS[i % OOPS.length] },
+				isOops: true,
+			});
+		});
+	SPOTS.forEach((s, i) => {
+		if (!s.page.test(path)) return;
+		const all = Array.from(root.querySelectorAll<HTMLElement>(s.sel));
+		const n = s.nth ?? 0;
+		const el = all[n < 0 ? all.length + n : n];
+		if (el) candidates.push({ key: `s${i}`, el, spot: s, isOops: false });
+	});
+
+	// Collect visible non-card-wrapper links across all candidate anchor containers up front
+	// so obstacle avoidance does not depend on spot order.
+	const observeSet = new Set<HTMLElement>(seen);
+	for (const c of candidates) {
+		observeSet.add(c.el);
+		c.el
+			.querySelectorAll<HTMLElement>(
+				'a:not(.archive-card-link):not(.case-related-card)'
+			)
+			.forEach(link => {
+				addProtected(link);
+				observeSet.add(link);
+			});
+	}
+
+	const placeCandidate = (
+		key: string,
+		el: HTMLElement,
+		s: Omit<Spot, 'page' | 'sel'>
+	): Placed | null => {
+		if (!el.offsetParent || !el.offsetWidth) return null; // hidden (filtered out, display: none)
+		if (getComputedStyle(el).visibility === 'hidden') return null;
 		if (s.need) {
 			const n = el.querySelector(s.need);
-			if (!n || getComputedStyle(n).visibility === 'hidden') return;
+			if (!n || getComputedStyle(n).visibility === 'hidden') return null;
 		}
-		// Protect visible non-card-wrapper links inside this anchor container.
-		el.querySelectorAll<HTMLElement>(
-			'a:not(.archive-card-link):not(.case-related-card)'
-		).forEach(addProtected);
 
 		if (narrow && s.narrow) s = { ...s, ...s.narrow };
 		const b = pageBox(el);
@@ -445,7 +493,7 @@ function place(path: string, root: HTMLElement): Placement {
 				if (chosen) break;
 			}
 		}
-		if (!chosen) return;
+		if (!chosen) return null;
 
 		const { x, dir, tagSide } = chosen;
 		let lo = Math.min(0, Math.max(-WANDER, minEdgeX - x));
@@ -468,7 +516,7 @@ function place(path: string, root: HTMLElement): Placement {
 		lo = Math.min(0, lo);
 		hi = Math.max(0, hi);
 
-		out.push({
+		return {
 			key,
 			x,
 			y,
@@ -482,23 +530,16 @@ function place(path: string, root: HTMLElement): Placement {
 			lo,
 			hi,
 			signW,
-		});
+		};
 	};
+	const out: Placed[] = [];
 	const oops: Placed[] = [];
-	Array.from(root.querySelectorAll<HTMLElement>('[data-placeholder]'))
-		.slice(0, MAX_OOPS)
-		.forEach((el, i) => {
-			const before = out.length;
-			add(`p${i}`, el, { at: 'top', x: 1, tag: OOPS[i % OOPS.length] });
-			if (out.length > before) oops.push(out.pop()!);
-		});
-	SPOTS.forEach((s, i) => {
-		if (!s.page.test(path)) return;
-		const all = Array.from(root.querySelectorAll<HTMLElement>(s.sel));
-		const n = s.nth ?? 0;
-		const el = all[n < 0 ? all.length + n : n];
-		if (el) add(`s${i}`, el, s);
-	});
+	for (const c of candidates) {
+		const placed = placeCandidate(c.key, c.el, c.spot);
+		if (!placed) continue;
+		if (c.isOops) oops.push(placed);
+		else out.push(placed);
+	}
 	// How many this page gets depends on its length, then they're picked in order (the first
 	// spot, any TODOs, the rest), skipping any too close to one already picked.
 	const cap = Math.max(
@@ -511,7 +552,12 @@ function place(path: string, root: HTMLElement): Placement {
 		if (picked.some(q => Math.abs(q.y - w.y) < MIN_GAP)) continue;
 		picked.push(w);
 	}
-	return { crew: picked, obstacles, baseW: base.w };
+	return {
+		crew: picked,
+		obstacles,
+		baseW: base.w,
+		observeTargets: Array.from(observeSet),
+	};
 }
 
 type Mode = 'work' | 'spook' | 'flee' | 'away' | 'back' | 'stroll';
@@ -534,19 +580,45 @@ export default function ConstructionCrew() {
 	const path = asPath.split(/[?#]/)[0];
 	const layer = useRef<HTMLDivElement>(null);
 	const [crew, setCrew] = useState<Placed[]>([]);
+	const [filterEpoch, setFilterEpoch] = useState(0);
+	const [mediaEpoch, setMediaEpoch] = useState(0);
 	const movers = useRef(new Map<string, HTMLDivElement>());
+	const homeRef = useRef(new Map<string, { x: number; y: number }>());
+	const infoRef = useRef(new Map<string, Placed>());
+	const stateRef = useRef(new Map<string, Run>());
 	const layoutRef = useRef<{ obstacles: Rect[]; baseW: number }>({
 		obstacles: [],
 		baseW: 0,
 	});
 
-	// Find the spots, and keep them in place as the layout changes (filters, fonts, resizes).
+	// Find the spots, and keep them in place as the layout changes (filters, fonts, resizes,
+	// lazy images, accordions, or anchor/obstacle box shifts).
 	useEffect(() => {
 		const root = layer.current?.parentElement;
 		if (!root) return;
 		let last = '';
 		let raf = 0;
 		let cancelled = false;
+		const observed = new Set<Element>([root]);
+		const ro = new ResizeObserver(() => update());
+		ro.observe(root);
+
+		const syncObserved = (targets: HTMLElement[]) => {
+			const wanted = new Set<Element>([root, ...targets]);
+			observed.forEach(el => {
+				if (!wanted.has(el)) {
+					ro.unobserve(el);
+					observed.delete(el);
+				}
+			});
+			wanted.forEach(el => {
+				if (!observed.has(el)) {
+					ro.observe(el);
+					observed.add(el);
+				}
+			});
+		};
+
 		const update = () => {
 			if (cancelled) return;
 			cancelAnimationFrame(raf);
@@ -557,6 +629,7 @@ export default function ConstructionCrew() {
 					obstacles: next.obstacles,
 					baseW: next.baseW,
 				};
+				syncObserved(next.observeTargets);
 				const key = JSON.stringify(next.crew);
 				if (key !== last) {
 					last = key;
@@ -564,18 +637,36 @@ export default function ConstructionCrew() {
 				}
 			});
 		};
+		const onFilterChange = () => {
+			if (cancelled) return;
+			setFilterEpoch(n => n + 1);
+			update();
+		};
+		const onLoad = (e: Event) => {
+			if (e.target instanceof HTMLImageElement) update();
+		};
+		const onToggle = (e: Event) => {
+			if (e.target instanceof HTMLDetailsElement) update();
+		};
 		update();
-		const ro = new ResizeObserver(update);
-		ro.observe(root);
 		window.addEventListener('resize', update);
+		root.addEventListener('load', onLoad, true);
+		root.addEventListener('toggle', onToggle, true);
 		const ledger = root.querySelector('#work ol.ledger');
-		const mo = ledger ? new MutationObserver(update) : null;
+		const archiveGrids = Array.from(root.querySelectorAll('.archive-grid'));
+		const mo =
+			ledger || archiveGrids.length
+				? new MutationObserver(onFilterChange)
+				: null;
 		if (ledger && mo) {
 			mo.observe(ledger, {
 				subtree: true,
 				attributes: true,
 				attributeFilter: ['hidden'],
 			});
+		}
+		if (mo) {
+			archiveGrids.forEach(grid => mo.observe(grid, { childList: true }));
 		}
 		document.fonts?.ready.then(update);
 		return () => {
@@ -584,8 +675,44 @@ export default function ConstructionCrew() {
 			ro.disconnect();
 			mo?.disconnect();
 			window.removeEventListener('resize', update);
+			root.removeEventListener('load', onLoad, true);
+			root.removeEventListener('toggle', onToggle, true);
 		};
 	}, [path]);
+
+	// Keep home/info refs in sync on layout updates without disrupting mid-stroll/mid-flee workers;
+	// only prune workers removed from crew or clamp idle workers whose bounds shrank.
+	useEffect(() => {
+		const root = layer.current?.parentElement;
+		if (root) {
+			const base = pageBox(root);
+			homeRef.current = new Map(
+				crew.map(w => [w.key, { x: base.x + w.x, y: base.y + w.y - FIG / 2 }])
+			);
+		}
+		const nextInfo = new Map(crew.map(w => [w.key, w]));
+		infoRef.current = nextInfo;
+
+		stateRef.current.forEach((s, k) => {
+			const w = nextInfo.get(k);
+			if (!w) {
+				window.clearTimeout(s.timer);
+				stateRef.current.delete(k);
+				const el = movers.current.get(k);
+				if (el) resetMoverDom(el);
+				return;
+			}
+			if (s.mode === 'work' && (s.spot < w.lo || s.spot > w.hi)) {
+				const clamped = Math.max(w.lo, Math.min(w.hi, s.spot));
+				s.spot = s.from = s.to = clamped;
+				const el = movers.current.get(k);
+				if (el) {
+					el.style.transition = '';
+					el.style.transform = clamped ? `translateX(${clamped}px)` : '';
+				}
+			}
+		});
+	}, [crew]);
 
 	// Workers off screen stop hammering, so only the ones in view cost anything.
 	useEffect(() => {
@@ -602,18 +729,17 @@ export default function ConstructionCrew() {
 		return () => io.disconnect();
 	}, [crew]);
 
-	// The double take, running away and coming back.
+	// The double take, running away and coming back. Only tears down and resets DOM motion state
+	// on route, filter, or reduced-motion/pointer media changes (not on resize/font re-places).
 	useEffect(() => {
+		void path;
+		void filterEpoch;
+		void mediaEpoch;
 		const root = layer.current?.parentElement;
 		if (!root || prefersReducedMotion()) return;
 		const activeMovers = movers.current;
-		const base = pageBox(root);
-		const home = new Map(
-			crew.map(w => [w.key, { x: base.x + w.x, y: base.y + w.y - FIG / 2 }])
-		);
-		const info = new Map(crew.map(w => [w.key, w]));
+		const state = stateRef.current;
 		const pause = () => 5500 + Math.random() * 4400; // five to nine knocks (1.1s each)
-		const state = new Map<string, Run>();
 		const get = (k: string) => {
 			let s = state.get(k);
 			if (!s)
@@ -682,7 +808,7 @@ export default function ConstructionCrew() {
 		// Back at work, at his current spot. After a stroll he may turn round if his sign still fits.
 		const settle = (k: string, el: HTMLDivElement, turn: boolean) => {
 			const s = get(k);
-			const w = info.get(k);
+			const w = infoRef.current.get(k);
 			s.mode = 'work';
 			s.next = performance.now() + pause();
 			delete el.dataset.move;
@@ -699,7 +825,7 @@ export default function ConstructionCrew() {
 					tagSideFor(w.pose, d),
 					w.signW,
 					obstacles,
-					baseW || base.w
+					baseW || pageBox(root).w
 				);
 			el.dataset.wdir = fits(want)
 				? want
@@ -713,7 +839,7 @@ export default function ConstructionCrew() {
 		const wander = window.setInterval(() => {
 			const now = performance.now();
 			movers.current.forEach((el, k) => {
-				const w = info.get(k);
+				const w = infoRef.current.get(k);
 				const s = get(k);
 				if (!w || w.stay || s.mode !== 'work' || now < s.next) return;
 				if (el.parentElement?.dataset.off !== undefined) return;
@@ -733,7 +859,8 @@ export default function ConstructionCrew() {
 		// Startled: he jumps, his hat pops, "!?", he looks at you, then he legs it.
 		const spook = (k: string, el: HTMLDivElement) => {
 			const s = get(k);
-			const h = home.get(k)!;
+			const h = homeRef.current.get(k);
+			if (!h) return;
 			// Away from the pointer: come at him from his left and he runs right, from his right and
 			// he runs left. Dead centre, he goes the way the pointer was heading.
 			const at = h.x + offset(s); // where he is now
@@ -747,8 +874,9 @@ export default function ConstructionCrew() {
 			el.dataset.face = right ? 'left' : 'right'; // facing the pointer
 			window.clearTimeout(s.timer);
 			s.timer = window.setTimeout(() => {
+				const curHome = homeRef.current.get(k) ?? h;
 				const vw = window.innerWidth;
-				const left = h.x - FIG / 2 - window.scrollX; // his home, on screen
+				const left = curHome.x - FIG / 2 - window.scrollX; // his home, on screen
 				go(k, el, 'flee', right ? vw + 140 - left : -left - 260);
 			}, SPOOK_MS);
 		};
@@ -757,7 +885,7 @@ export default function ConstructionCrew() {
 		// it can only let a worker come back.
 		const check = (moved: boolean) => {
 			movers.current.forEach((el, k) => {
-				const h = home.get(k);
+				const h = homeRef.current.get(k);
 				if (!h) return;
 				const s = get(k);
 				const d = Math.hypot(px - (h.x + offset(s)), py - h.y);
@@ -803,7 +931,7 @@ export default function ConstructionCrew() {
 			cy = e.clientY;
 			sync();
 			movers.current.forEach((el, k) => {
-				const h = home.get(k);
+				const h = homeRef.current.get(k);
 				if (!h || (get(k).mode !== 'work' && get(k).mode !== 'stroll')) return;
 				const s = get(k);
 				if (Math.hypot(px - (h.x + offset(s)), py - h.y) < NEAR) {
@@ -830,21 +958,18 @@ export default function ConstructionCrew() {
 			window.removeEventListener('pointerdown', onDown);
 			window.removeEventListener('scroll', onScroll);
 			state.forEach(s => window.clearTimeout(s.timer));
+			state.clear();
 			touchTimers.forEach(tid => window.clearTimeout(tid));
-			activeMovers.forEach(el => {
-				el.style.transform = '';
-				el.style.transition = '';
-				delete el.dataset.move;
-				delete el.dataset.face;
-				delete el.dataset.wdir;
-			});
+			activeMovers.forEach(resetMoverDom);
 		};
-	}, [crew]);
+	}, [path, filterEpoch, mediaEpoch]);
 
 	// Re-sync if reduced motion is switched on while the page is open.
 	useEffect(
 		() =>
-			watchMedia([REDUCED_MOTION, FINE_POINTER], () => setCrew(c => [...c])),
+			watchMedia([REDUCED_MOTION, FINE_POINTER], () =>
+				setMediaEpoch(n => n + 1)
+			),
 		[]
 	);
 
