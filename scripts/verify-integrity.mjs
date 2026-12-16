@@ -824,7 +824,7 @@ export async function runRoutesCheck() {
 		{
 			cwd: ROOT,
 			env: { ...process.env, NODE_ENV: 'production' },
-			stdio: ['ignore', 'pipe', 'pipe'],
+			stdio: ['ignore', 'ignore', 'pipe'],
 		}
 	);
 	serverProc.stderr.on('data', chunk => stderrChunks.push(chunk.toString()));
@@ -953,17 +953,32 @@ export async function runRoutesCheck() {
 			stderr ? `${err.message}\nServer stderr:\n${stderr}` : err.message
 		);
 	} finally {
-		if (!serverProc.killed) {
-			serverProc.kill('SIGTERM');
+		if (serverProc.exitCode === null && serverProc.signalCode === null) {
 			await new Promise(resolve => {
-				const timer = setTimeout(() => {
-					if (!serverProc.killed) serverProc.kill('SIGKILL');
-					resolve();
-				}, 3_000);
-				serverProc.once('exit', () => {
+				let settled = false;
+				const done = () => {
+					if (settled) return;
+					settled = true;
 					clearTimeout(timer);
 					resolve();
-				});
+				};
+				const timer = setTimeout(() => {
+					if (serverProc.exitCode === null && serverProc.signalCode === null) {
+						try {
+							serverProc.kill('SIGKILL');
+						} catch {
+							// Process may have exited concurrently
+						}
+					}
+					done();
+				}, 3_000);
+				timer.unref?.();
+				serverProc.once('exit', done);
+				try {
+					serverProc.kill('SIGTERM');
+				} catch {
+					done();
+				}
 			});
 		}
 	}
