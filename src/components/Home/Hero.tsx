@@ -30,7 +30,7 @@ export default function Hero() {
 							alt=""
 							width={480}
 							height={480}
-							priority
+							preload
 						/>
 					</div>
 					<h1 className="hello">
@@ -70,7 +70,7 @@ export default function Hero() {
 							width={800}
 							height={1000}
 							sizes="(max-width: 860px) 0px, 304px"
-							priority
+							preload
 						/>
 					</figure>
 				</div>
