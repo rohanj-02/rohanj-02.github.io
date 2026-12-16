@@ -131,8 +131,9 @@ for (const pub of publications) {
 		);
 	}
 	for (const link of otherLinks) {
+		const relation = link.label === 'arXiv' ? 'version of' : 'for';
 		documentLines.push(
-			`- [${pub.title} — ${link.label}](${link.href}): ${link.label} version of the ${pub.venue} paper.`
+			`- [${pub.title} — ${link.label}](${link.href}): ${link.label} ${relation} the ${pub.venue} paper.`
 		);
 	}
 }
