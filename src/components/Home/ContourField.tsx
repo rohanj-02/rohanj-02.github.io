@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { TOPO_BLOB, TOPO_INNER, TOPO_VIEWBOX } from './art';
-import { REDUCED_MOTION, prefersReducedMotion, watchMedia } from '@/lib/motion';
+import { useMotionPreference } from '@/components/Layout/MotionPreference';
 
 /*
  * Points of light that walk along the hero's contour lines, like survey markers being carried
@@ -114,13 +114,13 @@ function tracePart(
 
 export default function ContourField() {
 	const hostRef = useRef<HTMLDivElement>(null);
+	const { paused, ready } = useMotionPreference();
 
 	useEffect(() => {
+		if (!ready || paused) return;
 		const host = hostRef.current;
 		const hero = host?.parentElement;
 		if (!host || !hero) return;
-
-		let teardown: (() => void) | null = null;
 
 		const setup = () => {
 			const L = lines();
@@ -375,21 +375,11 @@ export default function ContourField() {
 			};
 		};
 
-		const sync = () => {
-			if (prefersReducedMotion()) {
-				teardown?.();
-				teardown = null;
-			} else if (!teardown) {
-				teardown = setup();
-			}
-		};
-		sync();
-		const unwatch = watchMedia([REDUCED_MOTION], sync);
+		const teardown = setup();
 		return () => {
-			unwatch();
 			teardown?.();
 		};
-	}, []);
+	}, [paused, ready]);
 
 	return <div className="field" aria-hidden="true" ref={hostRef} />;
 }

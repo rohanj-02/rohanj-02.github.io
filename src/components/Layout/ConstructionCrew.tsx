@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
-import {
-	FINE_POINTER,
-	REDUCED_MOTION,
-	prefersReducedMotion,
-	watchMedia,
-} from '@/lib/motion';
+import { FINE_POINTER, watchMedia } from '@/lib/motion';
+import { useMotionPreference } from './MotionPreference';
 
 /*
  * The construction crew: small workers in crimson hard hats who kneel on parts of the page and
@@ -436,9 +432,24 @@ export default function ConstructionCrew() {
 	}, [crew]);
 
 	// The double take, running away and coming back.
+	const { paused, ready } = useMotionPreference();
+
 	useEffect(() => {
 		const root = layer.current?.parentElement;
-		if (!root || prefersReducedMotion()) return;
+		const resetWorkers = () => {
+			movers.current.forEach(el => {
+				delete el.dataset.move;
+				delete el.dataset.face;
+				el.style.transition = '';
+				el.style.transform = '';
+			});
+		};
+		if (!root || !ready || paused) {
+			resetWorkers();
+			return;
+		}
+		let disposed = false;
+		const touchTimers = new Set<number>();
 		const base = pageBox(root);
 		const home = new Map(
 			crew.map(w => [w.key, { x: base.x + w.x, y: base.y + w.y - FIG / 2 }])
@@ -622,9 +633,11 @@ export default function ConstructionCrew() {
 				const s = get(k);
 				if (Math.hypot(px - (h.x + offset(s)), py - h.y) < NEAR) {
 					spook(k, el);
-					window.setTimeout(() => {
-						if (s.mode === 'away') go(k, el, 'back', s.spot);
+					const tid = window.setTimeout(() => {
+						touchTimers.delete(tid);
+						if (!disposed && s.mode === 'away') go(k, el, 'back', s.spot);
 					}, SPOOK_MS + 2600);
+					touchTimers.add(tid);
 				}
 			});
 		};
@@ -635,6 +648,7 @@ export default function ConstructionCrew() {
 		window.addEventListener('pointerdown', onDown, { passive: true });
 		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => {
+			disposed = true;
 			cancelAnimationFrame(raf);
 			window.clearInterval(wander);
 			window.removeEventListener('pointermove', onMove);
@@ -642,15 +656,14 @@ export default function ConstructionCrew() {
 			window.removeEventListener('pointerdown', onDown);
 			window.removeEventListener('scroll', onScroll);
 			state.forEach(s => window.clearTimeout(s.timer));
+			touchTimers.forEach(tid => window.clearTimeout(tid));
+			touchTimers.clear();
+			resetWorkers();
 		};
-	}, [crew]);
+	}, [crew, paused, ready]);
 
-	// Re-sync if reduced motion is switched on while the page is open.
-	useEffect(
-		() =>
-			watchMedia([REDUCED_MOTION, FINE_POINTER], () => setCrew(c => [...c])),
-		[]
-	);
+	// Re-sync if pointer capability changes while the page is open.
+	useEffect(() => watchMedia([FINE_POINTER], () => setCrew(c => [...c])), []);
 
 	return (
 		<div className="crew" aria-hidden="true" ref={layer}>

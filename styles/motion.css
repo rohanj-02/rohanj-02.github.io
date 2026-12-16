@@ -627,6 +627,11 @@ nav.top .r a[aria-current]:hover {
 		animation: uc-alarm-out 0.35s ease-in both;
 	}
 }
+.site[data-motion='paused'] .cw,
+.site[data-motion='paused'] .cw * {
+	animation: none !important;
+	transition: none !important;
+}
 @keyframes uc-ua {
 	0% {
 		transform: rotate(0deg);
