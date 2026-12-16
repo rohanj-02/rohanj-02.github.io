@@ -37,12 +37,12 @@
     "typescript": "^6.0.3"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,html,css,json,md,yaml,yml,graphql}": [
-      "npm run format"
-    ],
     "*.{js,jsx,ts,tsx}": [
-      "npm run format",
-      "npm run lint"
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{html,css,json,md,yaml,yml,graphql}": [
+      "prettier --write"
     ]
   },
   "engines": {
