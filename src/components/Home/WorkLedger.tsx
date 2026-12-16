@@ -96,17 +96,66 @@ export default function WorkLedger({
 	const exits = useRef<Animation[]>([]);
 	const gen = useRef(0);
 	const mountedAt = useRef(0);
+	const trackRef = useRef(track);
 
 	useEffect(() => {
 		mountedAt.current = performance.now();
+		return () => {
+			gen.current++;
+			exits.current.forEach(a => a.cancel());
+			exits.current = [];
+		};
 	}, []);
 
 	useLayoutEffect(() => {
-		if (track === shown) return;
+		trackRef.current = track;
+	}, [track]);
+
+	useLayoutEffect(() => {
+		const list = listRef.current;
+		const was = before.current;
+		before.current = null;
+		exits.current.forEach(a => a.cancel());
+		exits.current = [];
+		if (!list) return;
+		const visible = (Array.from(list.children) as HTMLElement[]).filter(
+			el => !el.hidden
+		);
+		visible.forEach(el => el.classList.remove('rv'));
+		if (!was || trackRef.current !== shown) return;
+		let n = 0;
+		visible.forEach(el => {
+			const top = was.get(el);
+			if (top === undefined) {
+				el.animate(
+					[
+						{ opacity: 0, transform: 'translateY(12px)' },
+						{ opacity: 1, transform: 'none' },
+					],
+					{
+						duration: 380,
+						delay: 90 + Math.min(n++ * 50, 200),
+						easing: EASE_OUT,
+						fill: 'backwards',
+					}
+				);
+				return;
+			}
+			const dy = top - el.getBoundingClientRect().top;
+			if (Math.abs(dy) > 1)
+				el.animate(
+					[{ transform: `translateY(${dy}px)` }, { transform: 'none' }],
+					{ duration: 420, easing: EASE_OUT }
+				);
+		});
+	}, [shown]);
+
+	useLayoutEffect(() => {
 		const id = ++gen.current;
 		exits.current.forEach(a => a.cancel());
 		exits.current = [];
 		before.current = null;
+		if (track === shown) return;
 		const list = listRef.current;
 		const box = list?.getBoundingClientRect();
 		const instant =
@@ -148,42 +197,6 @@ export default function WorkLedger({
 			() => {}
 		);
 	}, [track, shown]);
-
-	useLayoutEffect(() => {
-		const list = listRef.current;
-		const was = before.current;
-		before.current = null;
-		exits.current.forEach(a => a.cancel());
-		exits.current = [];
-		if (!list || !was) return;
-		let n = 0;
-		(Array.from(list.children) as HTMLElement[]).forEach(el => {
-			if (el.hidden) return;
-			const top = was.get(el);
-			if (top === undefined) {
-				el.classList.remove('rv');
-				el.animate(
-					[
-						{ opacity: 0, transform: 'translateY(12px)' },
-						{ opacity: 1, transform: 'none' },
-					],
-					{
-						duration: 380,
-						delay: 90 + Math.min(n++ * 50, 200),
-						easing: EASE_OUT,
-						fill: 'backwards',
-					}
-				);
-				return;
-			}
-			const dy = top - el.getBoundingClientRect().top;
-			if (Math.abs(dy) > 1)
-				el.animate(
-					[{ transform: `translateY(${dy}px)` }, { transform: 'none' }],
-					{ duration: 420, easing: EASE_OUT }
-				);
-		});
-	}, [shown]);
 
 	return (
 		<section className="paper" id="work" aria-labelledby="work-h">
