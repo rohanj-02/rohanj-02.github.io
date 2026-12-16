@@ -3,6 +3,8 @@
 // Anything marked TODO is a fact that still needs to be filled in.
 
 export const SITE_URL = 'https://rohan-jain.com';
+export const SITE_DATE_CREATED = '2026-12-13';
+export const SITE_DATE_MODIFIED = '2026-12-16';
 
 export const profile = {
 	name: 'Rohan Jain',
@@ -145,6 +147,7 @@ export type Publication = {
 	title: string;
 	authors: string;
 	venue: string;
+	datePublished?: string;
 	links: { label: string; href: string }[];
 	summary: string;
 };
@@ -154,6 +157,7 @@ export const publications: Publication[] = [
 		title: 'EROS: Entity-Driven Controlled Policy Document Summarization',
 		authors: 'Joykirat Singh, Sehban Fazili, Rohan Jain, Md. Shad Akhtar',
 		venue: 'LREC-COLING 2024, Torino, Italy',
+		datePublished: '2024-05',
 		links: [
 			{ label: 'Paper', href: 'https://aclanthology.org/2024.lrec-main.551' },
 			{ label: 'arXiv', href: 'https://arxiv.org/abs/2403.00141' },

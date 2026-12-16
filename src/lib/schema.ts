@@ -1,4 +1,6 @@
 import {
+	SITE_DATE_CREATED,
+	SITE_DATE_MODIFIED,
 	SITE_URL,
 	experience,
 	profile,
@@ -17,12 +19,92 @@ export type JsonLdObject = {
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const IMAGE_EXT_RE = /\.(webp|jpe?g|png|gif)$/i;
+const YEAR_RE = /\b(19|20)\d{2}\b/;
+
+const KNOWN_PROGRAMMING_LANGUAGES: Record<string, string> = {
+	python: 'Python',
+	javascript: 'JavaScript',
+	typescript: 'TypeScript',
+	java: 'Java',
+	'c++': 'C++',
+	c: 'C',
+	'c#': 'C#',
+	go: 'Go',
+	rust: 'Rust',
+	ruby: 'Ruby',
+	php: 'PHP',
+	swift: 'Swift',
+	kotlin: 'Kotlin',
+	scala: 'Scala',
+	r: 'R',
+	matlab: 'MATLAB',
+	sql: 'SQL',
+	shell: 'Shell',
+	bash: 'Bash',
+	dart: 'Dart',
+	julia: 'Julia',
+	cuda: 'CUDA',
+};
 
 function clean(value?: string): string | undefined {
 	if (!value) return undefined;
 	const trimmed = value.trim();
 	if (!trimmed || isPlaceholder(trimmed)) return undefined;
 	return trimmed;
+}
+
+function extractYear(value?: string): string | undefined {
+	const cleaned = clean(value);
+	if (!cleaned) return undefined;
+	const match = cleaned.match(YEAR_RE);
+	return match ? match[0] : undefined;
+}
+
+function resolveProgrammingLanguages(project: ProjectSlug): string[] {
+	const explicit = (project.programmingLanguage || [])
+		.map(lang => clean(lang))
+		.filter((lang): lang is string => Boolean(lang));
+	if (explicit.length > 0) {
+		return Array.from(new Set(explicit));
+	}
+
+	const inferred: string[] = [];
+	for (const tech of project.technologies || []) {
+		const cleaned = clean(tech);
+		if (!cleaned) continue;
+		const canonical = KNOWN_PROGRAMMING_LANGUAGES[cleaned.toLowerCase()];
+		if (canonical && !inferred.includes(canonical)) {
+			inferred.push(canonical);
+		}
+	}
+	return inferred;
+}
+
+function buildCompactPersonNode(): Record<string, unknown> {
+	return {
+		'@type': 'Person',
+		'@id': PERSON_ID,
+		name: profile.name,
+		url: SITE_URL,
+	};
+}
+
+function buildPublicationAuthors(authors: string): Record<string, unknown>[] {
+	const parsed = authors
+		.split(',')
+		.map(name => clean(name))
+		.filter((name): name is string => Boolean(name));
+
+	if (parsed.length === 0) {
+		return [{ '@id': PERSON_ID }];
+	}
+
+	const profileNameLower = profile.name.trim().toLowerCase();
+	return parsed.map(name =>
+		name.toLowerCase() === profileNameLower
+			? { '@id': PERSON_ID }
+			: { '@type': 'Person', name }
+	);
 }
 
 function buildPersonNode(): Record<string, unknown> {
@@ -140,6 +222,7 @@ function buildPublicationNodes(): Record<string, unknown>[] {
 	return publications.map((pub, idx) => {
 		const primaryLink = pub.links[0]?.href;
 		const otherLinks = pub.links.slice(1).map(l => l.href);
+		const datePublished = clean(pub.datePublished);
 		return {
 			'@type': 'ScholarlyArticle',
 			'@id': `${SITE_URL}/#publication-${idx + 1}`,
@@ -147,10 +230,11 @@ function buildPublicationNodes(): Record<string, unknown>[] {
 			headline: pub.title,
 			description: pub.summary,
 			isPartOf: {
-				'@type': 'PublicationEvent',
+				'@type': 'PublicationVolume',
 				name: pub.venue,
 			},
-			author: { '@id': PERSON_ID },
+			author: buildPublicationAuthors(pub.authors),
+			...(datePublished ? { datePublished } : {}),
 			...(primaryLink ? { url: primaryLink } : {}),
 			...(otherLinks.length > 0 ? { sameAs: otherLinks } : {}),
 		};
@@ -169,6 +253,8 @@ export function buildHomeJsonLd(pageTitle: string): JsonLdObject {
 				url: SITE_URL,
 				name: pageTitle,
 				description: profile.description,
+				dateCreated: SITE_DATE_CREATED,
+				dateModified: SITE_DATE_MODIFIED,
 				isPartOf: { '@id': WEBSITE_ID },
 				mainEntity: { '@id': PERSON_ID },
 			},
@@ -189,6 +275,7 @@ export function buildProjectsJsonLd(
 		'@context': 'https://schema.org',
 		'@graph': [
 			buildWebSiteNode(),
+			buildCompactPersonNode(),
 			{
 				'@type': 'CollectionPage',
 				'@id': `${pageUrl}#webpage`,
@@ -250,6 +337,10 @@ export function buildProjectDetailJsonLd(project: ProjectSlug): JsonLdObject {
 		url: absoluteUrl(doc),
 	}));
 	const technologies = (project.technologies || []).filter(Boolean);
+	const dateCreated = extractYear(project.year);
+	const programmingLanguage = github
+		? resolveProgrammingLanguages(project)
+		: [];
 
 	const workNode: Record<string, unknown> = {
 		'@type': github ? 'SoftwareSourceCode' : 'CreativeWork',
@@ -257,14 +348,11 @@ export function buildProjectDetailJsonLd(project: ProjectSlug): JsonLdObject {
 		name: project.name,
 		url: pageUrl,
 		description,
-		author: {
-			'@type': 'Person',
-			'@id': PERSON_ID,
-			name: profile.name,
-			url: SITE_URL,
-		},
+		author: { '@id': PERSON_ID },
 		isPartOf: { '@id': WEBSITE_ID },
+		...(dateCreated ? { dateCreated } : {}),
 		...(github ? { codeRepository: github } : {}),
+		...(programmingLanguage.length > 0 ? { programmingLanguage } : {}),
 		...(website ? { sameAs: website } : {}),
 		...(validImages.length === 1
 			? { image: validImages[0] }
@@ -278,6 +366,8 @@ export function buildProjectDetailJsonLd(project: ProjectSlug): JsonLdObject {
 	return {
 		'@context': 'https://schema.org',
 		'@graph': [
+			buildWebSiteNode(),
+			buildCompactPersonNode(),
 			workNode,
 			{
 				'@type': 'BreadcrumbList',

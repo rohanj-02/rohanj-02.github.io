@@ -29,6 +29,7 @@ export type Project = {
 	website?: string;
 	github?: string;
 	technologies?: string[];
+	programmingLanguage?: string[];
 	/** "recent" projects are case studies; "earlier" is 2020–21 work. */
 	era?: 'recent' | 'earlier';
 	year?: string;

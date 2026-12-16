@@ -15,5 +15,6 @@
 	"next": "TODO: one line on what you would try next.",
 	"images": [],
 	"github": "https://github.com/MasterKinjalk/Binocular",
-	"technologies": ["PyTorch", "SAM3", "DINOv3", "U-Net"]
+	"technologies": ["PyTorch", "SAM3", "DINOv3", "U-Net"],
+	"programmingLanguage": ["Python"]
 }
