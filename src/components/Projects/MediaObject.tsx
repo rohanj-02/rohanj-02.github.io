@@ -196,7 +196,7 @@ export default function MediaObject({
 			) : isDocsPath(filePath) ? (
 				<motion.div
 					{...mediaProps}
-					className={`${className} dark bg-secondary flex flex-col items-center justify-center p-8 text-center`}
+					className={`${className} dark flex flex-col items-center justify-center p-8 text-center`}
 				>
 					<h2 className="doc-preview-title text-2xl font-semibold mb-4 text-primary">
 						Document Preview
