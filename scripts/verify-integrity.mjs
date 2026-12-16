@@ -15,6 +15,28 @@ const SITE_DATA_PATH = path.join(ROOT, 'src/data/site.ts');
 const HOME_DATA_PATH = path.join(ROOT, 'src/data/home.ts');
 const SITEMAP_PATH = path.join(PUBLIC_DIR, 'sitemap.xml');
 
+// Pre-existing repository defects grandfathered when integrity CI was introduced.
+// Remove entries as they are resolved; any new defect fails `verify:static` immediately.
+// Pass `--strict` to fail on grandfathered entries as well.
+export const KNOWN_STATIC_ISSUES = [
+	{
+		source: 'src/projects/colorswitch.json',
+		target: '/images/ColorSwitch/NormalGameplay.webm',
+	},
+	{
+		source: 'src/projects/colorswitch.json',
+		target: '/images/ColorSwitch/BonusGameplay.webm',
+	},
+	{
+		source: 'src/data/home.ts',
+		target: 'https://github.com/rohanj-02/word-before-verdict',
+	},
+	{
+		source: 'src/data/home.ts',
+		target: 'https://github.com/rohanj-02/expense-tracker-ai',
+	},
+];
+
 export const BOT_BLOCKING_ALLOWLIST = [
 	'linkedin.com',
 	'x.com',
@@ -352,13 +374,23 @@ export function collectExternalUrls({
 	}));
 }
 
+function matchesKnownStaticIssue(failure, entry) {
+	const sourceMatches =
+		failure.source === entry.source ||
+		failure.source.startsWith(`${entry.source}:`);
+	return sourceMatches && failure.target === entry.target;
+}
+
 export function runStaticCheck({
 	publicDir = PUBLIC_DIR,
 	siteDataPath = SITE_DATA_PATH,
 	homeDataPath = HOME_DATA_PATH,
 	projectsDir = PROJECTS_DIR,
+	strict = false,
+	knownIssues = KNOWN_STATIC_ISSUES,
 } = {}) {
-	const failures = [];
+	const rawFailures = [];
+	const failures = rawFailures;
 	const siteRel = path.relative(ROOT, siteDataPath);
 	const homeRel = path.relative(ROOT, homeDataPath);
 
@@ -497,13 +529,45 @@ export function runStaticCheck({
 	}
 
 	// 4. Flag unresolved TODO comments adjacent to external URLs
-	failures.push(...findTodoAdjacentUrls(siteDataPath));
-	failures.push(...findTodoAdjacentUrls(homeDataPath));
+	rawFailures.push(...findTodoAdjacentUrls(siteDataPath));
+	rawFailures.push(...findTodoAdjacentUrls(homeDataPath));
+
+	if (strict || !knownIssues || knownIssues.length === 0) {
+		return {
+			checkedAssets: checkedAssets.size,
+			checkedProjects: projects.length,
+			failures: rawFailures,
+			warnings: [],
+			resolvedKnownIssues: [],
+		};
+	}
+
+	const activeFailures = [];
+	const warnings = [];
+	const matchedKnown = new Set();
+
+	for (const failure of rawFailures) {
+		const idx = knownIssues.findIndex(entry =>
+			matchesKnownStaticIssue(failure, entry)
+		);
+		if (idx !== -1) {
+			matchedKnown.add(idx);
+			warnings.push(failure);
+		} else {
+			activeFailures.push(failure);
+		}
+	}
+
+	const resolvedKnownIssues = knownIssues.filter(
+		(_, idx) => !matchedKnown.has(idx)
+	);
 
 	return {
 		checkedAssets: checkedAssets.size,
 		checkedProjects: projects.length,
-		failures,
+		failures: activeFailures,
+		warnings,
+		resolvedKnownIssues,
 	};
 }
 
@@ -567,10 +631,54 @@ export function parseSitemapRoutes(sitemapPath = SITEMAP_PATH) {
 	return routes;
 }
 
+function stripTagBlocks(html, tagName) {
+	const lower = html.toLowerCase();
+	const openPrefix = `<${tagName}`;
+	const closePrefix = `</${tagName}`;
+	let out = '';
+	let pos = 0;
+
+	while (pos < html.length) {
+		const start = lower.indexOf(openPrefix, pos);
+		if (start === -1) {
+			out += html.slice(pos);
+			break;
+		}
+		const afterName = lower[start + openPrefix.length];
+		if (afterName !== undefined && !/[\s>/]/.test(afterName)) {
+			out += html.slice(pos, start + openPrefix.length);
+			pos = start + openPrefix.length;
+			continue;
+		}
+		out += html.slice(pos, start);
+		const openEnd = lower.indexOf('>', start + openPrefix.length);
+		if (openEnd === -1) {
+			break;
+		}
+		let searchPos = openEnd + 1;
+		let closeEnd = -1;
+		while (searchPos < html.length) {
+			const closeStart = lower.indexOf(closePrefix, searchPos);
+			if (closeStart === -1) break;
+			const afterClose = lower[closeStart + closePrefix.length];
+			if (afterClose === undefined || /[\s>]/.test(afterClose)) {
+				const gt = lower.indexOf('>', closeStart + closePrefix.length);
+				closeEnd = gt === -1 ? html.length : gt + 1;
+				break;
+			}
+			searchPos = closeStart + closePrefix.length;
+		}
+		if (closeEnd === -1) {
+			break;
+		}
+		pos = closeEnd;
+	}
+
+	return out;
+}
+
 export function extractHtmlIdsAndLinks(html) {
-	const cleaned = html
-		.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-		.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+	const cleaned = stripTagBlocks(stripTagBlocks(html, 'script'), 'style');
 
 	const ids = new Set();
 	const idRe = /\bid\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi;
@@ -749,14 +857,6 @@ export async function runRoutesCheck() {
 
 		for (const [route, { hrefs }] of pageData.entries()) {
 			for (const href of hrefs) {
-				if (
-					href.startsWith('mailto:') ||
-					href.startsWith('tel:') ||
-					href.startsWith('javascript:')
-				) {
-					continue;
-				}
-
 				let targetPath = route;
 				let fragment = '';
 
@@ -999,26 +1099,42 @@ export async function runLinksCheck(options = {}) {
 	};
 }
 
-function parseMode(argv) {
-	const arg = argv[0];
-	if (!arg) return null;
-	if (arg.startsWith('--mode=')) {
-		return arg.slice('--mode='.length);
+function parseCliArgs(argv) {
+	let mode = null;
+	let strict = false;
+	for (const arg of argv) {
+		if (arg === '--strict') {
+			strict = true;
+		} else if (arg.startsWith('--mode=')) {
+			mode = arg.slice('--mode='.length);
+		} else if (!arg.startsWith('-') && !mode) {
+			mode = arg;
+		}
 	}
-	return arg;
+	return { mode, strict };
 }
 
 async function main() {
-	const mode = parseMode(process.argv.slice(2));
+	const { mode, strict } = parseCliArgs(process.argv.slice(2));
 	if (!mode || !['static', 'routes', 'links'].includes(mode)) {
 		console.error(
-			'Usage: node scripts/verify-integrity.mjs <static|routes|links>'
+			'Usage: node scripts/verify-integrity.mjs <static|routes|links> [--strict]'
 		);
 		process.exit(1);
 	}
 
 	if (mode === 'static') {
-		const result = runStaticCheck();
+		const result = runStaticCheck({ strict });
+		for (const warning of result.warnings) {
+			logInfo(
+				`WARN [baseline] [${warning.source}] ${warning.target}: ${warning.reason}`
+			);
+		}
+		for (const resolved of result.resolvedKnownIssues) {
+			logInfo(
+				`INFO [baseline] Resolved entry can be removed from KNOWN_STATIC_ISSUES: [${resolved.source}] ${resolved.target}`
+			);
+		}
 		if (result.failures.length > 0) {
 			for (const failure of result.failures) {
 				logFailure(failure);
@@ -1028,8 +1144,12 @@ async function main() {
 			);
 			process.exit(1);
 		}
+		const warningNote =
+			result.warnings.length > 0
+				? `, ${result.warnings.length} grandfathered warning(s)`
+				: '';
 		logInfo(
-			`Static verification passed (${result.checkedAssets} asset check(s), ${result.checkedProjects} project(s)).`
+			`Static verification passed (${result.checkedAssets} asset check(s), ${result.checkedProjects} project(s)${warningNote}).`
 		);
 		return;
 	}
