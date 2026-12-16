@@ -17,7 +17,7 @@ export default function Diagram({ kind }: { kind: DiagramKind }) {
 		if (!svg || prefersReducedMotion() || !('IntersectionObserver' in window))
 			return;
 
-		let state: 'idle' | 'armed' | 'done' = 'idle';
+		let done = false;
 		let first = true;
 		let timer = 0;
 		let drawn: SVGGeometryElement[] = [];
@@ -42,7 +42,6 @@ export default function Diagram({ kind }: { kind: DiagramKind }) {
 			});
 			faded.forEach(el => el.setAttribute('data-fade', ''));
 			svg.classList.add('draw');
-			state = 'armed';
 		};
 		const draw = () => {
 			void svg.getBoundingClientRect();
@@ -52,7 +51,7 @@ export default function Diagram({ kind }: { kind: DiagramKind }) {
 				el.style.strokeDashoffset = '0';
 			});
 			svg.classList.add('go');
-			state = 'done';
+			done = true;
 			timer = window.setTimeout(clean, 1400);
 		};
 		const clean = () => {
@@ -69,25 +68,23 @@ export default function Diagram({ kind }: { kind: DiagramKind }) {
 			([e]) => {
 				const wasFirst = first;
 				first = false;
-				if (!e.isIntersecting || state === 'done') return;
-				if (wasFirst && state === 'idle') {
-					state = 'done'; // already on screen when the page loaded
+				if (!e.isIntersecting || done) return;
+				if (wasFirst) {
+					done = true; // already on screen when the page loaded
 					io.disconnect();
 					return;
 				}
-				if (state === 'idle') arm();
-				if (e.intersectionRatio >= 0.25) {
-					draw();
-					io.disconnect();
-				}
+				arm();
+				draw();
+				io.disconnect();
 			},
-			{ threshold: [0, 0.25] }
+			{ threshold: 0.05 }
 		);
 		io.observe(svg);
 		return () => {
 			io.disconnect();
 			clearTimeout(timer);
-			if (state !== 'idle') clean();
+			if (done) clean();
 		};
 	}, []);
 
