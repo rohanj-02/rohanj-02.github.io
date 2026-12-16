@@ -45,8 +45,7 @@ function AnimatedGif({
 	const imgRef = useRef<HTMLImageElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
-	const isPaused =
-		userPaused ?? (Boolean(poster) || Boolean(prefersReducedMotion));
+	const isPaused = userPaused ?? Boolean(prefersReducedMotion);
 	const frameCaptured = capturedSrc === filePath;
 
 	const captureFirstFrame = useCallback(() => {

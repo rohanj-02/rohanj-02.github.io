@@ -94,7 +94,7 @@ function MediaCarouselWrapper({ media, slug, projectName, mediaMeta }: Props) {
 				<div ref={inlineContainerRef}>
 					<MediaCarousel
 						style={{ aspectRatio: '16 / 10' }}
-						objectFit="contain"
+						objectFit="cover"
 						showFullScreenButton={true}
 						setOpen={handleOpenChange}
 						fullscreenButtonRef={fullscreenButtonRef}
