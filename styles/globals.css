@@ -175,6 +175,7 @@
 	*::before,
 	*::after {
 		animation-duration: 0.01ms !important;
+		animation-timeline: auto !important;
 		transition-duration: 0.01ms !important;
 	}
 }
