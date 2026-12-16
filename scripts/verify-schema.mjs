@@ -127,8 +127,6 @@ function assertValidGraph(label, jsonLd) {
 	);
 }
 
-const ISO_DATE_RE = /^\d{4}(-\d{2}(-\d{2})?)?$/;
-
 const { SITE_URL, profile } = loadTsModule(path.join(SRC_DIR, 'data/site.ts'));
 const { buildHomeJsonLd, buildProjectsJsonLd, buildProjectDetailJsonLd } =
 	loadTsModule(path.join(SRC_DIR, 'lib/schema.ts'));
@@ -147,19 +145,15 @@ const profilePage = homeJsonLd['@graph'].find(
 	n => n['@type'] === 'ProfilePage'
 );
 assert.ok(profilePage, '/: ProfilePage node missing');
-assert.match(
-	String(profilePage.dateCreated),
-	ISO_DATE_RE,
-	'/: ProfilePage.dateCreated must be ISO 8601'
+assert.equal(
+	profilePage.dateCreated,
+	undefined,
+	'/: ProfilePage must not emit hard-coded dateCreated'
 );
-assert.match(
-	String(profilePage.dateModified),
-	ISO_DATE_RE,
-	'/: ProfilePage.dateModified must be ISO 8601'
-);
-assert.ok(
-	String(profilePage.dateCreated) <= String(profilePage.dateModified),
-	'/: ProfilePage.dateCreated must be <= dateModified'
+assert.equal(
+	profilePage.dateModified,
+	undefined,
+	'/: ProfilePage must not emit hard-coded dateModified'
 );
 
 const articles = homeJsonLd['@graph'].filter(
@@ -177,15 +171,15 @@ for (const article of articles) {
 		'PublicationEvent',
 		'/: ScholarlyArticle must not use PublicationEvent'
 	);
-	assert.match(
-		String(article.datePublished),
-		ISO_DATE_RE,
-		`/: ScholarlyArticle "${article.name}" datePublished must be ISO 8601`
-	);
 }
 
 const eros = articles.find(a => String(a.name).startsWith('EROS:'));
 assert.ok(eros, '/: EROS ScholarlyArticle missing');
+assert.equal(
+	eros.datePublished,
+	undefined,
+	'/: EROS must not emit unbacked datePublished'
+);
 assert.ok(Array.isArray(eros.author), '/: EROS author must be an array');
 assert.equal(eros.author.length, 4, '/: EROS must list all 4 authors');
 assert.deepEqual(eros.author, [
@@ -252,11 +246,16 @@ for (const project of projects) {
 				workNode.codeRepository.length > 0,
 			`${route}: SoftwareSourceCode must include codeRepository`
 		);
-		assert.ok(
-			Array.isArray(workNode.programmingLanguage) &&
-				workNode.programmingLanguage.length > 0,
-			`${route}: SoftwareSourceCode must include programmingLanguage`
-		);
+		if (workNode.programmingLanguage !== undefined) {
+			assert.ok(
+				Array.isArray(workNode.programmingLanguage) &&
+					workNode.programmingLanguage.length > 0 &&
+					workNode.programmingLanguage.every(
+						lang => typeof lang === 'string' && lang.length > 0
+					),
+				`${route}: SoftwareSourceCode programmingLanguage must be a non-empty string array when present`
+			);
+		}
 	}
 	if (workNode.dateCreated !== undefined) {
 		assert.match(
@@ -271,8 +270,22 @@ for (const project of projects) {
 const binocularWork = buildProjectDetailJsonLd(projectMap.get('binocular'))[
 	'@graph'
 ].find(n => n['@type'] === 'SoftwareSourceCode');
-assert.deepEqual(binocularWork.programmingLanguage, ['Python']);
+assert.equal(
+	binocularWork.programmingLanguage,
+	undefined,
+	'/projects/binocular: must not emit unbacked programmingLanguage'
+);
 assert.equal(binocularWork.dateCreated, '2026');
+
+const colorswitchWork = buildProjectDetailJsonLd(projectMap.get('colorswitch'))[
+	'@graph'
+].find(n => n['@type'] === 'SoftwareSourceCode');
+assert.deepEqual(colorswitchWork.programmingLanguage, ['Java']);
+
+const styraWork = buildProjectDetailJsonLd(projectMap.get('styra'))[
+	'@graph'
+].find(n => n['@type'] === 'SoftwareSourceCode');
+assert.deepEqual(styraWork.programmingLanguage, ['JavaScript', 'Python']);
 
 const railtecWork = buildProjectDetailJsonLd(projectMap.get('railtec'))[
 	'@graph'

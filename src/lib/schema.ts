@@ -1,6 +1,4 @@
 import {
-	SITE_DATE_CREATED,
-	SITE_DATE_MODIFIED,
 	SITE_URL,
 	experience,
 	profile,
@@ -61,13 +59,6 @@ function extractYear(value?: string): string | undefined {
 }
 
 function resolveProgrammingLanguages(project: ProjectSlug): string[] {
-	const explicit = (project.programmingLanguage || [])
-		.map(lang => clean(lang))
-		.filter((lang): lang is string => Boolean(lang));
-	if (explicit.length > 0) {
-		return Array.from(new Set(explicit));
-	}
-
 	const inferred: string[] = [];
 	for (const tech of project.technologies || []) {
 		const cleaned = clean(tech);
@@ -222,7 +213,6 @@ function buildPublicationNodes(): Record<string, unknown>[] {
 	return publications.map((pub, idx) => {
 		const primaryLink = pub.links[0]?.href;
 		const otherLinks = pub.links.slice(1).map(l => l.href);
-		const datePublished = clean(pub.datePublished);
 		return {
 			'@type': 'ScholarlyArticle',
 			'@id': `${SITE_URL}/#publication-${idx + 1}`,
@@ -234,7 +224,6 @@ function buildPublicationNodes(): Record<string, unknown>[] {
 				name: pub.venue,
 			},
 			author: buildPublicationAuthors(pub.authors),
-			...(datePublished ? { datePublished } : {}),
 			...(primaryLink ? { url: primaryLink } : {}),
 			...(otherLinks.length > 0 ? { sameAs: otherLinks } : {}),
 		};
@@ -253,8 +242,6 @@ export function buildHomeJsonLd(pageTitle: string): JsonLdObject {
 				url: SITE_URL,
 				name: pageTitle,
 				description: profile.description,
-				dateCreated: SITE_DATE_CREATED,
-				dateModified: SITE_DATE_MODIFIED,
 				isPartOf: { '@id': WEBSITE_ID },
 				mainEntity: { '@id': PERSON_ID },
 			},
