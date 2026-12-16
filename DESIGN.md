@@ -230,7 +230,7 @@ The one organic shape is the portrait: a soft, lopsided blob from Rohan's own SV
 Solid, quiet and singular: one per screen.
 
 - **Primary** ("Email me"): Brass fill, Paddock Green text, 600 weight, 50px tall, 24px side padding, 4px radius. Hover brightens about 8%. Focus ring: 2px Brass on green.
-- **Secondary actions** (LinkedIn, GitHub, Résumé (PDF)) are underlined text links in Chalk with 12px vertical padding for a 44px+ target; hover turns them Brass.
+- **Secondary actions** (LinkedIn, GitHub, Résumé (PDF) in the cover; all published profile links plus Résumé (PDF) in the contact band) are underlined text links in Chalk with 12px vertical padding for a 44px+ target; hover turns them Brass.
 - **Copy address** (contact band): outlined in Chalk at low strength, 50px tall; announces "Address copied" to screen readers.
 
 ### Filter tabs
@@ -251,7 +251,7 @@ The portrait clipped to the blob, placed right of the opening statement. Its alt
 
 ### Contact band
 
-Paddock Green Lifted, a Brass hairline on top, a Besley headline in Brass ("Hiring for Summer 2027?"), the email address in Besley as a link, then Copy address, LinkedIn, GitHub and Résumé (PDF).
+Paddock Green Lifted, a Brass hairline on top, a Besley headline in Brass ("Hiring for Summer 2027?"), the email address in Besley as a link, then Copy address, all published non-email profile links from `src/data/site.ts` (LinkedIn, GitHub, Google Scholar, alphaXiv, X, Hugging Face, Instagram) and Résumé (PDF).
 
 ## Motion
 
