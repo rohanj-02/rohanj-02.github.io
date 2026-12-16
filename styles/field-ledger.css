@@ -209,19 +209,31 @@ nav.top .r a[aria-current] {
 .cw[data-dark] .cw-tag {
 	background: color-mix(in oklab, var(--ground) 88%, transparent);
 }
-.cw[data-tag='right'] .cw-tag {
+.cw[data-tag='right'] .cw-tag,
+.cw:not([data-pose='stand']) .cw-move[data-wdir='left'] .cw-tag {
 	right: auto;
 	left: 54px;
 	transform-origin: 0 100%;
 }
-/* Standing: the sign is the thing he's nailing up, level with his hammer. */
-.cw[data-pose='stand'] .cw-tag {
-	bottom: 20px;
-	right: 47px;
+.cw:not([data-pose='stand']) .cw-move[data-wdir='right'] .cw-tag {
+	left: auto;
+	right: 54px;
+	transform-origin: 100% 100%;
 }
-.cw[data-pose='stand'][data-tag='right'] .cw-tag {
+/* Standing: the sign is the thing he's nailing up, level with his hammer. */
+.cw[data-pose='stand'] .cw-tag,
+.cw[data-pose='stand'] .cw-move[data-wdir='left'] .cw-tag {
+	bottom: 20px;
+	left: auto;
+	right: 47px;
+	transform-origin: 100% 100%;
+}
+.cw[data-pose='stand'][data-tag='right'] .cw-tag,
+.cw[data-pose='stand'] .cw-move[data-wdir='right'] .cw-tag {
+	bottom: 20px;
 	right: auto;
 	left: 47px;
+	transform-origin: 0 100%;
 }
 /* The sign is what he's saying while he works: it closes as soon as he moves (a stroll, a
    fright, a run) and pops back up when he gets back to work. */

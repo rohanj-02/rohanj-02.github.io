@@ -95,7 +95,7 @@ const SPOTS: Spot[] = [
 	},
 	{
 		page: /^\/$/,
-		sel: '#work ol.ledger > li:not([hidden]) figure.art',
+		sel: '#work ol.ledger > li:not([hidden]) figure.art:not(.wide)',
 		pose: 'kneel',
 		dir: 'left',
 		nth: 1,
@@ -117,13 +117,13 @@ const SPOTS: Spot[] = [
 	},
 	{
 		page: /^\/$/,
-		sel: '.contact .row',
+		sel: '.contact .wrap',
 		pose: 'stand',
 		dir: 'left',
 		at: 'top',
-		x: 0.5,
-		dy: 10,
-		narrow: { x: 0.98, dy: 4 }, // phones: at the end of the row, clear of the address
+		x: 0.96,
+		dy: 0,
+		narrow: { x: 0.98, dy: 0 }, // phones: clear top margin above the heading and address
 		tag: 'Hammering out the details',
 	},
 	// Projects archive: on the cards, not the headings.
@@ -224,6 +224,13 @@ const SPOOK_MS = 620; // the double take before he runs
 const WANDER = 110; // how far either side of his spot he may wander, px
 const STROLL = 38; // walking speed between jobs, px per second: an amble
 
+type Rect = {
+	left: number;
+	top: number;
+	right: number;
+	bottom: number;
+};
+
 type Placed = {
 	key: string;
 	x: number; // feet, relative to the site root
@@ -240,7 +247,25 @@ type Placed = {
 	/** How far left (negative) and right he can wander and still be on his edge. */
 	lo: number;
 	hi: number;
+	/** Estimated sign width in px, reused when checking stroll direction flips. */
+	signW: number;
 };
+
+type Placement = {
+	crew: Placed[];
+	obstacles: Rect[];
+	baseW: number;
+};
+
+const PROTECTED_SEL =
+	'a.em, .contact .row, .nums dl, .case-related-all, .case-toc, nav.top, nav a';
+const CLEAR_PAD = 4;
+const EDGE_MARGIN = 4;
+const SHIFT_STEP = 16;
+
+const otherDir = (d: Dir): Dir => (d === 'left' ? 'right' : 'left');
+const tagSideFor = (pose: Pose, dir: Dir): Dir =>
+	pose === 'stand' ? dir : otherDir(dir);
 
 /** An element's box in document coordinates, from layout offsets: transforms (the rise-in
  * reveals) and scrolling don't move it, so the workers stay put. */
@@ -256,8 +281,94 @@ function pageBox(el: HTMLElement) {
 	return { x, y, w: el.offsetWidth, h: el.offsetHeight };
 }
 
-function place(path: string, root: HTMLElement): Placed[] {
+function elementRects(el: HTMLElement, base: { x: number; y: number }): Rect[] {
+	if (el.closest('[hidden]')) return [];
+	const style = getComputedStyle(el);
+	if (style.display === 'none' || style.visibility === 'hidden') return [];
+	if (style.display === 'inline' && el.parentElement) {
+		const pb = pageBox(el.parentElement);
+		const pr = el.parentElement.getBoundingClientRect();
+		const rects = Array.from(el.getClientRects()).filter(
+			q => q.width > 0 && q.height > 0
+		);
+		if (rects.length) {
+			return rects.map(q => ({
+				left: pb.x + q.left - pr.left - base.x,
+				top: pb.y + q.top - pr.top - base.y,
+				right: pb.x + q.right - pr.left - base.x,
+				bottom: pb.y + q.bottom - pr.top - base.y,
+			}));
+		}
+	}
+	if (!el.offsetWidth && !el.offsetHeight) return [];
+	const b = pageBox(el);
+	return [
+		{
+			left: b.x - base.x,
+			top: b.y - base.y,
+			right: b.x - base.x + b.w,
+			bottom: b.y - base.y + b.h,
+		},
+	];
+}
+
+function workerCombinedBox(
+	x: number,
+	y: number,
+	pose: Pose,
+	tagSide: Dir,
+	signW: number
+): Rect {
+	const figLeft = x - FIG / 2;
+	const figRight = x + FIG / 2;
+	const figTop = y - FIG;
+	const figBottom = y;
+	const gap = pose === 'stand' ? 47 : 54;
+	const tagLeft = tagSide === 'left' ? figRight - gap - signW : figLeft + gap;
+	const tagRight = tagSide === 'left' ? figRight - gap : figLeft + gap + signW;
+	return {
+		left: Math.min(figLeft, tagLeft),
+		top: figTop,
+		right: Math.max(figRight, tagRight),
+		bottom: figBottom,
+	};
+}
+
+function intersects(a: Rect, b: Rect, pad = CLEAR_PAD): boolean {
+	return (
+		a.left < b.right + pad &&
+		a.right > b.left - pad &&
+		a.top < b.bottom + pad &&
+		a.bottom > b.top - pad
+	);
+}
+
+function isPlacementClear(
+	x: number,
+	y: number,
+	pose: Pose,
+	tagSide: Dir,
+	signW: number,
+	obstacles: Rect[],
+	baseW: number
+): boolean {
+	const box = workerCombinedBox(x, y, pose, tagSide, signW);
+	if (box.left < EDGE_MARGIN || box.right > baseW - EDGE_MARGIN) return false;
+	return !obstacles.some(r => intersects(box, r));
+}
+
+function place(path: string, root: HTMLElement): Placement {
 	const base = pageBox(root);
+	const narrow = window.innerWidth <= 600;
+	const seen = new Set<HTMLElement>();
+	const obstacles: Rect[] = [];
+	const addProtected = (el: HTMLElement) => {
+		if (seen.has(el)) return;
+		seen.add(el);
+		obstacles.push(...elementRects(el, base));
+	};
+	root.querySelectorAll<HTMLElement>(PROTECTED_SEL).forEach(addProtected);
+
 	const out: Placed[] = [];
 	const add = (key: string, el: HTMLElement, s: Omit<Spot, 'page' | 'sel'>) => {
 		if (!el.offsetParent || !el.offsetWidth) return; // hidden (filtered out, display: none)
@@ -266,7 +377,12 @@ function place(path: string, root: HTMLElement): Placed[] {
 			const n = el.querySelector(s.need);
 			if (!n || getComputedStyle(n).visibility === 'hidden') return;
 		}
-		if (window.innerWidth <= 600 && s.narrow) s = { ...s, ...s.narrow };
+		// Protect visible non-card-wrapper links inside this anchor container.
+		el.querySelectorAll<HTMLElement>(
+			'a:not(.archive-card-link):not(.case-related-card)'
+		).forEach(addProtected);
+
+		if (narrow && s.narrow) s = { ...s, ...s.narrow };
 		const b = pageBox(el);
 		let left = b.x;
 		let width = b.w;
@@ -285,24 +401,77 @@ function place(path: string, root: HTMLElement): Placed[] {
 			}
 		}
 		const edge = s.at === 'top' ? top + 4 : b.y + b.h - 3;
-		let x = left + width * s.x - base.x;
-		x = Math.max(8 + FIG / 2, Math.min(base.w - 8 - FIG / 2, x));
+		const y = edge - base.y + (s.dy ?? 0);
+		const minEdgeX = Math.max(left - base.x + FIG / 2 + 6, 8 + FIG / 2);
+		const maxEdgeX = Math.min(
+			left + width - base.x - FIG / 2 - 6,
+			base.w - 8 - FIG / 2
+		);
+		const prefX = Math.max(
+			8 + FIG / 2,
+			Math.min(base.w - 8 - FIG / 2, left + width * s.x - base.x)
+		);
 		const pose = s.pose ?? 'kneel';
-		let dir: Dir = s.dir ?? 'right';
-		const other = (d: Dir): Dir => (d === 'left' ? 'right' : 'left');
-		let tagSide = pose === 'stand' ? dir : other(dir);
-		// Turn him round if his sign would run off the edge of the page.
-		if (
-			(tagSide === 'left' && x < 220) ||
-			(tagSide === 'right' && x > base.w - 220)
-		) {
-			dir = other(dir);
-			tagSide = other(tagSide);
+		const prefDir: Dir = s.dir ?? 'right';
+		const signW = s.tag.length * (narrow ? 7.4 : 8.6) + 22;
+
+		const tryAt = (
+			cx: number
+		): { x: number; dir: Dir; tagSide: Dir } | null => {
+			for (const d of [prefDir, otherDir(prefDir)] as Dir[]) {
+				const ts = tagSideFor(pose, d);
+				if (isPlacementClear(cx, y, pose, ts, signW, obstacles, base.w)) {
+					return { x: cx, dir: d, tagSide: ts };
+				}
+			}
+			return null;
+		};
+
+		let chosen = tryAt(prefX);
+		if (!chosen && maxEdgeX >= minEdgeX) {
+			const maxSpan = Math.max(prefX - minEdgeX, maxEdgeX - prefX);
+			for (
+				let delta = SHIFT_STEP;
+				delta <= maxSpan + SHIFT_STEP;
+				delta += SHIFT_STEP
+			) {
+				const candidates = [prefX - delta, prefX + delta].filter(
+					cx => cx >= minEdgeX && cx <= maxEdgeX
+				);
+				for (const cx of candidates) {
+					chosen = tryAt(cx);
+					if (chosen) break;
+				}
+				if (chosen) break;
+			}
 		}
+		if (!chosen) return;
+
+		const { x, dir, tagSide } = chosen;
+		let lo = Math.min(0, Math.max(-WANDER, minEdgeX - x));
+		let hi = Math.max(0, Math.min(WANDER, maxEdgeX - x));
+		// He carries his sign as he wanders: keep it on the page and clear of protected boxes.
+		const box = workerCombinedBox(x, y, pose, tagSide, signW);
+		const relLeft = box.left - x;
+		const relRight = box.right - x;
+		lo = Math.max(lo, EDGE_MARGIN - relLeft - x);
+		hi = Math.min(hi, base.w - EDGE_MARGIN - relRight - x);
+		for (const r of obstacles) {
+			if (box.top >= r.bottom + CLEAR_PAD || box.bottom <= r.top - CLEAR_PAD)
+				continue;
+			if (r.right + CLEAR_PAD <= box.left) {
+				lo = Math.max(lo, r.right + CLEAR_PAD - (x + relLeft));
+			} else if (r.left - CLEAR_PAD >= box.right) {
+				hi = Math.min(hi, r.left - CLEAR_PAD - (x + relRight));
+			}
+		}
+		lo = Math.min(0, lo);
+		hi = Math.max(0, hi);
+
 		out.push({
 			key,
 			x,
-			y: edge - base.y + (s.dy ?? 0),
+			y,
 			tag: s.tag,
 			dark: !!el.closest('.dark'),
 			pose,
@@ -310,30 +479,10 @@ function place(path: string, root: HTMLElement): Placed[] {
 			tagSide,
 			delay: -((key.length * 173 + x) % 1100),
 			stay: !!s.stay,
-			lo: Math.min(
-				0,
-				Math.max(
-					-WANDER,
-					Math.max(left - base.x + FIG / 2 + 6, 8 + FIG / 2) - x
-				)
-			),
-			hi: Math.max(
-				0,
-				Math.min(
-					WANDER,
-					Math.min(left + width - base.x - FIG / 2 - 6, base.w - 8 - FIG / 2) -
-						x
-				)
-			),
+			lo,
+			hi,
+			signW,
 		});
-		// He carries his sign as he wanders: keep it on the page. (Its width is estimated from
-		// the text, so nothing has to be measured.)
-		const me = out[out.length - 1];
-		const signW = s.tag.length * (window.innerWidth <= 600 ? 6.8 : 7.8) + 18;
-		if (tagSide === 'left') me.lo = Math.max(me.lo, 62 + signW - x);
-		else me.hi = Math.min(me.hi, base.w - 62 - signW - x);
-		me.lo = Math.min(0, me.lo);
-		me.hi = Math.max(0, me.hi);
 	};
 	const oops: Placed[] = [];
 	Array.from(root.querySelectorAll<HTMLElement>('[data-placeholder]'))
@@ -362,7 +511,7 @@ function place(path: string, root: HTMLElement): Placed[] {
 		if (picked.some(q => Math.abs(q.y - w.y) < MIN_GAP)) continue;
 		picked.push(w);
 	}
-	return picked;
+	return { crew: picked, obstacles, baseW: base.w };
 }
 
 type Mode = 'work' | 'spook' | 'flee' | 'away' | 'back' | 'stroll';
@@ -386,6 +535,10 @@ export default function ConstructionCrew() {
 	const layer = useRef<HTMLDivElement>(null);
 	const [crew, setCrew] = useState<Placed[]>([]);
 	const movers = useRef(new Map<string, HTMLDivElement>());
+	const layoutRef = useRef<{ obstacles: Rect[]; baseW: number }>({
+		obstacles: [],
+		baseW: 0,
+	});
 
 	// Find the spots, and keep them in place as the layout changes (filters, fonts, resizes).
 	useEffect(() => {
@@ -393,14 +546,21 @@ export default function ConstructionCrew() {
 		if (!root) return;
 		let last = '';
 		let raf = 0;
+		let cancelled = false;
 		const update = () => {
+			if (cancelled) return;
 			cancelAnimationFrame(raf);
 			raf = requestAnimationFrame(() => {
+				if (cancelled) return;
 				const next = place(path, root);
-				const key = JSON.stringify(next);
+				layoutRef.current = {
+					obstacles: next.obstacles,
+					baseW: next.baseW,
+				};
+				const key = JSON.stringify(next.crew);
 				if (key !== last) {
 					last = key;
-					setCrew(next);
+					setCrew(next.crew);
 				}
 			});
 		};
@@ -408,15 +568,22 @@ export default function ConstructionCrew() {
 		const ro = new ResizeObserver(update);
 		ro.observe(root);
 		window.addEventListener('resize', update);
-		const t = window.setInterval(() => {
-			if (!document.hidden) update();
-		}, 2500);
+		const ledger = root.querySelector('#work ol.ledger');
+		const mo = ledger ? new MutationObserver(update) : null;
+		if (ledger && mo) {
+			mo.observe(ledger, {
+				subtree: true,
+				attributes: true,
+				attributeFilter: ['hidden'],
+			});
+		}
 		document.fonts?.ready.then(update);
 		return () => {
+			cancelled = true;
 			cancelAnimationFrame(raf);
 			ro.disconnect();
+			mo?.disconnect();
 			window.removeEventListener('resize', update);
-			window.clearInterval(t);
 		};
 	}, [path]);
 
@@ -439,6 +606,7 @@ export default function ConstructionCrew() {
 	useEffect(() => {
 		const root = layer.current?.parentElement;
 		if (!root || prefersReducedMotion()) return;
+		const activeMovers = movers.current;
 		const base = pageBox(root);
 		const home = new Map(
 			crew.map(w => [w.key, { x: base.x + w.x, y: base.y + w.y - FIG / 2 }])
@@ -511,7 +679,7 @@ export default function ConstructionCrew() {
 			}, ms);
 		};
 
-		// Back at work, at his current spot. After a stroll he may turn round.
+		// Back at work, at his current spot. After a stroll he may turn round if his sign still fits.
 		const settle = (k: string, el: HTMLDivElement, turn: boolean) => {
 			const s = get(k);
 			const w = info.get(k);
@@ -520,7 +688,24 @@ export default function ConstructionCrew() {
 			delete el.dataset.move;
 			delete el.dataset.face;
 			if (!w || !turn) return;
-			el.dataset.wdir = Math.random() < 0.5 ? 'left' : 'right';
+			const want: Dir = Math.random() < 0.5 ? 'left' : 'right';
+			const { obstacles, baseW } = layoutRef.current;
+			const atX = w.x + s.spot;
+			const fits = (d: Dir) =>
+				isPlacementClear(
+					atX,
+					w.y,
+					w.pose,
+					tagSideFor(w.pose, d),
+					w.signW,
+					obstacles,
+					baseW || base.w
+				);
+			el.dataset.wdir = fits(want)
+				? want
+				: fits(otherDir(want))
+					? otherDir(want)
+					: w.dir;
 		};
 
 		// Between bouts of hammering, he gets up, walks a few steps along his edge, and starts
@@ -610,6 +795,7 @@ export default function ConstructionCrew() {
 			cx = cy = -1e5;
 			schedule(false);
 		};
+		const touchTimers = new Set<number>();
 		// Touch: a tap near a worker startles him; he comes back by himself.
 		const onDown = (e: PointerEvent) => {
 			if (e.pointerType !== 'touch') return;
@@ -622,9 +808,11 @@ export default function ConstructionCrew() {
 				const s = get(k);
 				if (Math.hypot(px - (h.x + offset(s)), py - h.y) < NEAR) {
 					spook(k, el);
-					window.setTimeout(() => {
+					const tid = window.setTimeout(() => {
+						touchTimers.delete(tid);
 						if (s.mode === 'away') go(k, el, 'back', s.spot);
 					}, SPOOK_MS + 2600);
+					touchTimers.add(tid);
 				}
 			});
 		};
@@ -642,6 +830,14 @@ export default function ConstructionCrew() {
 			window.removeEventListener('pointerdown', onDown);
 			window.removeEventListener('scroll', onScroll);
 			state.forEach(s => window.clearTimeout(s.timer));
+			touchTimers.forEach(tid => window.clearTimeout(tid));
+			activeMovers.forEach(el => {
+				el.style.transform = '';
+				el.style.transition = '';
+				delete el.dataset.move;
+				delete el.dataset.face;
+				delete el.dataset.wdir;
+			});
 		};
 	}, [crew]);
 
