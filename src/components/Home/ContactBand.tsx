@@ -2,8 +2,9 @@ import { contactSection } from '@/data/home';
 import { profile, socials, hasResume, RESUME_PATH } from '@/data/site';
 import CopyButton from './CopyButton';
 
-const linkedin = socials.find(s => s.kind === 'linkedin');
-const github = socials.find(s => s.kind === 'github');
+const profileLinks = socials.filter(
+	s => s.kind !== 'email' && /^https?:\/\//i.test(s.href)
+);
 
 export default function ContactBand() {
 	return (
@@ -18,8 +19,11 @@ export default function ContactBand() {
 				</p>
 				<div className="row">
 					<CopyButton text={profile.email} />
-					{linkedin && <a href={linkedin.href}>LinkedIn</a>}
-					{github && <a href={github.href}>GitHub</a>}
+					{profileLinks.map(social => (
+						<a key={social.kind} href={social.href}>
+							{social.name}
+						</a>
+					))}
 					{hasResume && <a href={RESUME_PATH}>Résumé (PDF)</a>}
 				</div>
 				<p className="aside">{contactSection.offClock}</p>
