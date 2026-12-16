@@ -30,6 +30,15 @@
 	--topo: #56688a;
 	--tint: 0%;
 }
+[data-theme='racing'],
+[data-theme='brewster'],
+[data-theme='jade'],
+[data-theme='highland'] {
+	--metal-text: initial;
+	--on-metal: initial;
+	--topo: initial;
+	--tint: initial;
+}
 [data-theme='racing'] {
 	--ground: #04392d;
 	--g2: #0b4a3b;

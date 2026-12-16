@@ -22,6 +22,8 @@ type Props = {
 	showFullScreenButton?: boolean;
 	setOpen?: (arg0: boolean) => void;
 	fullscreenButtonRef?: React.RefObject<HTMLButtonElement | null>;
+	pausedByPath: Record<string, boolean>;
+	onToggleGifPause: (filePath: string, nextPaused: boolean) => void;
 };
 
 const fadeInDistance = 200;
@@ -68,6 +70,8 @@ function MediaCarousel({
 	showFullScreenButton = false,
 	setOpen,
 	fullscreenButtonRef,
+	pausedByPath,
+	onToggleGifPause,
 }: Props) {
 	const mediaIndex = wrap(0, media.length, page);
 	const currentFilePath = media[mediaIndex];
@@ -153,6 +157,8 @@ function MediaCarousel({
 						slideIndex={mediaIndex}
 						meta={currentMeta}
 						mediaProps={mediaProps as unknown as MotionProps}
+						gifPaused={pausedByPath[currentFilePath]}
+						onToggleGifPause={onToggleGifPause}
 					/>
 				</AnimatePresence>
 				{hasMultiple && (
@@ -180,7 +186,7 @@ function MediaCarousel({
 						ref={fullscreenButtonRef}
 						type="button"
 						aria-label="Open fullscreen media viewer"
-						className={`${styles.fullscreen} bg-secondary text-primary w-10 h-10 rounded-md transition duration-200 shadow-md hover:bg-primary hover:text-accent`}
+						className={`${styles.fullscreen} border border-primary/25 bg-secondary text-primary w-10 h-10 rounded-md transition duration-200 shadow-md hover:bg-primary hover:text-accent`}
 						onClick={() => setOpen(true)}
 					>
 						<BsFullscreen
