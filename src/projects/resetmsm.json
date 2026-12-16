@@ -4,7 +4,9 @@
 	"images": ["/images/ResetMSM.webp"],
 	"mediaMeta": {
 		"/images/ResetMSM.webp": {
-			"alt": "Reset MSM yoga and personal wellness booking platform screenshot"
+			"alt": "Reset MSM yoga and personal wellness booking platform screenshot",
+			"width": 1348,
+			"height": 947
 		}
 	},
 	"website": "https://www.resetmsm.com",

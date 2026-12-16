@@ -4,7 +4,9 @@
 	"images": ["/images/Library/Library-Cover.webp"],
 	"mediaMeta": {
 		"/images/Library/Library-Cover.webp": {
-			"alt": "Library Portal Revamp IIITD cover image built with Svelte, Sapper, and Drupal"
+			"alt": "Library Portal Revamp IIITD cover image built with Svelte, Sapper, and Drupal",
+			"width": 1600,
+			"height": 824
 		}
 	},
 	"website": "",

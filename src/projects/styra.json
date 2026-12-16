@@ -11,22 +11,34 @@
 	],
 	"mediaMeta": {
 		"/images/Styra/Styra-Cover.webp": {
-			"alt": "Styra Chrome extension cover image"
+			"alt": "Styra Chrome extension cover image",
+			"width": 1330,
+			"height": 645
 		},
 		"/images/Styra/Styra-1.webp": {
-			"alt": "Styra Chrome extension screenshot 1"
+			"alt": "Styra Chrome extension screenshot 1",
+			"width": 409,
+			"height": 605
 		},
 		"/images/Styra/Styra-2.webp": {
-			"alt": "Styra Chrome extension screenshot 2"
+			"alt": "Styra Chrome extension screenshot 2",
+			"width": 480,
+			"height": 671
 		},
 		"/images/Styra/Styra-3.webp": {
-			"alt": "Styra Chrome extension screenshot 3"
+			"alt": "Styra Chrome extension screenshot 3",
+			"width": 484,
+			"height": 675
 		},
 		"/images/Styra/Styra-4.webp": {
-			"alt": "Styra Chrome extension screenshot 4"
+			"alt": "Styra Chrome extension screenshot 4",
+			"width": 455,
+			"height": 675
 		},
 		"/images/Styra/Styra-5.webp": {
-			"alt": "Styra Chrome extension screenshot 5"
+			"alt": "Styra Chrome extension screenshot 5",
+			"width": 405,
+			"height": 598
 		}
 	},
 	"website": "https://devpost.com/software/styra",

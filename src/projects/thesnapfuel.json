@@ -14,29 +14,45 @@
 	"mediaMeta": {
 		"/images/TheSnapFuel/LandingAnimation.gif": {
 			"alt": "The Snap Fuel landing animation",
-			"poster": "/images/TheSnapFuel/LandingAnimation-poster.webp"
+			"poster": "/images/TheSnapFuel/LandingAnimation-poster.webp",
+			"width": 1524,
+			"height": 976
 		},
 		"/images/TheSnapFuel/HowItWorksAnimation.gif": {
 			"alt": "The Snap Fuel how it works animation",
-			"poster": "/images/TheSnapFuel/HowItWorksAnimation-poster.webp"
+			"poster": "/images/TheSnapFuel/HowItWorksAnimation-poster.webp",
+			"width": 1524,
+			"height": 976
 		},
 		"/images/TheSnapFuel/SnapFuel1.jpg": {
-			"alt": "The Snap Fuel Next.js web application screenshot 1"
+			"alt": "The Snap Fuel Next.js web application screenshot 1",
+			"width": 2560,
+			"height": 1444
 		},
 		"/images/TheSnapFuel/SnapFuel2.jpg": {
-			"alt": "The Snap Fuel Next.js web application screenshot 2"
+			"alt": "The Snap Fuel Next.js web application screenshot 2",
+			"width": 1528,
+			"height": 973
 		},
 		"/images/TheSnapFuel/SnapFuel3.jpg": {
-			"alt": "The Snap Fuel Next.js web application screenshot 3"
+			"alt": "The Snap Fuel Next.js web application screenshot 3",
+			"width": 1525,
+			"height": 977
 		},
 		"/images/TheSnapFuel/SnapFuel4.jpg": {
-			"alt": "The Snap Fuel Next.js web application screenshot 4"
+			"alt": "The Snap Fuel Next.js web application screenshot 4",
+			"width": 1525,
+			"height": 977
 		},
 		"/images/TheSnapFuel/SnapFuel5.jpg": {
-			"alt": "The Snap Fuel Next.js web application screenshot 5"
+			"alt": "The Snap Fuel Next.js web application screenshot 5",
+			"width": 1525,
+			"height": 977
 		},
 		"/images/TheSnapFuel/SnapFuel6.jpg": {
-			"alt": "The Snap Fuel Next.js web application screenshot 6"
+			"alt": "The Snap Fuel Next.js web application screenshot 6",
+			"width": 1525,
+			"height": 977
 		}
 	},
 	"technologies": ["Nextjs", "Tailwind"],

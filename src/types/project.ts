@@ -11,6 +11,10 @@ export type MediaMeta = {
 	alt?: string;
 	/** Static first-frame poster image path for animated GIFs when paused. */
 	poster?: string;
+	/** Intrinsic image width in pixels. */
+	width?: number;
+	/** Intrinsic image height in pixels. */
+	height?: number;
 	/** Accessible aria-label for video elements. */
 	label?: string;
 	/** Collapsible visual description for video slides. */
