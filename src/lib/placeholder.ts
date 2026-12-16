@@ -3,8 +3,7 @@
 export const isPlaceholder = (value?: string): boolean =>
 	!!value && value.trim().startsWith('TODO');
 
-export const showPlaceholders =
-	process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production';
+const showPlaceholders = process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production';
 
 /** Returns the value if it should be rendered, otherwise undefined. */
 export const visible = (value?: string): string | undefined => {
