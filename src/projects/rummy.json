@@ -10,10 +10,14 @@
 	],
 	"mediaMeta": {
 		"/images/Rummy/Homescreen.webp": {
-			"alt": "Rummy home screen screenshot"
+			"alt": "Rummy home screen screenshot",
+			"width": 1669,
+			"height": 939
 		},
 		"/images/Rummy/Gamescreen.webp": {
-			"alt": "Rummy game screen screenshot"
+			"alt": "Rummy game screen screenshot",
+			"width": 1694,
+			"height": 987
 		},
 		"/images/Rummy/HowToPlay.mp4": {
 			"label": "Rummy how to play video",

@@ -4,7 +4,9 @@
 	"images": ["/images/Memboro/Memboro.webp"],
 	"mediaMeta": {
 		"/images/Memboro/Memboro.webp": {
-			"alt": "Memboro creator and fan social media platform screenshot"
+			"alt": "Memboro creator and fan social media platform screenshot",
+			"width": 1038,
+			"height": 529
 		}
 	},
 	"website": "https://www.memboro.com",

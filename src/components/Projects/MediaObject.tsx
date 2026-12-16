@@ -24,12 +24,20 @@ function AnimatedGif({
 	alt,
 	className,
 	mediaProps,
+	loading,
+	fetchPriority,
+	width,
+	height,
 }: {
 	filePath: string;
 	poster?: string;
 	alt: string;
 	className: string;
 	mediaProps: MotionProps;
+	loading: 'eager' | 'lazy';
+	fetchPriority?: 'high' | 'low' | 'auto';
+	width?: number;
+	height?: number;
 }) {
 	const prefersReducedMotion = useReducedMotion();
 	const [userPaused, setUserPaused] = useState<boolean | null>(null);
@@ -69,13 +77,16 @@ function AnimatedGif({
 	return (
 		<motion.div
 			{...mediaProps}
-			className="relative w-full min-h-64 h-full flex items-center justify-center"
+			className="relative w-full h-full min-h-0 flex items-center justify-center"
 		>
 			{poster ? (
 				<img
 					src={isPaused ? poster : filePath}
 					alt={alt}
-					loading="lazy"
+					loading={loading}
+					fetchPriority={fetchPriority}
+					width={width}
+					height={height}
 					className={className}
 				/>
 			) : (
@@ -85,7 +96,10 @@ function AnimatedGif({
 							ref={imgRef}
 							src={filePath}
 							alt={alt}
-							loading="lazy"
+							loading={loading}
+							fetchPriority={fetchPriority}
+							width={width}
+							height={height}
 							onLoad={captureFirstFrame}
 							className={isPaused ? `${className} opacity-0` : className}
 						/>
@@ -119,9 +133,12 @@ export default function MediaObject({
 	slideIndex,
 	meta,
 }: Props) {
+	const isHeroSlide = slideIndex === 0;
+	const loading: 'eager' | 'lazy' = isHeroSlide ? 'eager' : 'lazy';
+	const fetchPriority: 'high' | undefined = isHeroSlide ? 'high' : undefined;
 	const className = `${
 		objectFit === 'cover' ? 'object-cover' : 'object-contain'
-	} w-full min-h-64 h-full`;
+	} w-full h-full min-h-0`;
 	const videoLabel =
 		meta?.label || meta?.alt || `${projectName} video ${slideIndex + 1}`;
 	const {
@@ -137,7 +154,7 @@ export default function MediaObject({
 	void _onDragEnd;
 
 	return (
-		<div className="min-h-64 h-full w-full flex flex-col">
+		<div className="h-full w-full min-h-0 flex flex-col">
 			{isGifPath(filePath) ? (
 				<AnimatedGif
 					filePath={filePath}
@@ -145,13 +162,20 @@ export default function MediaObject({
 					alt={alt}
 					className={className}
 					mediaProps={mediaProps}
+					loading={loading}
+					fetchPriority={fetchPriority}
+					width={meta?.width}
+					height={meta?.height}
 				/>
 			) : isImagePath(filePath) ? (
 				<motion.img
 					{...mediaProps}
 					src={filePath}
 					alt={alt}
-					loading="lazy"
+					loading={loading}
+					fetchPriority={fetchPriority}
+					width={meta?.width}
+					height={meta?.height}
 					className={className}
 				/>
 			) : isVideoPath(filePath) ? (
