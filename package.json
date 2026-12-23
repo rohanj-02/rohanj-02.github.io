@@ -11,7 +11,10 @@
     "lint": "eslint . --fix",
     "verify:schema": "node scripts/verify-schema.mjs",
     "prepare": "husky",
-    "prebuild": "node scripts/sitemap.mjs && node scripts/llms.mjs"
+    "prebuild": "node scripts/sitemap.mjs && node scripts/llms.mjs",
+    "verify:static": "node scripts/verify-integrity.mjs static",
+    "verify:routes": "node scripts/verify-integrity.mjs routes",
+    "verify:links": "node scripts/verify-integrity.mjs links"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
