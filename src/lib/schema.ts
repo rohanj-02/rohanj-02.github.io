@@ -17,7 +17,6 @@ export type JsonLdObject = {
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const IMAGE_EXT_RE = /\.(webp|jpe?g|png|gif)$/i;
-const YEAR_RE = /\b(19|20)\d{2}\b/;
 
 const KNOWN_PROGRAMMING_LANGUAGES: Record<string, string> = {
 	python: 'Python',
@@ -51,13 +50,6 @@ function clean(value?: string): string | undefined {
 	return trimmed;
 }
 
-function extractYear(value?: string): string | undefined {
-	const cleaned = clean(value);
-	if (!cleaned) return undefined;
-	const match = cleaned.match(YEAR_RE);
-	return match ? match[0] : undefined;
-}
-
 function resolveProgrammingLanguages(project: ProjectSlug): string[] {
 	const inferred: string[] = [];
 	for (const tech of project.technologies || []) {
@@ -80,9 +72,12 @@ function buildCompactPersonNode(): Record<string, unknown> {
 	};
 }
 
-function buildPublicationAuthors(authors: string): Record<string, unknown>[] {
-	const parsed = authors
-		.split(',')
+function buildPublicationAuthors(
+	authors: string | readonly string[]
+): Record<string, unknown>[] {
+	const rawList: readonly string[] =
+		typeof authors === 'string' ? authors.split(',') : authors;
+	const parsed = rawList
 		.map(name => clean(name))
 		.filter((name): name is string => Boolean(name));
 
@@ -220,7 +215,7 @@ function buildPublicationNodes(): Record<string, unknown>[] {
 			headline: pub.title,
 			description: pub.summary,
 			isPartOf: {
-				'@type': 'PublicationVolume',
+				'@type': 'CreativeWork',
 				name: pub.venue,
 			},
 			author: buildPublicationAuthors(pub.authors),
@@ -324,7 +319,6 @@ export function buildProjectDetailJsonLd(project: ProjectSlug): JsonLdObject {
 		url: absoluteUrl(doc),
 	}));
 	const technologies = (project.technologies || []).filter(Boolean);
-	const dateCreated = extractYear(project.year);
 	const programmingLanguage = github
 		? resolveProgrammingLanguages(project)
 		: [];
@@ -337,7 +331,6 @@ export function buildProjectDetailJsonLd(project: ProjectSlug): JsonLdObject {
 		description,
 		author: { '@id': PERSON_ID },
 		isPartOf: { '@id': WEBSITE_ID },
-		...(dateCreated ? { dateCreated } : {}),
 		...(github ? { codeRepository: github } : {}),
 		...(programmingLanguage.length > 0 ? { programmingLanguage } : {}),
 		...(website ? { sameAs: website } : {}),

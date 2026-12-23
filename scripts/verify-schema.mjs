@@ -127,7 +127,9 @@ function assertValidGraph(label, jsonLd) {
 	);
 }
 
-const { SITE_URL, profile } = loadTsModule(path.join(SRC_DIR, 'data/site.ts'));
+const { SITE_URL, profile, publications } = loadTsModule(
+	path.join(SRC_DIR, 'data/site.ts')
+);
 const { buildHomeJsonLd, buildProjectsJsonLd, buildProjectDetailJsonLd } =
 	loadTsModule(path.join(SRC_DIR, 'lib/schema.ts'));
 
@@ -163,31 +165,45 @@ assert.ok(articles.length >= 1, '/: expected at least one ScholarlyArticle');
 for (const article of articles) {
 	assert.equal(
 		article.isPartOf?.['@type'],
-		'PublicationVolume',
-		`/: ScholarlyArticle "${article.name}" isPartOf must be PublicationVolume`
+		'CreativeWork',
+		`/: ScholarlyArticle "${article.name}" isPartOf must be CreativeWork`
 	);
 	assert.notEqual(
 		article.isPartOf?.['@type'],
 		'PublicationEvent',
 		'/: ScholarlyArticle must not use PublicationEvent'
 	);
+	assert.notEqual(
+		article.isPartOf?.['@type'],
+		'PublicationVolume',
+		'/: ScholarlyArticle must not use PublicationVolume for conference venues'
+	);
 }
 
 const eros = articles.find(a => String(a.name).startsWith('EROS:'));
-assert.ok(eros, '/: EROS ScholarlyArticle missing');
+const erosSource = publications.find(p => String(p.title).startsWith('EROS:'));
+assert.ok(eros && erosSource, '/: EROS ScholarlyArticle missing');
 assert.equal(
 	eros.datePublished,
 	undefined,
 	'/: EROS must not emit unbacked datePublished'
 );
 assert.ok(Array.isArray(eros.author), '/: EROS author must be an array');
-assert.equal(eros.author.length, 4, '/: EROS must list all 4 authors');
-assert.deepEqual(eros.author, [
-	{ '@type': 'Person', name: 'Joykirat Singh' },
-	{ '@type': 'Person', name: 'Sehban Fazili' },
-	{ '@id': PERSON_ID },
-	{ '@type': 'Person', name: 'Md. Shad Akhtar' },
-]);
+const expectedErosAuthors = erosSource.authors
+	.split(',')
+	.map(name => name.trim())
+	.filter(Boolean)
+	.map(name =>
+		name.toLowerCase() === profile.name.trim().toLowerCase()
+			? { '@id': PERSON_ID }
+			: { '@type': 'Person', name }
+	);
+assert.equal(
+	eros.author.length,
+	expectedErosAuthors.length,
+	'/: EROS must list all authors from site.ts'
+);
+assert.deepEqual(eros.author, expectedErosAuthors);
 
 // 2. Validate projects index route (/projects)
 const projectsJsonLd = buildProjectsJsonLd(
@@ -257,13 +273,11 @@ for (const project of projects) {
 			);
 		}
 	}
-	if (workNode.dateCreated !== undefined) {
-		assert.match(
-			String(workNode.dateCreated),
-			/^\d{4}$/,
-			`${route}: dateCreated must be a 4-digit year`
-		);
-	}
+	assert.equal(
+		workNode.dateCreated,
+		undefined,
+		`${route}: must not infer dateCreated from course/work period year`
+	);
 }
 
 // Specific project edge-case assertions
@@ -275,7 +289,6 @@ assert.equal(
 	undefined,
 	'/projects/binocular: must not emit unbacked programmingLanguage'
 );
-assert.equal(binocularWork.dateCreated, '2026');
 
 const colorswitchWork = buildProjectDetailJsonLd(projectMap.get('colorswitch'))[
 	'@graph'
@@ -286,20 +299,6 @@ const styraWork = buildProjectDetailJsonLd(projectMap.get('styra'))[
 	'@graph'
 ].find(n => n['@type'] === 'SoftwareSourceCode');
 assert.deepEqual(styraWork.programmingLanguage, ['JavaScript', 'Python']);
-
-const railtecWork = buildProjectDetailJsonLd(projectMap.get('railtec'))[
-	'@graph'
-].find(n => n['@type'] === 'CreativeWork');
-assert.equal(railtecWork.dateCreated, '2026');
-
-const ifindWork = buildProjectDetailJsonLd(projectMap.get('ifind'))[
-	'@graph'
-].find(n => n['@type'] === 'CreativeWork');
-assert.equal(
-	ifindWork.dateCreated,
-	undefined,
-	'/projects/ifind: placeholder year must not emit dateCreated'
-);
 
 process.stdout.write(
 	`Verified JSON-LD graphs for /, /projects, and ${projects.length} project routes.\n`
