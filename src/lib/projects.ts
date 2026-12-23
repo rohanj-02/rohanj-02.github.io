@@ -12,12 +12,6 @@ const RECENT = [
 	'railtec',
 	'ifind',
 ];
-const FEATURED = [
-	'binocular',
-	'word-before-the-verdict',
-	'expense-extractor',
-	'ifind',
-];
 const EARLIER = [
 	'thesnapfuel',
 	'styra',
@@ -44,10 +38,6 @@ export function getProjectData(slug: string): ProjectSlug {
 }
 
 const load = (slugs: string[]) => slugs.map(getProjectData);
-
-export function getFeaturedProjects(): ProjectSlug[] {
-	return load(FEATURED);
-}
 
 export function getRecentProjects(): ProjectSlug[] {
 	return load(RECENT);
