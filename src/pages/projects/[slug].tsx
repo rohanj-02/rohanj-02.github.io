@@ -78,7 +78,9 @@ export default function Project({
 		[data]
 	);
 	const hasTech = Boolean(data.technologies && data.technologies.length > 0);
-	const hasLinks = Boolean(data.link || data.website || visible(data.github));
+	const hasLinks = Boolean(
+		data.link || data.linkedin || data.website || visible(data.github)
+	);
 	const hasMedia = media.length > 0;
 
 	const sections = useMemo<SectionNavItem[]>(() => {
@@ -295,6 +297,7 @@ export default function Project({
 										<div className="case-links-wrap">
 											<ProjectLinks
 												link={data.link}
+												linkedin={data.linkedin}
 												website={data.website}
 												github={visible(data.github)}
 											/>
