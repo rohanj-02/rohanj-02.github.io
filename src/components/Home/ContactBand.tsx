@@ -8,6 +8,8 @@ const github = socials.find(s => s.kind === 'github');
 export default function ContactBand() {
 	return (
 		<section className="contact dark" id="contact" aria-labelledby="c-h">
+			{/* Preserve legacy #contact-me outreach links */}
+			<span id="contact-me" className="contact-anchor" aria-hidden="true" />
 			<div className="wrap">
 				<h2 id="c-h">{contactSection.title}</h2>
 				<p>
