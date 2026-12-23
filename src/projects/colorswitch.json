@@ -12,19 +12,29 @@
 	],
 	"mediaMeta": {
 		"/images/ColorSwitch/Landing-Landscape.webp": {
-			"alt": "Color Switch landing screen screenshot"
+			"alt": "Color Switch landing screen screenshot",
+			"width": 516,
+			"height": 294
 		},
 		"/images/ColorSwitch/Gameplay.webp": {
-			"alt": "Color Switch gameplay screenshot"
+			"alt": "Color Switch gameplay screenshot",
+			"width": 474,
+			"height": 694
 		},
 		"/images/ColorSwitch/PauseMenu.webp": {
-			"alt": "Color Switch pause menu screenshot"
+			"alt": "Color Switch pause menu screenshot",
+			"width": 476,
+			"height": 691
 		},
 		"/images/ColorSwitch/Continue.webp": {
-			"alt": "Color Switch continue screen screenshot"
+			"alt": "Color Switch continue screen screenshot",
+			"width": 473,
+			"height": 696
 		},
 		"/images/ColorSwitch/ConfirmExit.webp": {
-			"alt": "Color Switch confirm exit screen screenshot"
+			"alt": "Color Switch confirm exit screen screenshot",
+			"width": 522,
+			"height": 749
 		},
 		"/images/ColorSwitch/NormalGameplay.mp4": {
 			"label": "Color Switch normal gameplay video",

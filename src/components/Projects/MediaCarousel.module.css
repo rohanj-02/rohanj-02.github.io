@@ -1,4 +1,6 @@
 .example-container {
+	width: 100%;
+	min-height: 16rem;
 	overflow-x: hidden;
 	overflow-y: visible;
 	position: relative;

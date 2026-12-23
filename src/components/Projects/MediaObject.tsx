@@ -26,6 +26,10 @@ function AnimatedGif({
 	alt,
 	className,
 	mediaProps,
+	loading,
+	fetchPriority,
+	width,
+	height,
 	gifPaused,
 	onToggleGifPause,
 }: {
@@ -34,6 +38,10 @@ function AnimatedGif({
 	alt: string;
 	className: string;
 	mediaProps: MotionProps;
+	loading: 'eager' | 'lazy';
+	fetchPriority?: 'high' | 'low' | 'auto';
+	width?: number;
+	height?: number;
 	gifPaused?: boolean;
 	onToggleGifPause: (filePath: string, nextPaused: boolean) => void;
 }) {
@@ -74,13 +82,16 @@ function AnimatedGif({
 	return (
 		<motion.div
 			{...mediaProps}
-			className="relative w-full min-h-64 h-full flex items-center justify-center"
+			className="relative w-full h-full min-h-0 flex items-center justify-center"
 		>
 			{poster ? (
 				<img
 					src={isPaused ? poster : filePath}
 					alt={alt}
-					loading="lazy"
+					loading={loading}
+					fetchPriority={fetchPriority}
+					width={width}
+					height={height}
 					className={className}
 				/>
 			) : (
@@ -90,7 +101,10 @@ function AnimatedGif({
 							ref={imgRef}
 							src={filePath}
 							alt={alt}
-							loading="lazy"
+							loading={loading}
+							fetchPriority={fetchPriority}
+							width={width}
+							height={height}
 							onLoad={captureFirstFrame}
 							className={isPaused ? `${className} opacity-0` : className}
 						/>
@@ -126,9 +140,12 @@ export default function MediaObject({
 	gifPaused,
 	onToggleGifPause,
 }: Props) {
+	const isHeroSlide = slideIndex === 0;
+	const loading: 'eager' | 'lazy' = isHeroSlide ? 'eager' : 'lazy';
+	const fetchPriority: 'high' | undefined = isHeroSlide ? 'high' : undefined;
 	const className = `${
 		objectFit === 'cover' ? 'object-cover' : 'object-contain'
-	} w-full min-h-64 h-full`;
+	} w-full h-full min-h-0`;
 	const videoLabel =
 		meta?.label || meta?.alt || `${projectName} video ${slideIndex + 1}`;
 	const {
@@ -144,7 +161,7 @@ export default function MediaObject({
 	void _onDragEnd;
 
 	return (
-		<div className="min-h-64 h-full w-full flex flex-col">
+		<div className="h-full w-full min-h-0 flex flex-col">
 			{isGifPath(filePath) ? (
 				<AnimatedGif
 					filePath={filePath}
@@ -152,6 +169,10 @@ export default function MediaObject({
 					alt={alt}
 					className={className}
 					mediaProps={mediaProps}
+					loading={loading}
+					fetchPriority={fetchPriority}
+					width={meta?.width}
+					height={meta?.height}
 					gifPaused={gifPaused}
 					onToggleGifPause={onToggleGifPause}
 				/>
@@ -160,30 +181,21 @@ export default function MediaObject({
 					{...mediaProps}
 					src={filePath}
 					alt={alt}
-					loading="lazy"
+					loading={loading}
+					fetchPriority={fetchPriority}
+					width={meta?.width}
+					height={meta?.height}
 					className={className}
 				/>
 			) : isVideoPath(filePath) ? (
-				<div className="flex flex-col w-full h-full min-h-64">
-					<motion.video
-						{...videoMotionProps}
-						src={filePath}
-						aria-label={videoLabel}
-						controls
-						preload="metadata"
-						className={`${className} flex-1 min-h-0`}
-					/>
-					{meta?.description && (
-						<details className="mt-3 rounded-md border border-secondary/20 bg-primary text-secondary text-sm">
-							<summary className="cursor-pointer select-none px-4 py-2.5 font-semibold hover:bg-hoverCol rounded-md">
-								Video description
-							</summary>
-							<div className="px-4 pb-3 pt-1 max-h-40 overflow-y-auto leading-relaxed border-t border-secondary/10">
-								{meta.description}
-							</div>
-						</details>
-					)}
-				</div>
+				<motion.video
+					{...videoMotionProps}
+					src={filePath}
+					aria-label={videoLabel}
+					controls
+					preload="metadata"
+					className={className}
+				/>
 			) : isDocsPath(filePath) ? (
 				<motion.div
 					{...mediaProps}
