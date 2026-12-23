@@ -8,9 +8,11 @@ import { useTrackHashFilter } from '@/lib/useTrackHashFilter';
 import SeoHead from '@/components/SEO/SeoHead';
 import JsonLd from '@/components/SEO/JsonLd';
 import { buildHomeJsonLd } from '@/lib/schema';
+import { truncateMetaDescription } from '@/lib/seo';
 import { profile } from '@/data/site';
 
 const TITLE = `${profile.name} | AI systems, NLP and software engineering`;
+const META_DESCRIPTION = truncateMetaDescription(profile.description);
 const HOME_JSON_LD = buildHomeJsonLd(TITLE);
 // Section heads, ledger rows and the contact band rise in once as they reach the screen.
 const REVEAL = '.fl .head, .fl ol.ledger > li, .fl .contact .wrap';
@@ -42,7 +44,7 @@ export default function Home() {
 
 	return (
 		<>
-			<SeoHead title={TITLE} description={profile.description} />
+			<SeoHead title={TITLE} description={META_DESCRIPTION} />
 			<JsonLd data={HOME_JSON_LD} />
 			<div className="fl">
 				<Hero />
