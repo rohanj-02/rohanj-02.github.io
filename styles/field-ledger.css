@@ -271,28 +271,30 @@ nav.top .r a[aria-current] {
 }
 
 /* ---------- Home ---------- */
-.fl a {
-	color: inherit;
-}
-.fl h1 {
-	margin: 36px 0 0;
-	max-width: 21ch;
-	font: 400 clamp(38px, 4.3vw, 60px) / 1.1 var(--serif);
-	letter-spacing: -0.02em;
-}
-.fl h2 {
-	margin: 0;
-	font: 400 clamp(38px, 4.2vw, 56px) / 1.05 var(--serif);
-	color: var(--ground);
-	letter-spacing: -0.01em;
-}
-.fl h3 {
-	margin: 0 0 8px;
-	font: 600 21px/1.25 var(--sans);
-	color: var(--ink);
-}
-.fl p {
-	margin: 0;
+@layer base {
+	.fl a {
+		color: inherit;
+	}
+	.fl h1 {
+		margin: 36px 0 0;
+		max-width: 21ch;
+		font: 400 clamp(38px, 4.3vw, 60px) / 1.1 var(--serif);
+		letter-spacing: -0.02em;
+	}
+	.fl h2 {
+		margin: 0;
+		font: 400 clamp(38px, 4.2vw, 56px) / 1.05 var(--serif);
+		color: var(--ground);
+		letter-spacing: -0.01em;
+	}
+	.fl h3 {
+		margin: 0 0 8px;
+		font: 600 21px/1.25 var(--sans);
+		color: var(--ink);
+	}
+	.fl p {
+		margin: 0;
+	}
 }
 
 /* Opening screen */

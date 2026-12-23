@@ -16,6 +16,8 @@ interface Props {
 	projectName: string;
 	slideIndex: number;
 	meta?: MediaMeta;
+	gifPaused?: boolean;
+	onToggleGifPause: (filePath: string, nextPaused: boolean) => void;
 }
 
 function AnimatedGif({
@@ -24,20 +26,23 @@ function AnimatedGif({
 	alt,
 	className,
 	mediaProps,
+	gifPaused,
+	onToggleGifPause,
 }: {
 	filePath: string;
 	poster?: string;
 	alt: string;
 	className: string;
 	mediaProps: MotionProps;
+	gifPaused?: boolean;
+	onToggleGifPause: (filePath: string, nextPaused: boolean) => void;
 }) {
 	const prefersReducedMotion = useReducedMotion();
-	const [userPaused, setUserPaused] = useState<boolean | null>(null);
 	const [capturedSrc, setCapturedSrc] = useState<string | null>(null);
 	const imgRef = useRef<HTMLImageElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
-	const isPaused = userPaused ?? Boolean(prefersReducedMotion);
+	const isPaused = gifPaused ?? Boolean(prefersReducedMotion);
 	const frameCaptured = capturedSrc === filePath;
 
 	const captureFirstFrame = useCallback(() => {
@@ -101,7 +106,7 @@ function AnimatedGif({
 			)}
 			<button
 				type="button"
-				onClick={() => setUserPaused(!isPaused)}
+				onClick={() => onToggleGifPause(filePath, !isPaused)}
 				className="absolute bottom-3 left-3 z-10 min-h-[44px] min-w-[44px] rounded-md border border-primary/25 bg-secondary/95 text-primary px-4 py-2 text-xs font-semibold hover:bg-secondary cursor-pointer"
 			>
 				{isPaused ? 'Play animation' : 'Pause animation'}
@@ -118,6 +123,8 @@ export default function MediaObject({
 	projectName,
 	slideIndex,
 	meta,
+	gifPaused,
+	onToggleGifPause,
 }: Props) {
 	const className = `${
 		objectFit === 'cover' ? 'object-cover' : 'object-contain'
@@ -145,6 +152,8 @@ export default function MediaObject({
 					alt={alt}
 					className={className}
 					mediaProps={mediaProps}
+					gifPaused={gifPaused}
+					onToggleGifPause={onToggleGifPause}
 				/>
 			) : isImagePath(filePath) ? (
 				<motion.img
@@ -178,7 +187,7 @@ export default function MediaObject({
 			) : isDocsPath(filePath) ? (
 				<motion.div
 					{...mediaProps}
-					className={`${className} bg-secondary flex flex-col items-center justify-center p-8 text-center`}
+					className={`${className} dark flex flex-col items-center justify-center p-8 text-center`}
 				>
 					<h2 className="doc-preview-title text-2xl font-semibold mb-4 text-primary">
 						Document Preview
@@ -186,13 +195,13 @@ export default function MediaObject({
 					<p className="mb-6 text-primary">
 						This document needs to be opened externally to view its contents.
 					</p>
-					<div className="flex gap-4">
+					<div className="flex flex-wrap justify-center gap-4">
 						<motion.a
 							href={filePath}
 							download
 							whileHover={{ scale: 1.05 }}
 							whileTap={{ scale: 0.95 }}
-							className="bg-[var(--metal)] px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"
+							className="inline-flex items-center justify-center min-h-[44px] bg-[var(--metal)] px-6 py-2 rounded-lg font-medium hover:opacity-90 transition-opacity"
 							style={{ color: 'var(--on-metal, var(--ink))' }}
 						>
 							Download
@@ -203,7 +212,7 @@ export default function MediaObject({
 							rel="noopener noreferrer"
 							whileHover={{ scale: 1.05 }}
 							whileTap={{ scale: 0.95 }}
-							className="bg-primary px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors"
+							className="inline-flex items-center justify-center min-h-[44px] bg-primary px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors"
 							style={{ color: 'var(--ink)' }}
 						>
 							Open in New Tab

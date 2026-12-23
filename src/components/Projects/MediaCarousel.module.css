@@ -43,7 +43,11 @@
 	z-index: 2;
 }
 
-.fullscreen:hover,
+.fullscreen:hover {
+	opacity: 1;
+}
+
 .fullscreen:focus-visible {
 	opacity: 1;
+	outline-color: var(--metal-text, var(--metal));
 }
