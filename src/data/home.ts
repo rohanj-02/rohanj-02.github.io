@@ -179,6 +179,11 @@ export const ledger: LedgerEntry[] = [
 				href: 'https://arxiv.org/abs/2403.00141',
 				external: true,
 			},
+			{
+				label: 'Code & data',
+				href: 'https://github.com/joykirat18/EROS',
+				external: true,
+			},
 		],
 	},
 ];
