@@ -100,7 +100,7 @@ export default function SiteBar() {
 								width={34}
 								height={34}
 								unoptimized
-								priority
+								preload
 							/>
 							<strong>{profile.name}</strong>
 						</Link>

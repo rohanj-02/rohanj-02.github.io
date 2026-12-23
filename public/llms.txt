@@ -39,6 +39,7 @@
 
 - [EROS: Entity-Driven Controlled Policy Document Summarization (LREC-COLING 2024, Torino, Italy)](https://aclanthology.org/2024.lrec-main.551): Co-authored by Joykirat Singh, Sehban Fazili, Rohan Jain, Md. Shad Akhtar. Controlled summarization of privacy policies that keeps the privacy entities users care about. Introduced the PD-Sum dataset (150 policy documents, 9,094 labeled entities) and a span-based entity extractor that set the state of the art on privacy-entity extraction (0.58 F1); summaries are steered toward those entities with PPO.
 - [EROS: Entity-Driven Controlled Policy Document Summarization — arXiv](https://arxiv.org/abs/2403.00141): arXiv version of the LREC-COLING 2024, Torino, Italy paper.
+- [EROS: Entity-Driven Controlled Policy Document Summarization — Code & data](https://github.com/joykirat18/EROS): Code & data for the LREC-COLING 2024, Torino, Italy paper.
 - [Speech Emotion Recognition Paper (PDF)](https://rohan-jain.com/docs/SER_Paper.pdf): Implemented state-of-the-art DL models to recognise emotions from speech. Used MFCC and spectrogram features from audio as input to the CNN model on top of fine-tuned AlexNet with an attention mechanism to reach an accuracy of 82% on the EMO DB dataset.
 - [Résumé (PDF)](https://rohan-jain.com/resume-rohan-jain.pdf): Current résumé for Rohan Jain.
 

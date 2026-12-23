@@ -15,6 +15,12 @@ export const hero = {
 		'Open to Summer 2027 AI/ML and software engineering internships',
 };
 
+// The byline on the link-preview image, one entry per line. After editing it,
+// remake the image with scripts/og-image/render.mjs.
+export const shareImage = {
+	byline: ['CS Master’s @ UIUC', '3 years at Goldman Sachs'],
+};
+
 export const workSection = {
 	title: 'Work, and what it showed',
 	intro:
@@ -171,6 +177,11 @@ export const ledger: LedgerEntry[] = [
 			{
 				label: 'arXiv',
 				href: 'https://arxiv.org/abs/2403.00141',
+				external: true,
+			},
+			{
+				label: 'Code & data',
+				href: 'https://github.com/joykirat18/EROS',
 				external: true,
 			},
 		],

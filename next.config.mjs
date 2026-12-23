@@ -10,17 +10,53 @@ const hasResume = fs.existsSync(
 
 const isDev = process.env.NODE_ENV === 'development';
 
+// Vercel injects its toolbar and comments widget into preview deployments only.
+// Allow its sources there (see vercel.com/docs/vercel-toolbar/managing-toolbar);
+// production and local dev keep the strict policy.
+const isPreview = process.env.VERCEL_ENV === 'preview';
+const toolbar = (...sources) => (isPreview ? sources : []);
+
+const directive = (name, ...sources) => [name, ...sources].join(' ');
+
 const contentSecurityPolicy = [
 	"default-src 'self'",
 	"base-uri 'self'",
 	"object-src 'none'",
 	"frame-ancestors 'none'",
-	"style-src 'self' 'unsafe-inline'",
-	"font-src 'self'",
-	"img-src 'self' data: blob:",
+	directive(
+		'style-src',
+		"'self'",
+		"'unsafe-inline'",
+		...toolbar('https://vercel.live')
+	),
+	directive(
+		'font-src',
+		"'self'",
+		...toolbar('https://vercel.live', 'https://assets.vercel.com')
+	),
+	directive(
+		'img-src',
+		"'self'",
+		'data:',
+		'blob:',
+		...toolbar('https://vercel.live', 'https://vercel.com')
+	),
 	"media-src 'self'",
-	`script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com`,
-	"connect-src 'self' https://vitals.vercel-insights.com",
+	directive(
+		'script-src',
+		"'self'",
+		"'unsafe-inline'",
+		...(isDev ? ["'unsafe-eval'"] : []),
+		'https://va.vercel-scripts.com',
+		...toolbar('https://vercel.live')
+	),
+	directive(
+		'connect-src',
+		"'self'",
+		'https://vitals.vercel-insights.com',
+		...toolbar('https://vercel.live', 'wss://ws-us3.pusher.com')
+	),
+	...(isPreview ? [directive('frame-src', 'https://vercel.live')] : []),
 ].join('; ');
 
 const securityHeaders = [

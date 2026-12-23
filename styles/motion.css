@@ -14,11 +14,11 @@
 }
 
 /* ---------- Anchors land below the sticky bar ---------- */
-.fl :where(section[id], header[id]) {
+.fl :where(section[id], header[id], .contact-anchor[id]) {
 	scroll-margin-top: 68px;
 }
 @media (max-width: 860px) {
-	.fl :where(section[id], header[id]) {
+	.fl :where(section[id], header[id], .contact-anchor[id]) {
 		scroll-margin-top: 60px;
 	}
 }
