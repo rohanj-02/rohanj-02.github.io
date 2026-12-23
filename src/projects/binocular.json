@@ -14,6 +14,6 @@
 	"result": "TODO: add the headline result against SAM2-UNeXT from the final report.",
 	"next": "TODO: one line on what you would try next.",
 	"images": [],
-	"github": "https://github.com/MasterKinjalk/Binocular",
+	"github": "",
 	"technologies": ["PyTorch", "SAM3", "DINOv3", "U-Net"]
 }
