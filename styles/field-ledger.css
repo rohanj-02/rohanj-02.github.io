@@ -739,6 +739,10 @@ nav.top .r a[aria-current] {
 	overflow-wrap: anywhere;
 }
 .fl .copy {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 10rem;
 	min-height: 50px;
 	padding: 0 20px;
 	background: none;
