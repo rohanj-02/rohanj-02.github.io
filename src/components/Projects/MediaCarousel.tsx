@@ -7,6 +7,7 @@ import {
 	BsFullscreen,
 } from 'react-icons/bs';
 import { MediaMeta } from '@/types/project';
+import { isDocsPath, isVideoPath } from '@/lib/validation';
 import MediaObject from './MediaObject';
 
 type Props = {
@@ -79,6 +80,13 @@ function MediaCarousel({
 	const currentAlt =
 		currentMeta?.alt || `${projectName || slug} screenshot ${mediaIndex + 1}`;
 	const hasMultiple = media.length > 1;
+	const isDocsSlide = isDocsPath(currentFilePath);
+	const showVideoDescription =
+		isVideoPath(currentFilePath) && Boolean(currentMeta?.description);
+	const containerStyle: React.CSSProperties = { ...style };
+	if (isDocsSlide) {
+		delete containerStyle.aspectRatio;
+	}
 
 	const mediaProps = {
 		key: page,
@@ -146,7 +154,7 @@ function MediaCarousel({
 			aria-roledescription="carousel"
 			aria-label={`${projectName} media`}
 		>
-			<div className={styles['example-container']} style={style}>
+			<div className={styles['example-container']} style={containerStyle}>
 				<AnimatePresence initial={false} custom={direction} mode="wait">
 					<MediaObject
 						key={page}
@@ -209,6 +217,19 @@ function MediaCarousel({
 						Slide {mediaIndex + 1} of {media.length}
 					</span>
 				</div>
+			)}
+			{showVideoDescription && (
+				<details
+					key={currentFilePath}
+					className="mt-3 rounded-md border border-secondary/20 bg-primary text-secondary text-sm"
+				>
+					<summary className="cursor-pointer select-none px-4 py-2.5 font-semibold hover:bg-hoverCol rounded-md">
+						Video description
+					</summary>
+					<div className="px-4 pb-3 pt-1 max-h-40 overflow-y-auto leading-relaxed border-t border-secondary/10">
+						{currentMeta?.description}
+					</div>
+				</details>
 			)}
 		</div>
 	);

@@ -188,26 +188,14 @@ export default function MediaObject({
 					className={className}
 				/>
 			) : isVideoPath(filePath) ? (
-				<div className="flex flex-col w-full h-full min-h-64">
-					<motion.video
-						{...videoMotionProps}
-						src={filePath}
-						aria-label={videoLabel}
-						controls
-						preload="metadata"
-						className={`${className} flex-1 min-h-0`}
-					/>
-					{meta?.description && (
-						<details className="mt-3 rounded-md border border-secondary/20 bg-primary text-secondary text-sm">
-							<summary className="cursor-pointer select-none px-4 py-2.5 font-semibold hover:bg-hoverCol rounded-md">
-								Video description
-							</summary>
-							<div className="px-4 pb-3 pt-1 max-h-40 overflow-y-auto leading-relaxed border-t border-secondary/10">
-								{meta.description}
-							</div>
-						</details>
-					)}
-				</div>
+				<motion.video
+					{...videoMotionProps}
+					src={filePath}
+					aria-label={videoLabel}
+					controls
+					preload="metadata"
+					className={className}
+				/>
 			) : isDocsPath(filePath) ? (
 				<motion.div
 					{...mediaProps}
