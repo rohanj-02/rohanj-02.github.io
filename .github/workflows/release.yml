@@ -1,0 +1,121 @@
+name: Release
+
+# Deploys rohan-jain.com to production when a release tag is pushed.
+# Pushes and merges to master only get Vercel previews; nothing goes live
+# until a tag like v1.0.0 is pushed.
+#
+# Flow: tag push -> check out that exact commit -> refuse unless it is on
+# master -> vercel pull / build / deploy --prod -> tag, commit and production
+# URL written to the run summary. Secrets are set only on the steps that need
+# them, never on `npm ci`, so dependency install scripts cannot read them.
+#
+# Rolling back: re-run the workflow run of an older tag (it deploys that tag's
+# commit again), or promote an older deployment in the Vercel dashboard.
+#
+# Setup (once, needs Rohan's credentials):
+#   1. Create a Vercel token: https://vercel.com/account/tokens
+#   2. Run `vercel link` in the repo locally; .vercel/project.json holds the
+#      orgId and projectId.
+#   3. Add repository secrets VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+#      (Settings > Secrets and variables > Actions).
+#   4. After the first tag deploy works, stop branches auto-deploying to
+#      production (delete the `prod` branch or set `git.deploymentEnabled`
+#      in vercel.json).
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+# Two releases can never deploy at once; a second one waits for the first.
+concurrency:
+  group: production-release
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Optional manual approval before each production deploy. Uncomment after
+    # creating a `production` environment with required reviewers in
+    # Settings > Environments (Rohan's call).
+    # environment: production
+    steps:
+      - name: Check Vercel secrets
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          missing=""
+          for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [ -z "${!name}" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secret(s):$missing. Add them under Settings > Secrets and variables > Actions (see the setup notes at the top of .github/workflows/release.yml)."
+            exit 1
+          fi
+
+      # The tag's own commit, so exactly what was tagged gets deployed.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the tag is on master
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/master || {
+            echo "::error::Tag $GITHUB_REF_NAME points at a commit that is not on master; refusing to deploy."
+            exit 1
+          }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@69
+
+      - name: Pull production settings
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy
+        id: deploy
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Summary
+        env:
+          TAG: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          {
+            echo "### Production release"
+            echo ""
+            echo "- Tag: \`$TAG\`"
+            echo "- Commit: \`$SHA\`"
+            echo "- Deployment: $URL"
+          } >> "$GITHUB_STEP_SUMMARY"
