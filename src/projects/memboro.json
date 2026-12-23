@@ -7,7 +7,8 @@
 			"alt": "Memboro creator and fan social media platform screenshot"
 		}
 	},
-	"website": "",
+	"linkedin": "https://www.linkedin.com/company/memboro/",
+	"website": "https://web.archive.org/web/20220525101252/https://memboro.com/",
 	"github": "",
 	"technologies": ["React", "Redux", "Razorpay", "Nextjs", "Django"],
 	"era": "earlier",
