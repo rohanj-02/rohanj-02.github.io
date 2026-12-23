@@ -15,6 +15,12 @@ export const hero = {
 		'Open to Summer 2027 AI/ML and software engineering internships',
 };
 
+// The byline on the link-preview image, one entry per line. After editing it,
+// remake the image with scripts/og-image/render.mjs.
+export const shareImage = {
+	byline: ['CS Master’s @ UIUC', '3 years at Goldman Sachs'],
+};
+
 export const workSection = {
 	title: 'Work, and what it showed',
 	intro:

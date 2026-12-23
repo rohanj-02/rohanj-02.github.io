@@ -5,7 +5,7 @@
 //
 // It fills the {{TOKEN}} placeholders in og-image.html from the site's own source, so the image
 // follows the site: the blob and contour lines from src/components/Home/art.ts, the greeting,
-// name and credential line from src/data/home.ts and src/data/site.ts, the portrait the hero
+// name and byline from src/data/home.ts and src/data/site.ts, the portrait the hero
 // uses, the RJ monogram, and the Besley and Libre Franklin files next/font downloaded during the
 // build (inlined as data URLs). Then it screenshots the page with headless Chrome at exactly
 // 1200 x 630 and, when sharp is installed (it comes with next), recompresses the PNG losslessly.
@@ -115,7 +115,7 @@ const escapeHtml = s =>
 
 async function main() {
 	const art = loadTs('src/components/Home/art.ts');
-	const { hero } = loadTs('src/data/home.ts');
+	const { hero, shareImage } = loadTs('src/data/home.ts');
 	const { profile, SITE_URL } = loadTs('src/data/site.ts');
 
 	const tokens = {
@@ -127,7 +127,7 @@ async function main() {
 		LOGO: dataUrl(path.join(ROOT, LOGO), 'image/svg+xml'),
 		GREETING: escapeHtml(hero.greeting),
 		NAME: escapeHtml(profile.name),
-		CREDENTIAL: escapeHtml(hero.credential),
+		BYLINE: shareImage.byline.map(escapeHtml).join('<br />'),
 		DOMAIN: escapeHtml(new URL(SITE_URL).host),
 	};
 	let html = fs.readFileSync(path.join(HERE, 'og-image.html'), 'utf8');
