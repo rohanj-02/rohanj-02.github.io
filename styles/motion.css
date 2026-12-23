@@ -124,21 +124,23 @@ nav.top .ind[data-on] {
 .bar .progress {
 	display: none;
 }
-@supports (animation-timeline: scroll()) {
-	.bar .progress {
-		display: block;
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: -1px;
-		height: 2px;
-		background: var(--metal);
-		transform-origin: 0 50%;
-		transform: scaleX(0);
-		pointer-events: none;
-		animation: bar-progress linear both;
-		animation-duration: auto !important;
-		animation-timeline: scroll(root block);
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: scroll()) {
+		.bar .progress {
+			display: block;
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: -1px;
+			height: 2px;
+			background: var(--metal);
+			transform-origin: 0 50%;
+			transform: scaleX(0);
+			pointer-events: none;
+			animation: bar-progress linear both;
+			animation-duration: auto;
+			animation-timeline: scroll(root block);
+		}
 	}
 }
 @keyframes bar-progress {
