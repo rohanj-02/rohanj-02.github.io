@@ -20,12 +20,18 @@ function MediaCarouselWrapper({ media, slug, projectName, mediaMeta }: Props) {
 		page: number;
 		direction: number;
 	}>({ slug, page: 0, direction: 0 });
+	const [gifPauseState, setGifPauseState] = useState<{
+		slug: string;
+		pausedByPath: Record<string, boolean>;
+	}>({ slug, pausedByPath: {} });
 	const inlineContainerRef = useRef<HTMLDivElement>(null);
 	const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
 	const wasOpenRef = useRef(false);
 
 	const page = slideState.slug === slug ? slideState.page : 0;
 	const direction = slideState.slug === slug ? slideState.direction : 0;
+	const pausedByPath =
+		gifPauseState.slug === slug ? gifPauseState.pausedByPath : {};
 
 	const handleOpenChange = useCallback((nextOpen: boolean) => {
 		if (nextOpen) {
@@ -52,6 +58,22 @@ function MediaCarouselWrapper({ media, slug, projectName, mediaMeta }: Props) {
 					slug,
 					page: currentPage + newDirection,
 					direction: newDirection,
+				};
+			});
+		},
+		[slug]
+	);
+
+	const handleToggleGifPause = useCallback(
+		(filePath: string, nextPaused: boolean) => {
+			setGifPauseState(prev => {
+				const currentMap = prev.slug === slug ? prev.pausedByPath : {};
+				return {
+					slug,
+					pausedByPath: {
+						...currentMap,
+						[filePath]: nextPaused,
+					},
 				};
 			});
 		},
@@ -87,6 +109,8 @@ function MediaCarouselWrapper({ media, slug, projectName, mediaMeta }: Props) {
 							page={page}
 							direction={direction}
 							paginate={paginate}
+							pausedByPath={pausedByPath}
+							onToggleGifPause={handleToggleGifPause}
 						/>
 					</Modal>
 				</>
@@ -105,6 +129,8 @@ function MediaCarouselWrapper({ media, slug, projectName, mediaMeta }: Props) {
 						page={page}
 						direction={direction}
 						paginate={paginate}
+						pausedByPath={pausedByPath}
+						onToggleGifPause={handleToggleGifPause}
 					/>
 				</div>
 			)}

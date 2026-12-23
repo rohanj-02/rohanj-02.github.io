@@ -1,7 +1,7 @@
-export const imageRegex = /[^\s]+(\.(jpg|png|gif|bmp|webp|jpeg))/g;
-export const gifRegex = /[^\s]+\.gif(\?.*)?$/i;
-export const videoRegex = /[^\s]+(\.(mp4|avi|webm))/g;
-export const docsRegex = /[^\s]+(\.(pdf|doc|docx|txt|md))/g;
+const imageRegex = /[^\s]+(\.(jpg|png|gif|bmp|webp|jpeg))/g;
+const gifRegex = /[^\s]+\.gif(\?.*)?$/i;
+const videoRegex = /[^\s]+(\.(mp4|avi|webm))/g;
+const docsRegex = /[^\s]+(\.(pdf|doc|docx|txt|md))/g;
 
 export function isImagePath(filePath: string): boolean {
 	if (filePath == null) {

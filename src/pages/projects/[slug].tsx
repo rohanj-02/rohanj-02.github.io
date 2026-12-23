@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import {
 	AdjacentProject,
@@ -78,7 +78,9 @@ export default function Project({
 		[data]
 	);
 	const hasTech = Boolean(data.technologies && data.technologies.length > 0);
-	const hasLinks = Boolean(data.link || data.website || visible(data.github));
+	const hasLinks = Boolean(
+		data.link || data.linkedin || data.website || visible(data.github)
+	);
 	const hasMedia = media.length > 0;
 
 	const sections = useMemo<SectionNavItem[]>(() => {
@@ -112,6 +114,23 @@ export default function Project({
 		sections.some(s => s.id === activeState.id)
 			? activeState.id
 			: defaultActiveId;
+
+	const mainRef = useRef<HTMLElement>(null);
+	const prevSlugRef = useRef(data.slug);
+
+	useEffect(() => {
+		if (prevSlugRef.current === data.slug) return;
+		prevSlugRef.current = data.slug;
+		const hash = window.location.hash.slice(1);
+		if (hash) {
+			try {
+				if (document.getElementById(decodeURIComponent(hash))) return;
+			} catch {
+				if (document.getElementById(hash)) return;
+			}
+		}
+		mainRef.current?.focus({ preventScroll: true });
+	}, [data.slug]);
 
 	useEffect(() => {
 		if (!('IntersectionObserver' in window) || !spiedKey) return;
@@ -172,7 +191,12 @@ export default function Project({
 			/>
 			<JsonLd data={jsonLd} />
 			<div className="fl">
-				<main id="main-content" tabIndex={-1} className="paper scroll-mt-20">
+				<main
+					id="main-content"
+					ref={mainRef}
+					tabIndex={-1}
+					className="paper scroll-mt-20"
+				>
 					<article className="page case-page">
 						<nav className="case-crumb" aria-label="Breadcrumb">
 							<ol>
@@ -295,6 +319,7 @@ export default function Project({
 										<div className="case-links-wrap">
 											<ProjectLinks
 												link={data.link}
+												linkedin={data.linkedin}
 												website={data.website}
 												github={visible(data.github)}
 											/>
@@ -334,6 +359,7 @@ export default function Project({
 							<div className="case-pager-slot">
 								{prev && (
 									<Link
+										key={prev.slug}
 										href={`/projects/${prev.slug}`}
 										className="case-pager-link"
 									>
@@ -348,6 +374,7 @@ export default function Project({
 							<div className="case-pager-slot is-next">
 								{next && (
 									<Link
+										key={next.slug}
 										href={`/projects/${next.slug}`}
 										className="case-pager-link"
 									>

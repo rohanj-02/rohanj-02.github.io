@@ -271,28 +271,30 @@ nav.top .r a[aria-current] {
 }
 
 /* ---------- Home ---------- */
-.fl a {
-	color: inherit;
-}
-.fl h1 {
-	margin: 36px 0 0;
-	max-width: 21ch;
-	font: 400 clamp(38px, 4.3vw, 60px) / 1.1 var(--serif);
-	letter-spacing: -0.02em;
-}
-.fl h2 {
-	margin: 0;
-	font: 400 clamp(38px, 4.2vw, 56px) / 1.05 var(--serif);
-	color: var(--ground);
-	letter-spacing: -0.01em;
-}
-.fl h3 {
-	margin: 0 0 8px;
-	font: 600 21px/1.25 var(--sans);
-	color: var(--ink);
-}
-.fl p {
-	margin: 0;
+@layer base {
+	.fl a {
+		color: inherit;
+	}
+	.fl h1 {
+		margin: 36px 0 0;
+		max-width: 21ch;
+		font: 400 clamp(38px, 4.3vw, 60px) / 1.1 var(--serif);
+		letter-spacing: -0.02em;
+	}
+	.fl h2 {
+		margin: 0;
+		font: 400 clamp(38px, 4.2vw, 56px) / 1.05 var(--serif);
+		color: var(--ground);
+		letter-spacing: -0.01em;
+	}
+	.fl h3 {
+		margin: 0 0 8px;
+		font: 600 21px/1.25 var(--sans);
+		color: var(--ink);
+	}
+	.fl p {
+		margin: 0;
+	}
 }
 
 /* Opening screen */
@@ -710,9 +712,15 @@ nav.top .r a[aria-current] {
 
 /* Contact band */
 .fl .contact {
+	position: relative;
 	padding: 88px 0 96px;
 	background: var(--g2);
 	border-top: 1px solid color-mix(in oklab, var(--metal) 35%, transparent);
+}
+.fl .contact-anchor {
+	position: absolute;
+	top: 0;
+	left: 0;
 }
 .fl .contact h2 {
 	color: var(--metal-text, var(--metal));
@@ -733,6 +741,10 @@ nav.top .r a[aria-current] {
 	overflow-wrap: anywhere;
 }
 .fl .copy {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 10rem;
 	min-height: 50px;
 	padding: 0 20px;
 	background: none;

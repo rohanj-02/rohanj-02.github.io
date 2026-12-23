@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useRouter } from 'next/router';
 import { FINE_POINTER, REDUCED_MOTION, watchMedia } from '@/lib/motion';
 
 /*
@@ -18,6 +19,7 @@ const FIELD =
 
 export default function Cursor() {
 	const ref = useRef<HTMLDivElement>(null);
+	const router = useRouter();
 
 	useEffect(() => {
 		const el = ref.current;
@@ -26,7 +28,6 @@ export default function Cursor() {
 
 		const setup = () => {
 			const root = document.documentElement;
-			root.classList.add('has-cursor');
 			let x = -100;
 			let y = -100;
 			let raf = 0;
@@ -41,42 +42,64 @@ export default function Cursor() {
 				x = e.clientX;
 				y = e.clientY;
 				el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+				root.classList.add('has-cursor');
 				el.setAttribute('data-on', '');
 				classify(e.target);
 			};
-			// Scrolling moves the page under a still pointer, so check what is under it again.
-			const onScroll = () => {
-				if (raf) return;
+			// Scrolling, clicks, or route changes can change what sits under a still pointer.
+			const scheduleClassify = () => {
+				if (raf || !el.hasAttribute('data-on')) return;
 				raf = requestAnimationFrame(() => {
 					raf = 0;
+					if (!el.hasAttribute('data-on')) return;
 					classify(document.elementFromPoint(x, y));
 				});
 			};
-			const hide = () => el.removeAttribute('data-on');
+			const hide = () => {
+				root.classList.remove('has-cursor');
+				el.removeAttribute('data-on');
+			};
 			const onOut = (e: PointerEvent) => {
+				if (e.pointerType === 'touch') return;
 				if (!e.relatedTarget) hide();
 			};
-			const onDown = () => el.setAttribute('data-press', '');
+			const onDown = (e: PointerEvent) => {
+				if (e.pointerType === 'touch') return;
+				el.setAttribute('data-press', '');
+			};
 			const onUp = () => el.removeAttribute('data-press');
+			const onBlur = () => {
+				hide();
+				onUp();
+			};
+			const onRouteChange = () => {
+				onUp();
+				scheduleClassify();
+			};
 
 			window.addEventListener('pointermove', onMove, { passive: true });
-			window.addEventListener('scroll', onScroll, { passive: true });
+			window.addEventListener('scroll', scheduleClassify, { passive: true });
+			window.addEventListener('click', scheduleClassify, { passive: true });
 			document.addEventListener('pointerout', onOut, { passive: true });
 			window.addEventListener('pointerdown', onDown, { passive: true });
 			window.addEventListener('pointerup', onUp, { passive: true });
-			window.addEventListener('blur', hide);
+			window.addEventListener('pointercancel', onUp, { passive: true });
+			window.addEventListener('blur', onBlur);
+			router.events.on('routeChangeComplete', onRouteChange);
 
 			return () => {
 				cancelAnimationFrame(raf);
-				root.classList.remove('has-cursor');
 				hide();
 				onUp();
 				window.removeEventListener('pointermove', onMove);
-				window.removeEventListener('scroll', onScroll);
+				window.removeEventListener('scroll', scheduleClassify);
+				window.removeEventListener('click', scheduleClassify);
 				document.removeEventListener('pointerout', onOut);
 				window.removeEventListener('pointerdown', onDown);
 				window.removeEventListener('pointerup', onUp);
-				window.removeEventListener('blur', hide);
+				window.removeEventListener('pointercancel', onUp);
+				window.removeEventListener('blur', onBlur);
+				router.events.off('routeChangeComplete', onRouteChange);
 			};
 		};
 
@@ -96,7 +119,7 @@ export default function Cursor() {
 			unwatch();
 			teardown?.();
 		};
-	}, []);
+	}, [router.events]);
 
 	return (
 		<div className="cursor" aria-hidden="true" ref={ref}>

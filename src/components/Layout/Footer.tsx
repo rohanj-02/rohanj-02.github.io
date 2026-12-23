@@ -1,10 +1,13 @@
 import { profile } from '@/data/site';
 
 export default function Footer() {
+	const year = new Date().getFullYear();
+
 	return (
 		<footer className="site-footer">
 			<div className="wrap">
-				{profile.name} · {profile.location}
+				© <span suppressHydrationWarning>{year}</span> {profile.name} ·{' '}
+				{profile.location}
 			</div>
 		</footer>
 	);

@@ -7,8 +7,8 @@
 		"/images/ColorSwitch/PauseMenu.webp",
 		"/images/ColorSwitch/Continue.webp",
 		"/images/ColorSwitch/ConfirmExit.webp",
-		"/images/ColorSwitch/NormalGameplay.webm",
-		"/images/ColorSwitch/BonusGameplay.webm"
+		"/images/ColorSwitch/NormalGameplay.mp4",
+		"/images/ColorSwitch/BonusGameplay.mp4"
 	],
 	"mediaMeta": {
 		"/images/ColorSwitch/Landing-Landscape.webp": {
@@ -36,11 +36,11 @@
 			"width": 522,
 			"height": 749
 		},
-		"/images/ColorSwitch/NormalGameplay.webm": {
+		"/images/ColorSwitch/NormalGameplay.mp4": {
 			"label": "Color Switch normal gameplay video",
 			"description": "Gameplay recording of the Color Switch JavaFX clone. Starts on the title screen (New Game, Load Game, Exit Game), moves into active play navigating a colored ball through rotating geometric obstacles (diamond, ring, and triangle) while collecting stars toward the top-right score counter, opens the PAUSE overlay with resume, restart, save, and exit buttons, and returns to the title screen."
 		},
-		"/images/ColorSwitch/BonusGameplay.webm": {
+		"/images/ColorSwitch/BonusGameplay.mp4": {
 			"label": "Color Switch bonus gameplay video",
 			"description": "Gameplay recording of the Color Switch JavaFX clone showing the colored ball moving through rotating multi-color rings and obstacles while collecting stars and color-switch orbs, ending on the CONTINUE? overlay with a 10-second countdown, star cost, restart, and exit options."
 		}

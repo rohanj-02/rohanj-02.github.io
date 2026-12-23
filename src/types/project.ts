@@ -30,6 +30,8 @@ export type Project = {
 	mediaMeta?: Record<string, MediaMeta>;
 	docs?: string[];
 	link?: string;
+	/** The company or product's LinkedIn page. */
+	linkedin?: string;
 	website?: string;
 	github?: string;
 	technologies?: string[];

@@ -157,6 +157,7 @@ export const publications: Publication[] = [
 		links: [
 			{ label: 'Paper', href: 'https://aclanthology.org/2024.lrec-main.551' },
 			{ label: 'arXiv', href: 'https://arxiv.org/abs/2403.00141' },
+			{ label: 'Code & data', href: 'https://github.com/joykirat18/EROS' },
 		],
 		summary:
 			'Controlled summarization of privacy policies that keeps the privacy entities users care about. Introduced the PD-Sum dataset (150 policy documents, 9,094 labeled entities) and a span-based entity extractor that set the state of the art on privacy-entity extraction (0.58 F1); summaries are steered toward those entities with PPO.',

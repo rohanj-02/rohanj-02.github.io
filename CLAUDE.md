@@ -20,5 +20,5 @@ Give the commit's own link (`environment_url`). Also mention the branch link, wh
 - `master` is the live site. Don't push to it or merge into it; changes go through PRs that Rohan merges.
 - Facts on the site come only from `PRODUCT.md`, `src/data/*.ts`, `src/projects/*.json` or what Rohan tells you. Don't invent results, dates or numbers.
 - Experimental work (like the construction crew) goes on its own branch with a PR into `portfolio-redesign`.
-- The pre-commit hook runs prettier over the whole repo. Run prettier on the files you changed first, commit, then `git checkout -- .` to throw away the hook's changes to unrelated files.
+- The pre-commit hook runs `lint-staged` (`eslint --fix` and `prettier --write` on staged files only) followed by `npm run type-check`.
 - Check changes in a real browser at desktop and phone widths before pushing (`npx next build && npx next start`), and stop the server afterwards.

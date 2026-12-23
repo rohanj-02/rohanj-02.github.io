@@ -1,9 +1,11 @@
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { getEarlierProjects, getRecentProjects } from '@/lib/projects';
-import { ProjectSlug, Track, TRACK_LABELS } from '@/types/project';
+import { ProjectSlug, TRACK_LABELS } from '@/types/project';
 import { ArrowIcon, TrackIcon } from '@/components/Home/icons';
 import { visible } from '@/lib/placeholder';
+import { BaseTrackFilter, TrackHashExtensions } from '@/lib/trackHash';
+import { useTrackHashFilter } from '@/lib/useTrackHashFilter';
 import SeoHead from '@/components/SEO/SeoHead';
 import JsonLd from '@/components/SEO/JsonLd';
 import { buildProjectsJsonLd } from '@/lib/schema';
@@ -12,7 +14,7 @@ const TITLE = 'Projects | Rohan Jain';
 const DESCRIPTION =
 	'Projects by Rohan Jain across AI engineering, NLP, and robotics and vision, plus earlier work.';
 
-type ArchiveFilter = 'all' | Track | 'earlier';
+type ArchiveFilter = BaseTrackFilter | 'earlier';
 
 const ARCHIVE_FILTERS: { id: ArchiveFilter; label: string }[] = [
 	{ id: 'all', label: 'All projects' },
@@ -22,30 +24,10 @@ const ARCHIVE_FILTERS: { id: ArchiveFilter; label: string }[] = [
 	{ id: 'earlier', label: 'Earlier work' },
 ];
 
-const HASH_ALIAS: Record<string, ArchiveFilter> = {
-	all: 'all',
-	ai: 'ai-engineering',
-	'ai-engineering': 'ai-engineering',
-	ml: 'ai-engineering',
-	nlp: 'nlp',
-	robotics: 'robotics',
-	vision: 'robotics',
-	earlier: 'earlier',
+const PROJECTS_HASH_EXTENSIONS: TrackHashExtensions<'earlier'> = {
+	aliases: { earlier: 'earlier' },
+	hashes: { earlier: 'earlier' },
 };
-
-const HASH_FOR: Record<ArchiveFilter, string> = {
-	all: '',
-	'ai-engineering': '#track=ai',
-	nlp: '#track=nlp',
-	robotics: '#track=robotics',
-	earlier: '#track=earlier',
-};
-
-function filterFromHash(hash: string): ArchiveFilter | null {
-	const m = hash.match(/track=([\w-]+)/);
-	if (!m) return null;
-	return HASH_ALIAS[m[1].toLowerCase()] ?? 'all';
-}
 
 function ArchiveIcon() {
 	return (
@@ -123,33 +105,7 @@ export default function ProjectHomePage({
 	recent: ProjectSlug[];
 	earlier: ProjectSlug[];
 }) {
-	const [filter, setFilterState] = useState<ArchiveFilter>('all');
-
-	const setFilter = useCallback((next: ArchiveFilter, focusAll = false) => {
-		setFilterState(next);
-		const { pathname, search } = window.location;
-		history.replaceState(null, '', `${pathname}${search}${HASH_FOR[next]}`);
-		if (focusAll) {
-			document
-				.querySelector<HTMLButtonElement>('.tabs button[data-track="all"]')
-				?.focus();
-		}
-	}, []);
-
-	useEffect(() => {
-		const syncHash = () => {
-			const hash = window.location.hash;
-			if (!hash) {
-				setFilterState('all');
-				return;
-			}
-			const parsed = filterFromHash(hash);
-			if (parsed) setFilterState(parsed);
-		};
-		syncHash();
-		window.addEventListener('hashchange', syncHash);
-		return () => window.removeEventListener('hashchange', syncHash);
-	}, []);
+	const [filter, setFilter] = useTrackHashFilter(PROJECTS_HASH_EXTENSIONS);
 
 	const totalCount = recent.length + earlier.length;
 
