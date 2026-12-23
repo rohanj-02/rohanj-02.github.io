@@ -6,8 +6,9 @@ name: Release
 #
 # Flow: tag push -> check out that exact commit -> refuse unless it is on
 # master -> vercel pull / build / deploy --prod -> tag, commit and production
-# URL written to the run summary. Secrets are set only on the steps that need
-# them, never on `npm ci`, so dependency install scripts cannot read them.
+# URL written to the run summary and the repo's Deployments page. Secrets are
+# set only on the steps that need them, never on `npm ci`, so dependency
+# install scripts cannot read them.
 #
 # Rolling back: re-run the workflow run of an older tag (it deploys that tag's
 # commit again), or promote an older deployment in the Vercel dashboard.
@@ -39,10 +40,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Optional manual approval before each production deploy. Uncomment after
-    # creating a `production` environment with required reviewers in
-    # Settings > Environments (Rohan's call).
-    # environment: production
+    # Records each release under Production on the repo's Deployments page, with
+    # a link to what it deployed. To approve each release by hand first, add
+    # required reviewers to this environment in Settings > Environments.
+    environment:
+      name: Production
+      url: ${{ steps.deploy.outputs.url }}
     steps:
       - name: Check Vercel secrets
         env:
