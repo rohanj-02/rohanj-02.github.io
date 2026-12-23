@@ -47,13 +47,14 @@ jobs:
       issues: write
       id-token: write
     steps:
-      # Check out trusted code only: the default branch for comment events,
-      # GitHub's default ref for pull_request events. Never the PR's head:
-      # comment-triggered runs have this repo's secrets, so checking out PR
-      # code here would let a PR run its own files with them. Claude reads
-      # the PR's changes through `gh pr diff` instead.
+      # Check out trusted code only: ref pins the checkout to the default branch
+      # for all events (including pull_request, which otherwise checks out
+      # refs/pull/<n>/merge). Never check out PR code: this workflow has repo
+      # secrets and treats workspace files (PRODUCT.md, DESIGN.md, CLAUDE.md) as
+      # trusted. Claude reads the PR's changes through `gh pr diff` instead.
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 1
           persist-credentials: false
 
