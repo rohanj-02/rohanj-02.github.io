@@ -75,7 +75,7 @@ export const ledger: LedgerEntry[] = [
 		where: 'CS 546, UIUC',
 		tracks: ['nlp', 'ai-engineering'],
 		what: 'LLM judges can be biased by answer order, a date label, or a "domain expert" tag. Across seven judges and four benchmarks, we tested whether notes about the judge\'s own bias or a second-model reviewer improve verdict accuracy.',
-		role: 'Code development, and analysis of the research questions and results.',
+		role: 'Code development and analysis of the results.',
 		kind: 'result',
 		showed:
 			'A reviewer model only improved accuracy when it was stronger than the judge it reviewed.',

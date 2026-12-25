@@ -5,7 +5,7 @@
 	"era": "recent",
 	"year": "Fall 2026",
 	"context": "CS 546 (Advanced Natural Language Processing), UIUC",
-	"role": "Code development, and analysis of the research questions and results.",
+	"role": "Code development and analysis of the results.",
 	"team": "6 people",
 	"tracks": ["nlp", "ai-engineering"],
 	"problem": "LLMs are often used to grade other models' outputs, but their verdicts can be biased by cues unrelated to quality, such as which answer appears first, a \"Written in 2025\" label, or a \"domain expert\" tag. Two common mitigations are warning the judge about its bias in the prompt or having a second model review the verdict. We tested whether either improves accuracy.",
