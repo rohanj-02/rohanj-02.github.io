@@ -180,7 +180,6 @@ const SPOTS: Spot[] = [
 		at: 'top',
 		x: 0.97,
 		dy: 4,
-		narrow: { x: 0.97, dy: 26 }, // below the summary, whose last line can reach the edge
 		tag: 'Under construction',
 	},
 	{
