@@ -1264,6 +1264,10 @@ nav.top .r a[aria-current] {
 }
 
 /* Word Before the Verdict figures (JudgeFigures.tsx) */
+.fl .overrule text {
+	font-size: 11.3px; /* 12px at the figure's full width */
+	fill: var(--ink2);
+}
 .fl .overrule .low {
 	fill: var(--accent-ink);
 }
