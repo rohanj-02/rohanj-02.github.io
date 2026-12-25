@@ -1088,6 +1088,10 @@ nav.top .r a[aria-current] {
 	font: 400 22px/1.4 var(--serif);
 	color: var(--ground);
 }
+.fl .case-section.is-result .case-points {
+	font-size: 19px;
+	line-height: 1.45;
+}
 .fl .case-tech-wrap {
 	margin-top: 10px;
 }

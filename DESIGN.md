@@ -227,7 +227,7 @@ Not used on the site. Racing, brewster, jade and highland are kept in `styles/gl
 - **Display** (400, clamp(40px, 4.8vw, 66px), 1.08, -0.01em): the greeting, "Hello, I am Rohan Jain!", with the name in Crimson.
 - **Headline** (400, clamp(38px, 4.2vw, 56px), 1.05, -0.01em): section heads ("Work, and what it showed", "Experience", the contact question) and the projects archive title.
 - **Case title** (400, clamp(34px, 4.2vw, 54px), 1.08, -0.015em, max 24ch): the project name on its case study page.
-- **Result** (400, 19px, 1.45, max 44ch, Midnight; 18px on phones): what a project showed. One sentence, always smaller than the project title; 22px at 1.4 in a case study's result callout.
+- **Result** (400, 19px, 1.45, max 44ch, Midnight; 18px on phones): what a project showed. One sentence, always smaller than the project title; 22px at 1.4 in a case study's result callout, or 19px when the result is a list.
 - **Figure** (400, 40px, 1.1, tabular): standalone numbers such as the EROS counts.
 - **Lead** (500, clamp(21px, 2vw, 27px), 1.35, max 32ch): the one opening statement, under the greeting.
 - **Title** (600, 21px, 1.25; project titles are 24px where the row stacks): project and role names. Where the row stacks, everything under "What it showed" is indented behind a 3px line, so it reads as part of the project.
