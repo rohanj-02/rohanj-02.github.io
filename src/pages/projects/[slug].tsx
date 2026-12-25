@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ComponentType, useEffect, useMemo, useRef, useState } from 'react';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import {
 	AdjacentProject,
@@ -12,6 +12,7 @@ import { ProjectSlug, TRACK_LABELS } from '@/types/project';
 import Technologies from '@/components/Projects/Technologies';
 import MediaCarouselWrapper from '@/components/Projects/MediaCarouselWrapper';
 import ProjectLinks from '@/components/ProjectLinks';
+import { TiersFigure, TraceFigure } from '@/components/ExpenseFigures';
 import Text from '@/components/utils/Placeholder';
 import SeoHead from '@/components/SEO/SeoHead';
 import JsonLd from '@/components/SEO/JsonLd';
@@ -44,6 +45,14 @@ const CASE_FIELDS: [keyof ProjectSlug, string][] = [
 	['result', 'Result'],
 	['next', 'What I would do next'],
 ];
+
+/** Figures shown under a section's text, by project. */
+const CASE_FIGURES: Record<
+	string,
+	Partial<Record<keyof ProjectSlug, ComponentType>>
+> = {
+	'expense-extractor': { approach: TraceFigure, result: TiersFigure },
+};
 
 type SectionNavItem = {
 	id: string;
@@ -282,20 +291,24 @@ export default function Project({
 							<div className="case-main">
 								{caseFields.length > 0 ? (
 									<div className="case-sections">
-										{caseFields.map(([k, label]) => (
-											<section
-												key={k}
-												id={`case-${String(k)}`}
-												className={`case-section ${k === 'result' ? 'is-result' : ''}`}
-											>
-												<h2>{label}</h2>
-												<Text
-													as="p"
-													value={data[k] as string}
-													className="case-prose"
-												/>
-											</section>
-										))}
+										{caseFields.map(([k, label]) => {
+											const Figure = CASE_FIGURES[data.slug]?.[k];
+											return (
+												<section
+													key={k}
+													id={`case-${String(k)}`}
+													className={`case-section ${k === 'result' ? 'is-result' : ''}`}
+												>
+													<h2>{label}</h2>
+													<Text
+														as="p"
+														value={data[k] as string}
+														className="case-prose"
+													/>
+													{Figure && <Figure />}
+												</section>
+											);
+										})}
 									</div>
 								) : (
 									<section id="overview" className="case-section">

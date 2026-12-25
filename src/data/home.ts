@@ -42,7 +42,7 @@ export const contactSection = {
 		"Off the clock, I'm training for a marathon by mid-2027 and photographing landscapes wherever I travel.",
 };
 
-export type DiagramKind = 'swap' | 'grid45' | 'runs' | 'pipe';
+export type DiagramKind = 'swap' | 'grid45' | 'runs' | 'merge';
 
 export type LedgerLink = { label: string; href: string; external?: boolean };
 
@@ -129,8 +129,8 @@ export const ledger: LedgerEntry[] = [
 		role: 'Solo: design, pipeline, evaluation and review UI.',
 		kind: 'status',
 		rest: 'A categorizer that learns from past expenses goes first, and a local agent looks into the rows it is unsure about. Nothing is saved until I sign off.',
-		diagram: 'pipe',
-		caption: 'Scored against categories I assigned by hand.',
+		diagram: 'merge',
+		caption: 'How four records become one expense. Made-up example.',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/expense-extractor' },
 			{
