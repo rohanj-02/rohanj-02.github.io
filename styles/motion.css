@@ -253,7 +253,7 @@ nav.top .ind[data-on] {
 		transition: opacity 360ms ease-out 320ms;
 	}
 
-	/* ---------- Expense extractor figures (ExpenseFigures.tsx sets data-anim) ---------- */
+	/* ---------- Project figures (ExpenseFigures.tsx sets data-anim) ---------- */
 	.js .fl .xf-replay {
 		display: inline-flex;
 	}
@@ -285,7 +285,35 @@ nav.top .ind[data-on] {
 	.fl [data-anim] .xf-gather {
 		animation: xf-gather 2.4s var(--ease-out) both;
 	}
-	.fl [data-anim='armed'] :is(.xf-in, .xf-gather) {
+	.fl [data-anim] .xf-drop {
+		animation: xf-drop var(--dur-enter) var(--ease-out) var(--at, 0s) both;
+	}
+	.fl [data-anim] .xf-tilt {
+		animation: xf-tilt 1.1s var(--ease-out) var(--at, 0s) both;
+	}
+	.fl [data-anim] .xf-slide {
+		animation: xf-slide 1.3s linear var(--at, 0s) both;
+	}
+	.fl [data-anim] .xf-knock {
+		transform-origin: 34px 29.5px;
+		animation: xf-knock 130ms ease-in-out var(--at, 0s) 10;
+	}
+	.fl [data-anim] .xf-stamp {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: xf-stamp var(--dur-hover) var(--ease-out) var(--at, 0s) both;
+	}
+	.fl
+		[data-anim='armed']
+		:is(
+			.xf-in,
+			.xf-gather,
+			.xf-drop,
+			.xf-tilt,
+			.xf-slide,
+			.xf-knock,
+			.xf-stamp
+		) {
 		animation-play-state: paused;
 	}
 }
@@ -294,6 +322,33 @@ nav.top .ind[data-on] {
 	from {
 		opacity: 0;
 		transform: translateY(6px);
+	}
+}
+@keyframes xf-drop {
+	from {
+		opacity: 0;
+		transform: translateY(-24px);
+	}
+}
+@keyframes xf-slide {
+	from {
+		transform: none;
+	}
+}
+@keyframes xf-knock {
+	50% {
+		transform: rotate(14deg);
+	}
+}
+@keyframes xf-stamp {
+	from {
+		opacity: 0;
+		transform: scale(1.7);
+	}
+}
+@keyframes xf-tilt {
+	from {
+		transform: rotate(0deg);
 	}
 }
 @keyframes xf-gather {
