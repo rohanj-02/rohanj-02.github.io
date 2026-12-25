@@ -9,7 +9,7 @@ export const hero = {
 	credential: 'MCS at UIUC · 3 years at Goldman Sachs',
 	findingLabel: 'Latest finding',
 	finding:
-		'When I tested LLM judges, position bias showed up mainly in older small models.',
+		'Having a second model review an LLM judge only helped when it was already the better judge.',
 	findingLink: { label: 'See the test', href: '#p-word-before-the-verdict' },
 	availability:
 		'Open to Summer 2027 AI/ML and software engineering internships',
@@ -74,12 +74,12 @@ export const ledger: LedgerEntry[] = [
 		when: 'Fall 2026',
 		where: 'CS 546, UIUC',
 		tracks: ['nlp', 'ai-engineering'],
-		what: 'Whether LLM judges change their verdict when the answer order, a cited source or recency changes, across open models on JudgeBench and RewardBench. A bias only counts if it beats the noise between repeated runs.',
-		role: 'Built the shared evaluation harness for a six-person team: JudgeBench and RewardBench ingestion, overnight sweeps and a results dashboard.',
+		what: 'LLM judges can be swayed by answer order, a date label or a "domain expert" tag. We tested two fixes across seven judges and four benchmarks: telling the judge about its own bias, and having a second model review its verdict.',
+		role: 'Co-led coding and execution in a six-person team: cross-validation, JudgeBench and RewardBench support, sweep runners and the bias dashboard.',
 		kind: 'result',
 		showed:
-			'Position bias showed up mainly in older small models such as Llama 3.1 8B and Mistral 7B.',
-		rest: 'A meta-judge overcorrected; only a reviewer stronger than the judge reliably helped.',
+			'A reviewer helped only when it was already a better judge than the model it was reviewing.',
+		rest: 'Reviewing the same Claude Haiku 5.5 verdicts on LLMBar, Qwen3.5 9B lowered accuracy by 13 points and GPT-6.1 Terra raised it by 21. Telling a judge about its own bias reduced the bias, but not its mistakes.',
 		diagram: 'swap',
 		caption: 'How the bias test works.',
 		links: [
