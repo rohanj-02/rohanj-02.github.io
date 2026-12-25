@@ -171,3 +171,7 @@ export const research = {
 	summary:
 		'Undergraduate research in NLP with Dr. Md. Shad Akhtar, which led to the LREC-COLING 2024 paper above.',
 };
+
+/** Description of the projects page, for its metadata and the sitemap. */
+export const PROJECTS_DESCRIPTION =
+	'Projects by Rohan Jain across AI engineering, NLP, and robotics and vision, plus earlier work.';

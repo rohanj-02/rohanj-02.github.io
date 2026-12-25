@@ -1,6 +1,6 @@
 {
 	"name": "Word Before the Verdict",
-	"summary": "Measuring how answer order and surface labels bias LLM judges, and testing whether bias notes or a second-model reviewer improve accuracy.",
+	"summary": "We tested how answer order and labels bias LLM judges, and whether warning them in the prompt or having a second model review verdicts improves accuracy.",
 	"description": "A six-person CS 546 study of bias in LLM judges, measuring how much surface cues shift their verdicts and testing notes about the judge's own bias and second-model reviewers.",
 	"era": "recent",
 	"year": "Fall 2026",
