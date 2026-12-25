@@ -31,10 +31,6 @@ export const KNOWN_STATIC_ISSUES = [
 		source: 'src/data/home.ts',
 		target: 'https://github.com/rohanj-02/word-before-verdict',
 	},
-	{
-		source: 'src/data/home.ts',
-		target: 'https://github.com/rohanj-02/expense-tracker-ai',
-	},
 ];
 
 export const BOT_BLOCKING_ALLOWLIST = [

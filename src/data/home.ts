@@ -125,15 +125,19 @@ export const ledger: LedgerEntry[] = [
 		when: '2026',
 		where: 'Personal project',
 		tracks: ['ai-engineering'],
-		what: 'An LLM pipeline that turns bank statements and transaction emails into expense records, each purchase counted once.',
+		what: 'Turns bank and card statements and transaction emails into categorized expense records, counting each purchase once. Everything runs locally.',
 		role: 'Solo: design, pipeline, evaluation and review UI.',
 		kind: 'status',
-		rest: 'Built the hand-labelled ground-truth set first, so every change is checked against it. Nothing reaches the database without passing a review screen.',
+		rest: 'A categorizer that learns from past expenses goes first, and a local agent looks into the rows it is unsure about. Nothing is saved until I sign off.',
 		diagram: 'pipe',
-		caption: 'Every change checked against a hand-labelled set.',
+		caption: 'Scored against categories I assigned by hand.',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/expense-extractor' },
-			// Code link removed while the repo is private: https://github.com/rohanj-02/expense-tracker-ai. Add it back once the repo is public.
+			{
+				label: 'Code',
+				href: 'https://github.com/rohanj-02/expense-extractor',
+				external: true,
+			},
 		],
 	},
 	{
