@@ -1076,6 +1076,14 @@ nav.top .r a[aria-current] {
 	background: var(--pw2);
 	border-left: 3px solid var(--ground);
 }
+.fl .case-section .case-points {
+	margin: 0;
+	padding-left: 20px;
+	list-style: circle;
+}
+.fl .case-points li + li {
+	margin-top: 8px;
+}
 .fl .case-section.is-result .case-prose {
 	font: 400 22px/1.4 var(--serif);
 	color: var(--ground);

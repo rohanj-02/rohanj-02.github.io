@@ -43,12 +43,12 @@ export type Project = {
 	team?: string;
 	tracks?: Track[];
 	// Case-study fields. A value starting with "TODO" is a placeholder:
-	// shown on previews, hidden on the production site.
-	problem?: string;
-	approach?: string;
-	evaluation?: string;
-	result?: string;
-	next?: string;
+	// shown on previews, hidden on the production site. A list shows as bullet points.
+	problem?: string | string[];
+	approach?: string | string[];
+	evaluation?: string | string[];
+	result?: string | string[];
+	next?: string | string[];
 };
 
 export type ProjectSlug = Project & { slug: string };
