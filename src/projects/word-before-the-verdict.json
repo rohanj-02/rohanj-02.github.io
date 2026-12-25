@@ -6,7 +6,7 @@
 	"year": "Fall 2026",
 	"context": "CS 546 (Advanced Natural Language Processing), UIUC",
 	"role": "Code development, and analysis of the research questions and results.",
-	"team": "With Anmol Srivastava, Anshul Joshi, Pratyush Sharma, Nandish Chokshi and Pradyumn Sharma",
+	"team": "6 people",
 	"tracks": ["nlp", "ai-engineering"],
 	"problem": "LLMs are often used to grade other models' outputs, but their verdicts can be biased by cues unrelated to quality, such as which answer appears first, a \"Written in 2025\" label, or a \"domain expert\" tag. Two common mitigations are warning the judge about its bias in the prompt or having a second model review the verdict. We tested whether either improves accuracy.",
 	"approach": "For each cue, judges scored every answer pair twice, once with the cue on the better answer and once on the worse one. We defined bias as how much more often the judge picked the worse answer when it carried the cue. We measured this across seven judges, from Llama 3.1 8B to Claude Haiku 5.5, on LLMBar, MT-Bench, JudgeBench, and RewardBench (the smaller models ran on fewer benchmarks). For prompt-based debiasing, we wrote bias notes (from a one-line warning to the judge's measured error rates) and added them either directly to the judge prompt or to a second pass by the same model. Separately, we fixed Claude Haiku 5.5's verdicts and had six models review them, including Haiku itself, to isolate the effect of the reviewer.",
