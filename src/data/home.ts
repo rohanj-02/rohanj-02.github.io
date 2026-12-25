@@ -82,7 +82,7 @@ export const ledger: LedgerEntry[] = [
 		rest: "On LLMBar, Qwen3.5 9B reviewing Claude Haiku 5.5's verdicts dropped accuracy by 13 points, while GPT-6.1 Terra raised it by 21. Bias notes lowered measured bias, but none raised average accuracy by more than about a point.",
 		diagram: 'overrule',
 		caption:
-			'Of every 10 verdicts each reviewer changed, how many it got right (31% and 91%).',
+			'Of every 10 verdicts the reviewer changed, how many it got right (31% and 91%), reviewing Claude Haiku 5.5 on LLMBar.',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/word-before-the-verdict' },
 			{

@@ -15,7 +15,7 @@ export function OverruleFigure() {
 			ref={ref}
 			className="xf overrule"
 			data-anim={anim}
-			viewBox="0 18 320 121"
+			viewBox="0 0 320 156"
 			role="img"
 			aria-labelledby="overrulet"
 		>
@@ -25,12 +25,22 @@ export function OverruleFigure() {
 					.join(' and ')}.`}
 			</title>
 			{rows.map((r, row) => {
-				const start = 0.2 + row * 1.2;
+				const start = 0.2 + row * 1.6;
 				const hit = start + 0.5;
 				return (
-					<g key={r.name} transform={`translate(0 ${row * 72})`}>
-						<text x="0" y="34">
-							{r.name}
+					<g key={r.name} transform={`translate(0 ${row * 86})`}>
+						<text x="0" y="12" fontWeight="600">
+							{r.name} overrules
+						</text>
+						<text
+							x="320"
+							y="12"
+							textAnchor="end"
+							fontWeight="600"
+							className={`xf-in ${r.right < 5 ? 'low' : ''}`}
+							style={at(hit + 0.5)}
+						>
+							{r.right} of 10 right
 						</text>
 						<g transform="translate(286 0)">
 							<g className="xf-strike" style={at(start)}>
