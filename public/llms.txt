@@ -18,7 +18,7 @@
 ## Recent Case Studies & AI/ML Projects
 
 - [Binocular](https://rohan-jain.com/projects/binocular): Fusing two frozen foundation models, SAM3 and DINOv3, for binary segmentation of hard scenes, with evaluation I could trust before any comparison. (PyTorch, SAM3, DINOv3, U-Net)
-- [Word Before the Verdict](https://rohan-jain.com/projects/word-before-the-verdict): Do LLM judges change their verdict based on answer order, source or recency? A bias study across open models, with bias claimed only when it beats re-run noise. (Python, PyTorch, Hugging Face, JudgeBench, RewardBench)
+- [Word Before the Verdict](https://rohan-jain.com/projects/word-before-the-verdict): Measuring how answer order and surface labels bias LLM judges, and testing whether notes about their own bias or a second-model reviewer improve verdict accuracy. (Python, FastAPI, SQLite, vLLM, Ollama, OpenRouter)
 - [Expense extractor](https://rohan-jain.com/projects/expense-extractor): Local pipeline that turns bank statements and transaction emails into deduplicated, categorized expenses with a manual review step. (Python, scikit-learn, LLMs, Ollama, pdfplumber, Gmail API)
 - [Track alignment forecasting (RailTEC)](https://rohan-jain.com/projects/railtec): Machine learning on real railway inspection data: forecasting how track alignment degrades between maintenance cycles. (Python, BigQuery, XGBoost, pandas)
 - [iFind](https://rohan-jain.com/projects/ifind): An Android navigation app that combines on-device perception, image captioning and AR spatial tracking. (Android, TensorFlow Lite, ViT-GPT2, ARCore)
