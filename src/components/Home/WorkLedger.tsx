@@ -4,6 +4,7 @@ import { ledger, workSection, LedgerEntry } from '@/data/home';
 import { socials } from '@/data/site';
 import { TRACK_LABELS } from '@/types/project';
 import Diagram from './Diagram';
+import { MergeFigure } from '@/components/ExpenseFigures';
 import { ArrowIcon, ExternalIcon, TrackIcon } from './icons';
 import {
 	FILTERS,
@@ -34,7 +35,7 @@ function Row({ e, hidden }: { e: LedgerEntry; hidden: boolean }) {
 			<div className="c-what">
 				<h3 tabIndex={-1}>{e.title}</h3>
 				<p>{e.what}</p>
-				<p className="role">My part: {e.role}</p>
+				{e.role && <p className="role">My part: {e.role}</p>}
 			</div>
 			<div className="c-show">
 				<p className="lab">
@@ -44,7 +45,11 @@ function Row({ e, hidden }: { e: LedgerEntry; hidden: boolean }) {
 				{e.rest && <p className="rest">{e.rest}</p>}
 				{e.diagram && (
 					<figure className="art">
-						<Diagram kind={e.diagram} />
+						{e.diagram === 'merge' ? (
+							<MergeFigure />
+						) : (
+							<Diagram kind={e.diagram} />
+						)}
 						{e.caption && <figcaption>{e.caption}</figcaption>}
 					</figure>
 				)}

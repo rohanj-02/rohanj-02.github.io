@@ -42,7 +42,7 @@ export const contactSection = {
 		"Off the clock, I'm training for a marathon by mid-2027 and photographing landscapes wherever I travel.",
 };
 
-export type DiagramKind = 'swap' | 'grid45' | 'runs' | 'pipe';
+export type DiagramKind = 'swap' | 'grid45' | 'runs' | 'merge';
 
 export type LedgerLink = { label: string; href: string; external?: boolean };
 
@@ -54,7 +54,8 @@ export type LedgerEntry = {
 	where: string;
 	tracks: Track[];
 	what: string;
-	role: string;
+	/** His part in a team project; leave it out for solo work. */
+	role?: string;
 	/** "result": the project has a finding (set in the serif). "status": still in progress. */
 	kind: 'result' | 'status';
 	showed?: string;
@@ -125,15 +126,18 @@ export const ledger: LedgerEntry[] = [
 		when: '2026',
 		where: 'Personal project',
 		tracks: ['ai-engineering'],
-		what: 'An LLM pipeline that turns bank statements and transaction emails into expense records, each purchase counted once.',
-		role: 'Solo: design, pipeline, evaluation and review UI.',
+		what: 'Local pipeline that turns bank statements and transaction emails into deduplicated, categorized expenses.',
 		kind: 'status',
-		rest: 'Built the hand-labelled ground-truth set first, so every change is checked against it. Nothing reaches the database without passing a review screen.',
-		diagram: 'pipe',
-		caption: 'Every change checked against a hand-labelled set.',
+		rest: 'A tiered categorizer trained on past expenses handles clear rows first; a local agent investigates uncertain rows with supporting evidence before anything reaches the database.',
+		diagram: 'merge',
+		caption: 'Four records merged into one expense (illustrative example).',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/expense-extractor' },
-			// Code link removed while the repo is private: https://github.com/rohanj-02/expense-tracker-ai. Add it back once the repo is public.
+			{
+				label: 'Code',
+				href: 'https://github.com/rohanj-02/expense-extractor',
+				external: true,
+			},
 		],
 	},
 	{

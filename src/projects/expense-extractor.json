@@ -1,18 +1,24 @@
 {
 	"name": "Expense extractor",
-	"summary": "An LLM pipeline that turns bank statements and transaction emails into clean expense records, with a ground-truth evaluation set built before the features.",
-	"description": "A personal AI expense-tracking system: schema-constrained LLM extraction, embedding-based deduplication and a ground-truth evaluation harness, with human review before anything is saved.",
+	"summary": "Local pipeline that turns bank statements and transaction emails into deduplicated, categorized expenses with a manual review step.",
+	"description": "A local expense-tracking pipeline with bank-specific statement parsers, a tiered categorizer trained on past expenses, a local agent for ambiguous rows, and a review UI before writes.",
 	"era": "recent",
 	"year": "2026",
 	"context": "Personal project",
-	"role": "Solo: design, pipeline, evaluation and review UI.",
 	"tracks": ["ai-engineering"],
-	"problem": "The same purchase shows up in a bank statement and in one or more confirmation emails, in different formats. Totals are wrong unless every transaction is extracted correctly and counted once.",
-	"approach": "Ingest statements and transaction emails from Gmail through idempotent pipeline stages. Extract with schema-constrained LLM calls, match merchants through a lookup cascade, deduplicate with embeddings, and send everything through a local review UI before it reaches the database.",
-	"evaluation": "A hand-labelled ground-truth set that every change is checked against, built before adding features.",
-	"result": "TODO: extraction precision and recall, and duplicate rate, from the ground-truth set.",
-	"next": "An agent layer: an MCP server that answers questions about spending, scored on whether it picks the right tool and returns the right answer.",
+	"problem": "One purchase often appears across a statement line, a bank alert, and an order confirmation, each in a different format and often with a cryptic merchant code. Importing all of them double-counts expenses, and sorting them out manually is slow.",
+	"approach": "Bank and card statements are the source of truth: layout-specific parsers extract each transaction row, while Gmail messages only enrich existing rows instead of creating new ones. Categorization runs in a cascade from fixed rules and exact historical matches to similarity search over past descriptions, falling back to a local LLM. Rows still flagged as uncertain go to a local agent that queries past expenses and emails to propose a category with supporting evidence, or abstains. Every batch passes through a review UI before writing to a copy of my expense database. The public repo ships with a synthetic dataset and a parser for a sample Demo Bank.",
+	"evaluation": "Evaluated category accuracy against my hand-labelled expenses across three stages: fixed keyword rules, the full categorizer, and the categorizer plus the agent (accepting all agent suggestions as-is). I ran 5-fold cross-validation on 189 statement rows, masking each fold from historical lookup, alongside a 44-row holdout set that was scored across iterations but never used for tuning.",
+	"result": "In 5-fold cross-validation, accuracy rose from 13% with keyword rules alone to 69% with the full categorizer, and 85% / 84% across two agent runs. On the 44-row holdout, the same stages scored 18%, 70%, and 77% (~2 points per row). The CV numbers are optimistic since I iterated on the agent using errors from those rows; most remaining misses either can't be recovered from the available data or come from payees I labelled inconsistently over time.",
+	"next": "Handle distribution shift: my labelled history is from India, while my current spending is in the US with different banks, merchants, currency, and payment apps.",
 	"images": [],
-	"github": "",
-	"technologies": ["Python", "LLMs", "Embeddings", "FastAPI", "Gmail API"]
+	"github": "https://github.com/rohanj-02/expense-extractor",
+	"technologies": [
+		"Python",
+		"scikit-learn",
+		"LLMs",
+		"Ollama",
+		"pdfplumber",
+		"Gmail API"
+	]
 }

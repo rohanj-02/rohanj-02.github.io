@@ -1096,6 +1096,173 @@ nav.top .r a[aria-current] {
 	margin-top: 32px;
 }
 
+/* Expense extractor figures (ExpenseFigures.tsx; their motion is in motion.css) */
+.fl .art svg.xf {
+	font-size: 13px;
+	fill: currentColor;
+}
+.fl svg.xf .slip {
+	fill: var(--pw);
+	stroke: var(--ground);
+	stroke-width: 1.4;
+}
+.fl svg.xf .slip.is-row {
+	fill: var(--ground);
+}
+.fl svg.xf .on {
+	fill: var(--on);
+}
+.fl svg.xf .hot {
+	fill: none;
+	stroke: var(--accent-ink);
+	stroke-width: 2;
+}
+.fl figure.xf {
+	margin: 20px 0 0;
+	max-width: 640px;
+	font: 400 16px/1.5 var(--sans);
+	color: var(--ink);
+}
+.fl figure.xf :where(p, ol) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.fl figure.xf strong {
+	font-weight: 600;
+}
+.fl figure.xf figcaption {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: 12px;
+	font-size: 14px;
+	line-height: 1.45;
+	color: var(--ink2);
+}
+.fl .xf-replay {
+	display: none;
+	flex: none;
+	align-items: center;
+	min-height: 44px;
+	margin: -12px 0;
+	padding: 0 4px;
+	font: 600 14px/1 var(--sans);
+	color: var(--ink);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	cursor: pointer;
+}
+.fl .xf-replay:hover {
+	color: var(--accent-ink);
+}
+.fl figure.xf .trace-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 16px;
+	padding: 10px 14px;
+	background: var(--ground);
+	color: var(--on);
+	font-variant-numeric: tabular-nums;
+}
+.fl .trace-row em {
+	margin-left: auto;
+	font-style: normal;
+	color: var(--metal-text, var(--metal));
+}
+.fl .trace-work {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 12px 20px;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--lw);
+}
+.fl .trace-work li {
+	padding: 3px 0 3px 14px;
+}
+.fl .trace-work li + li {
+	margin-top: 4px;
+}
+.fl .trace-work li:last-child {
+	font-weight: 600;
+}
+.fl .trace-mail {
+	padding: 12px 14px;
+	border: 2px solid var(--accent-ink);
+	background: var(--pw);
+}
+.fl figure.xf .trace-out {
+	padding: 14px 14px 0;
+}
+.fl .trace-out strong {
+	color: var(--accent-ink);
+}
+.fl .tiers svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.fl .tiers circle.t0 {
+	fill: var(--topo, var(--g3));
+}
+.fl .tiers circle.t1 {
+	fill: var(--ground);
+}
+.fl .tiers circle.t2 {
+	fill: var(--accent-ink);
+}
+.fl .tiers circle.miss {
+	fill: none;
+	stroke: var(--ink2);
+	stroke-width: 1.4;
+}
+.fl figure.tiers ol {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+}
+.fl .tiers li {
+	padding-top: 8px;
+	border-top: 4px solid var(--ground);
+}
+.fl .tiers li.t0 {
+	border-color: var(--topo, var(--g3));
+}
+.fl .tiers li.t2 {
+	border-color: var(--accent-ink);
+}
+.fl .tiers li > * {
+	display: block;
+}
+.fl .tiers li b {
+	font: 400 32px/1.2 var(--serif);
+	color: var(--ground);
+}
+.fl .tiers li.t2 b {
+	color: var(--accent-ink);
+}
+.fl .tiers li small {
+	font-size: 14px;
+	color: var(--ink2);
+}
+@media (max-width: 600px) {
+	.fl .trace-work {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.fl figure.tiers ol {
+		gap: 10px;
+	}
+	.fl .tiers li {
+		font-size: 14px;
+	}
+	.fl .tiers li b {
+		font-size: 28px;
+	}
+}
+
 /* Related projects section */
 .fl .case-related {
 	margin-top: 56px;
