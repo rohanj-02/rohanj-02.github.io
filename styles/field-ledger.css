@@ -1267,9 +1267,6 @@ nav.top .r a[aria-current] {
 .fl .overrule .low {
 	fill: var(--accent-ink);
 }
-.fl .overrule .xf-slide {
-	transform: translateX(286px);
-}
 .fl .overrule .handle {
 	fill: none;
 	stroke: currentColor;

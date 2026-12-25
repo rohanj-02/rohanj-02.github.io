@@ -291,12 +291,9 @@ nav.top .ind[data-on] {
 	.fl [data-anim] .xf-tilt {
 		animation: xf-tilt 1.1s var(--ease-out) var(--at, 0s) both;
 	}
-	.fl [data-anim] .xf-slide {
-		animation: xf-slide 1.3s linear var(--at, 0s) both;
-	}
-	.fl [data-anim] .xf-knock {
+	.fl [data-anim] .xf-strike {
 		transform-origin: 34px 29.5px;
-		animation: xf-knock 130ms ease-in-out var(--at, 0s) 10;
+		animation: xf-strike 500ms var(--at, 0s) both;
 	}
 	.fl [data-anim] .xf-stamp {
 		transform-box: fill-box;
@@ -305,15 +302,7 @@ nav.top .ind[data-on] {
 	}
 	.fl
 		[data-anim='armed']
-		:is(
-			.xf-in,
-			.xf-gather,
-			.xf-drop,
-			.xf-tilt,
-			.xf-slide,
-			.xf-knock,
-			.xf-stamp
-		) {
+		:is(.xf-in, .xf-gather, .xf-drop, .xf-tilt, .xf-strike, .xf-stamp) {
 		animation-play-state: paused;
 	}
 }
@@ -330,14 +319,13 @@ nav.top .ind[data-on] {
 		transform: translateY(-24px);
 	}
 }
-@keyframes xf-slide {
-	from {
-		transform: none;
+@keyframes xf-strike {
+	0% {
+		animation-timing-function: var(--ease-out);
 	}
-}
-@keyframes xf-knock {
-	50% {
-		transform: rotate(14deg);
+	65% {
+		transform: rotate(36deg);
+		animation-timing-function: var(--ease-in);
 	}
 }
 @keyframes xf-stamp {

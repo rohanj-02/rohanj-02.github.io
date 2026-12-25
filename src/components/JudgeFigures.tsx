@@ -3,7 +3,7 @@ import { at, CaseFigure, usePlayOnce } from '@/components/ExpenseFigures';
 import { beam, overrule, quiz } from '@/data/judge-figures';
 import { EASE_OUT, prefersReducedMotion } from '@/lib/motion';
 
-/** Home page: a gavel stamps ten overruled verdicts for a weak and a strong reviewer. */
+/** Home page: one gavel strike per reviewer lands the ten verdicts it overruled. */
 export function OverruleFigure() {
 	const { ref, anim } = usePlayOnce<SVGSVGElement>();
 	const rows = overrule.map(r => ({
@@ -25,7 +25,8 @@ export function OverruleFigure() {
 					.join(' and ')}.`}
 			</title>
 			{rows.map((r, row) => {
-				const start = 0.2 + row * 1.8;
+				const start = 0.2 + row * 1.6;
+				const hit = start + 0.5;
 				return (
 					<g key={r.name} transform={`translate(0 ${row * 86})`}>
 						<text x="0" y="12" fontWeight="600">
@@ -37,12 +38,12 @@ export function OverruleFigure() {
 							textAnchor="end"
 							fontWeight="600"
 							className={`xf-in ${r.right < 5 ? 'low' : ''}`}
-							style={at(start + 1.4)}
+							style={at(hit + 0.5)}
 						>
 							{r.right} of 10 right
 						</text>
-						<g className="xf-slide" style={at(start)}>
-							<g className="xf-knock" style={at(start)}>
+						<g transform="translate(286 0)">
+							<g className="xf-strike" style={at(start)}>
 								<path d="M6 21h12v17H6z" />
 								<path d="M18 29.5h16" className="handle" />
 							</g>
@@ -60,7 +61,7 @@ export function OverruleFigure() {
 									/>
 									<g
 										className={`xf-stamp ${ok ? '' : 'low'}`}
-										style={at(start + 0.08 + i * 0.13)}
+										style={at(hit + (9 - i) * 0.02)}
 									>
 										<rect x={x} y="42" width="24.5" height="24.5" />
 										<path
