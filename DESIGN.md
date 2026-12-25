@@ -227,10 +227,10 @@ Not used on the site. Racing, brewster, jade and highland are kept in `styles/gl
 - **Display** (400, clamp(40px, 4.8vw, 66px), 1.08, -0.01em): the greeting, "Hello, I am Rohan Jain!", with the name in Crimson.
 - **Headline** (400, clamp(38px, 4.2vw, 56px), 1.05, -0.01em): section heads ("Work, and what it showed", "Experience", the contact question) and the projects archive title.
 - **Case title** (400, clamp(34px, 4.2vw, 54px), 1.08, -0.015em, max 24ch): the project name on its case study page.
-- **Result** (400, 26px, 1.3, max 32ch, Midnight): what a project showed. One sentence, the loudest line in its row; 22px at 1.4 in a case study's result callout.
+- **Result** (400, 19px, 1.45, max 44ch, Midnight; 18px on phones): what a project showed. One sentence, always smaller than the project title; 22px at 1.4 in a case study's result callout.
 - **Figure** (400, 40px, 1.1, tabular): standalone numbers such as the EROS counts.
 - **Lead** (500, clamp(21px, 2vw, 27px), 1.35, max 32ch): the one opening statement, under the greeting.
-- **Title** (600, 21px, 1.25): project and role names.
+- **Title** (600, 21px, 1.25; project titles are 24px where the row stacks): project and role names. Where the row stacks, everything under "What it showed" is indented behind a 3px line, so it reads as part of the project.
 - **Body** (400, 18px, 1.6, max 60ch): descriptions; 16px for "My part" and secondary lines, 20px for a case study's summary.
 - **Date** (400, 14px, 1.45, tabular figures, Slate Ink; the date itself 600 in Midnight): the When column.
 - **Label** (600, 15px, 0.04em tracking, uppercase): the "Latest finding" label on the cover. Project pages use the same style at 13px to 15px with 0.04em to 0.05em tracking for section headings, tracks and the jump bar.

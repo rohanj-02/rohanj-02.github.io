@@ -605,9 +605,9 @@ nav.top .r a[aria-current] {
 	color: var(--ink2);
 }
 .fl .showed {
-	font: 400 26px/1.3 var(--serif);
+	font: 400 19px/1.45 var(--serif);
 	color: var(--ground);
-	max-width: 32ch;
+	max-width: 44ch;
 }
 .fl .rest {
 	margin: 10px 0 0;
@@ -1554,6 +1554,17 @@ nav.top .r a[aria-current] {
 	}
 	.fl .lab {
 		display: block;
+	}
+	/* Stacked: the title leads, and what it showed is nested under it. */
+	.fl li[id^='p-'] h3 {
+		font-size: 24px;
+	}
+	.fl li[id^='p-'] .c-show {
+		padding-left: 16px;
+		border-left: 3px solid var(--lw);
+	}
+	.fl .showed {
+		font-size: 18px;
 	}
 	.fl ol.ledger > li {
 		grid-template-columns: 1fr;
