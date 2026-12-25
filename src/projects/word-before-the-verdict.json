@@ -14,6 +14,7 @@
 	"result": "Clear position bias showed up mainly in older small models such as Llama 3.1 8B and Mistral 7B. The meta-judge overcorrected, and only a reviewer stronger than the judge reliably helped.",
 	"next": "TODO: link the write-up or repo once the team agrees to make it public.",
 	"images": [],
+	"website": "https://pages.rohan-jain.com/word-before-verdict/",
 	"technologies": [
 		"Python",
 		"PyTorch",

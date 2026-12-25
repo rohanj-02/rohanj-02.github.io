@@ -84,6 +84,11 @@ export const ledger: LedgerEntry[] = [
 		caption: 'How the bias test works.',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/word-before-the-verdict' },
+			{
+				label: 'Explore the results',
+				href: 'https://pages.rohan-jain.com/word-before-verdict/',
+				external: true,
+			},
 			// Code link removed while the repo is private: https://github.com/rohanj-02/word-before-verdict. Add it back once the repo is public.
 		],
 	},
