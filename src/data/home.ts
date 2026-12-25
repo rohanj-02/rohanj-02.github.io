@@ -54,7 +54,8 @@ export type LedgerEntry = {
 	where: string;
 	tracks: Track[];
 	what: string;
-	role: string;
+	/** His part in a team project; leave it out for solo work. */
+	role?: string;
 	/** "result": the project has a finding (set in the serif). "status": still in progress. */
 	kind: 'result' | 'status';
 	showed?: string;
@@ -125,12 +126,11 @@ export const ledger: LedgerEntry[] = [
 		when: '2026',
 		where: 'Personal project',
 		tracks: ['ai-engineering'],
-		what: 'Turns bank and card statements and transaction emails into categorized expense records, counting each purchase once. Everything runs locally.',
-		role: 'Solo: design, pipeline, evaluation and review UI.',
+		what: 'Local pipeline that turns bank statements and transaction emails into deduplicated, categorized expenses.',
 		kind: 'status',
-		rest: 'A categorizer that learns from past expenses goes first, and a local agent looks into the rows it is unsure about. Nothing is saved until I sign off.',
+		rest: 'A tiered categorizer trained on past expenses handles clear rows first; a local agent investigates uncertain rows with supporting evidence before anything reaches the database.',
 		diagram: 'merge',
-		caption: 'How four records become one expense. Made-up example.',
+		caption: 'Four records merged into one expense (illustrative example).',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/expense-extractor' },
 			{

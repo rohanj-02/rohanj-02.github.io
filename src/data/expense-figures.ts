@@ -8,7 +8,7 @@ export const merge = {
 		'Email: your desk lamp has shipped',
 		'Card alert: you spent $34.99',
 	],
-	link: 'all the same purchase',
+	link: 'matched to one purchase',
 	expense: { label: '1 expense: desk lamp', amount: '$34.99' },
 };
 
@@ -24,7 +24,8 @@ export const trace = {
 		body: '“Got all four seats! Your share is $64.00, just Venmo me.”',
 	},
 	suggestion: 'Concerts',
-	caption: 'How the agent works out one unclear row. Made-up example.',
+	caption:
+		'Illustrative agent trace on an ambiguous Venmo charge (synthetic data).',
 };
 
 export const tiers = {
@@ -36,5 +37,5 @@ export const tiers = {
 		{ label: '+ local agent', right: 160 },
 	],
 	caption:
-		'Each dot is one of the 189 cross-validation rows; the 29 hollow ones are still not right. This is the better of the two runs, and these scores are optimistic.',
+		'189 cross-validation rows (better of two agent runs; 29 hollow dots are still wrong or uncategorized).',
 };

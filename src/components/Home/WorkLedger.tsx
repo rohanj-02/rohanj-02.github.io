@@ -35,7 +35,7 @@ function Row({ e, hidden }: { e: LedgerEntry; hidden: boolean }) {
 			<div className="c-what">
 				<h3 tabIndex={-1}>{e.title}</h3>
 				<p>{e.what}</p>
-				<p className="role">My part: {e.role}</p>
+				{e.role && <p className="role">My part: {e.role}</p>}
 			</div>
 			<div className="c-show">
 				<p className="lab">

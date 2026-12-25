@@ -163,8 +163,8 @@ export function TraceFigure() {
 				</div>
 			</div>
 			<p className="trace-out xf-in" style={at(3.3)}>
-				<strong>Suggests {trace.suggestion}</strong>, citing that email. Nothing
-				is saved until I sign off.
+				<strong>Suggests {trace.suggestion}</strong> from that email; held for
+				review before saving.
 			</p>
 		</CaseFigure>
 	);
