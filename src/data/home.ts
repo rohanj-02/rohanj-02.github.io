@@ -9,7 +9,7 @@ export const hero = {
 	credential: 'MCS at UIUC · 3 years at Goldman Sachs',
 	findingLabel: 'Latest finding',
 	finding:
-		'When I tested LLM judges, position bias showed up mainly in older small models.',
+		'Having a second model review an LLM judge only improved accuracy when the reviewer was the stronger judge.',
 	findingLink: { label: 'See the test', href: '#p-word-before-the-verdict' },
 	availability:
 		'Open to Summer 2027 AI/ML and software engineering internships',
@@ -42,7 +42,7 @@ export const contactSection = {
 		"Off the clock, I'm training for a marathon by mid-2027 and photographing landscapes wherever I travel.",
 };
 
-export type DiagramKind = 'swap' | 'grid45' | 'runs' | 'merge';
+export type DiagramKind = 'swap' | 'grid45' | 'runs' | 'merge' | 'overrule';
 
 export type LedgerLink = { label: string; href: string; external?: boolean };
 
@@ -74,14 +74,15 @@ export const ledger: LedgerEntry[] = [
 		when: 'Fall 2026',
 		where: 'CS 546, UIUC',
 		tracks: ['nlp', 'ai-engineering'],
-		what: 'Whether LLM judges change their verdict when the answer order, a cited source or recency changes, across open models on JudgeBench and RewardBench. A bias only counts if it beats the noise between repeated runs.',
-		role: 'Built the shared evaluation harness for a six-person team: JudgeBench and RewardBench ingestion, overnight sweeps and a results dashboard.',
+		what: 'LLM judges can be biased by answer order, a date label, or a "domain expert" tag. Across seven judges and four benchmarks, we tested whether notes about the judge\'s own bias or a second-model reviewer improve verdict accuracy.',
+		role: 'Code development and analysis of the results.',
 		kind: 'result',
 		showed:
-			'Position bias showed up mainly in older small models such as Llama 3.1 8B and Mistral 7B.',
-		rest: 'A meta-judge overcorrected; only a reviewer stronger than the judge reliably helped.',
-		diagram: 'swap',
-		caption: 'How the bias test works.',
+			'A reviewer model only improved accuracy when it was stronger than the judge it reviewed.',
+		rest: "On LLMBar, Qwen3.5 9B reviewing Claude Haiku 5.5's verdicts dropped accuracy by 13 points, while GPT-6.1 Terra raised it by 21. Bias notes lowered measured bias, but none raised average accuracy by more than about a point.",
+		diagram: 'overrule',
+		caption:
+			'Of every 10 verdicts the reviewer changed, how many it got right (31% and 91%), reviewing Claude Haiku 5.5 on LLMBar.',
 		links: [
 			{ label: 'Read the write-up', href: '/projects/word-before-the-verdict' },
 			{

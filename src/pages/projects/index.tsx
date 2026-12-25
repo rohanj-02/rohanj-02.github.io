@@ -9,10 +9,9 @@ import { useTrackHashFilter } from '@/lib/useTrackHashFilter';
 import SeoHead from '@/components/SEO/SeoHead';
 import JsonLd from '@/components/SEO/JsonLd';
 import { buildProjectsJsonLd } from '@/lib/schema';
+import { PROJECTS_DESCRIPTION } from '@/data/site';
 
 const TITLE = 'Projects | Rohan Jain';
-const DESCRIPTION =
-	'Projects by Rohan Jain across AI engineering, NLP, and robotics and vision, plus earlier work.';
 
 type ArchiveFilter = BaseTrackFilter | 'earlier';
 
@@ -126,12 +125,16 @@ export default function ProjectHomePage({
 	const jsonLd = buildProjectsJsonLd(
 		[...recent, ...earlier],
 		TITLE,
-		DESCRIPTION
+		PROJECTS_DESCRIPTION
 	);
 
 	return (
 		<>
-			<SeoHead title={TITLE} description={DESCRIPTION} path="/projects" />
+			<SeoHead
+				title={TITLE}
+				description={PROJECTS_DESCRIPTION}
+				path="/projects"
+			/>
 			<JsonLd data={jsonLd} />
 			<div className="fl">
 				<main id="main-content" tabIndex={-1} className="paper scroll-mt-20">

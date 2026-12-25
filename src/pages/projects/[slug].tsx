@@ -13,6 +13,7 @@ import Technologies from '@/components/Projects/Technologies';
 import MediaCarouselWrapper from '@/components/Projects/MediaCarouselWrapper';
 import ProjectLinks from '@/components/ProjectLinks';
 import { TiersFigure, TraceFigure } from '@/components/ExpenseFigures';
+import { BeamFigure, QuizFigure } from '@/components/JudgeFigures';
 import Text from '@/components/utils/Placeholder';
 import SeoHead from '@/components/SEO/SeoHead';
 import JsonLd from '@/components/SEO/JsonLd';
@@ -46,12 +47,26 @@ const CASE_FIELDS: [keyof ProjectSlug, string][] = [
 	['next', 'What I would do next'],
 ];
 
+/** A section's text as bullet points if it is a list, otherwise as a paragraph. */
+function CaseText({ value }: { value: string | string[] }) {
+	if (!Array.isArray(value))
+		return <Text as="p" value={value} className="case-prose" />;
+	return (
+		<ul className="case-prose case-points">
+			{value.map(point => (
+				<Text key={point} as="li" value={point} />
+			))}
+		</ul>
+	);
+}
+
 /** Figures shown under a section's text, by project. */
 const CASE_FIGURES: Record<
 	string,
 	Partial<Record<keyof ProjectSlug, ComponentType>>
 > = {
 	'expense-extractor': { approach: TraceFigure, result: TiersFigure },
+	'word-before-the-verdict': { problem: QuizFigure, result: BeamFigure },
 };
 
 type SectionNavItem = {
@@ -83,7 +98,10 @@ export default function Project({
 		['Context', data.context],
 	].filter(([, v]) => visible(v as string));
 	const caseFields = useMemo(
-		() => CASE_FIELDS.filter(([k]) => visible(data[k] as string)),
+		() =>
+			CASE_FIELDS.filter(([k]) =>
+				[data[k] as string | string[]].flat().some(visible)
+			),
 		[data]
 	);
 	const hasTech = Boolean(data.technologies && data.technologies.length > 0);
@@ -300,11 +318,7 @@ export default function Project({
 													className={`case-section ${k === 'result' ? 'is-result' : ''}`}
 												>
 													<h2>{label}</h2>
-													<Text
-														as="p"
-														value={data[k] as string}
-														className="case-prose"
-													/>
+													<CaseText value={data[k] as string | string[]} />
 													{Figure && <Figure />}
 												</section>
 											);

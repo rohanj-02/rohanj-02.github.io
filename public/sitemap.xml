@@ -1,19 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rohan-jain.com</loc></url>
-  <url><loc>https://rohan-jain.com/projects</loc></url>
-  <url><loc>https://rohan-jain.com/projects/binocular</loc></url>
-  <url><loc>https://rohan-jain.com/projects/colorswitch</loc></url>
-  <url><loc>https://rohan-jain.com/projects/expense-extractor</loc></url>
-  <url><loc>https://rohan-jain.com/projects/ifind</loc></url>
-  <url><loc>https://rohan-jain.com/projects/library</loc></url>
-  <url><loc>https://rohan-jain.com/projects/memboro</loc></url>
-  <url><loc>https://rohan-jain.com/projects/pixels</loc></url>
-  <url><loc>https://rohan-jain.com/projects/railtec</loc></url>
-  <url><loc>https://rohan-jain.com/projects/resetmsm</loc></url>
-  <url><loc>https://rohan-jain.com/projects/rummy</loc></url>
-  <url><loc>https://rohan-jain.com/projects/ser</loc></url>
-  <url><loc>https://rohan-jain.com/projects/styra</loc></url>
-  <url><loc>https://rohan-jain.com/projects/thesnapfuel</loc></url>
-  <url><loc>https://rohan-jain.com/projects/word-before-the-verdict</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <url>
+    <loc>https://rohan-jain.com</loc>
+    <dc:description>Rohan Jain is a software engineer moving into AI systems: MCS student at UIUC, formerly a Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He works on LLM evaluation, NLP and robot learning.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects</loc>
+    <dc:description>Projects by Rohan Jain across AI engineering, NLP, and robotics and vision, plus earlier work.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/binocular</loc>
+    <dc:description>Fusing two frozen foundation models, SAM3 and DINOv3, for binary segmentation of hard scenes, with evaluation I could trust before any comparison.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/colorswitch</loc>
+    <dc:description>A clone of the popular game Color Switch made for Advanced Programming course in my 3rd semester. The focus of the project was to learn OOP concepts in Java.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/expense-extractor</loc>
+    <dc:description>Local pipeline that turns bank statements and transaction emails into deduplicated, categorized expenses with a manual review step.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/ifind</loc>
+    <dc:description>An Android navigation app that combines on-device perception, image captioning and AR spatial tracking.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/library</loc>
+    <dc:description>A revamp of the IIIT Delhi library portal using Svelte and Sapper, with Drupal as a headless content management system.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/memboro</loc>
+    <dc:description>A social media platform that connects a content creator with their fans. Fans can subscribe to tiers and get access to exclusive content</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/pixels</loc>
+    <dc:description>An aesthetically designed, fun-to-interact-with art installation that reacts to a person's movement, and conveys a feeling of friendliness to the viewer.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/railtec</loc>
+    <dc:description>Machine learning on real railway inspection data: forecasting how track alignment degrades between maintenance cycles.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/resetmsm</loc>
+    <dc:description>A freelance project for an e-commerce platform for people to book instructors for yoga and personal wellness. Complete with a login and payment system.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/rummy</loc>
+    <dc:description>The popular card game, Rummy implemented using python's pygame library. The game is played between player and computer. The project was made in the Introduction To Programming course in my 1st semester of BTech.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/ser</loc>
+    <dc:description>Implemented state-of-the-art DL models to recognise emotions from speech. Used MFCC and spectrogram features from audio as input to the CNN model on top of fine-tuned AlexNet with an attention mechanism to reach an accuracy of 82% on the EMO DB dataset.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/styra</loc>
+    <dc:description>A chrome extension that detects change in browser surfing behaviour of the user and alerts the user when they are distracted. It helps you stay productive and on track of your goals. This project won the 1st prize in HackPSU'21.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/thesnapfuel</loc>
+    <dc:description>A freelance project for a startup for users to book tickets to an event and making a marketplace for enabling the trading of those NFT tickets. Developed the front end using Nextjs.</dc:description>
+  </url>
+  <url>
+    <loc>https://rohan-jain.com/projects/word-before-the-verdict</loc>
+    <dc:description>We tested how answer order and labels bias LLM judges, and whether warning them in the prompt or having a second model review verdicts improves accuracy.</dc:description>
+  </url>
 </urlset>

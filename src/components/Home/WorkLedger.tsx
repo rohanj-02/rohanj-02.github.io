@@ -5,6 +5,7 @@ import { socials } from '@/data/site';
 import { TRACK_LABELS } from '@/types/project';
 import Diagram from './Diagram';
 import { MergeFigure } from '@/components/ExpenseFigures';
+import { OverruleFigure } from '@/components/JudgeFigures';
 import { ArrowIcon, ExternalIcon, TrackIcon } from './icons';
 import {
 	FILTERS,
@@ -47,6 +48,8 @@ function Row({ e, hidden }: { e: LedgerEntry; hidden: boolean }) {
 					<figure className="art">
 						{e.diagram === 'merge' ? (
 							<MergeFigure />
+						) : e.diagram === 'overrule' ? (
+							<OverruleFigure />
 						) : (
 							<Diagram kind={e.diagram} />
 						)}

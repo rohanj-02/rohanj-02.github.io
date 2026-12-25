@@ -3,14 +3,14 @@ import { merge, tiers, trace } from '@/data/expense-figures';
 import { prefersReducedMotion } from '@/lib/motion';
 
 /** Start time of one part of a figure; the animations are in styles/motion.css. */
-const at = (seconds: number) =>
+export const at = (seconds: number) =>
 	({ '--at': `${seconds.toFixed(2)}s` }) as CSSProperties;
 
 /**
  * Plays a figure once, when it first scrolls into view. The finished figure is what renders by
  * default; only a figure still below the fold is wound back to its start ("armed").
  */
-function usePlayOnce<T extends Element>() {
+export function usePlayOnce<T extends Element>() {
 	const ref = useRef<T>(null);
 	const [anim, setAnim] = useState<'armed' | 'playing'>();
 	const [run, setRun] = useState(0);
@@ -44,7 +44,8 @@ function usePlayOnce<T extends Element>() {
 	return { ref, anim, run, replay };
 }
 
-function CaseFigure({
+/** A write-up figure with a caption and a Replay button. */
+export function CaseFigure({
 	name,
 	caption,
 	children,

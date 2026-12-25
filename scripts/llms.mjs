@@ -1,13 +1,11 @@
 // Writes public/llms.txt from src/data/site.ts and src/projects/*.json before each build.
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
-import ts from 'typescript';
+import { cleanText, loadSiteData } from './site-data.mjs';
 
 const ROOT = process.cwd();
 const PROJECTS_DIR = path.join(ROOT, 'src/projects');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const SITE_DATA_PATH = path.join(ROOT, 'src/data/site.ts');
 
 const RECENT_ORDER = [
 	'binocular',
@@ -28,32 +26,6 @@ const EARLIER_ORDER = [
 	'rummy',
 	'pixels',
 ];
-
-function isPlaceholder(value) {
-	return typeof value === 'string' && value.trim().startsWith('TODO');
-}
-
-function cleanText(value) {
-	if (!value || isPlaceholder(value)) return '';
-	return String(value).replace(/\s+/g, ' ').trim();
-}
-
-function loadSiteData() {
-	const source = fs.readFileSync(SITE_DATA_PATH, 'utf8');
-	const { outputText } = ts.transpileModule(source, {
-		compilerOptions: {
-			module: ts.ModuleKind.CommonJS,
-			target: ts.ScriptTarget.ES2020,
-		},
-	});
-	const moduleObj = { exports: {} };
-	vm.runInNewContext(outputText, {
-		module: moduleObj,
-		exports: moduleObj.exports,
-		process,
-	});
-	return moduleObj.exports;
-}
 
 function loadProjects() {
 	const files = fs
