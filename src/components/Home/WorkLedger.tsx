@@ -40,9 +40,7 @@ function Row({ e, hidden }: { e: LedgerEntry; hidden: boolean }) {
 				{e.role && <p className="role">My part: {e.role}</p>}
 			</div>
 			<div className="c-show">
-				<p className="lab">
-					{e.kind === 'result' ? 'What it showed' : 'Where it stands'}
-				</p>
+				<p className="lab">{e.kind === 'result' ? 'Result' : 'Status'}</p>
 				{e.showed && <p className="showed">{e.showed}</p>}
 				{e.rest && <p className="rest">{e.rest}</p>}
 				{e.diagram && (
@@ -255,7 +253,7 @@ export default function WorkLedger({
 				<div className="cols" aria-hidden="true">
 					<span>When, where</span>
 					<span>What I did</span>
-					<span>What it showed</span>
+					<span>Result</span>
 				</div>
 				<ol className="ledger" ref={listRef}>
 					{ledger.map(e => (
