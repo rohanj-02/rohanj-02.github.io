@@ -1,6 +1,6 @@
 {
 	"name": "Color Switch",
-	"description": "A clone of the popular game Color Switch made for Advanced Programming course in my 3rd semester. The focus of the project was to learn OOP concepts in Java.",
+	"description": "A clone of the popular game Color Switch, made for the Advanced Programming course in my 3rd semester. The focus of the project was to learn OOP concepts in Java.",
 	"images": [
 		"/images/ColorSwitch/Landing-Landscape.webp",
 		"/images/ColorSwitch/Gameplay.webp",

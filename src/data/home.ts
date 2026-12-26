@@ -39,7 +39,7 @@ export const contactSection = {
 	title: 'Hiring for Summer 2027?',
 	// One personal line, kept short on purpose.
 	offClock:
-		"Off the clock, I'm training for a marathon by mid-2027 and photographing landscapes wherever I travel.",
+		"Off the clock, I'm training to run a marathon by mid-2027 and photographing landscapes wherever I travel.",
 };
 
 export type DiagramKind =
@@ -104,8 +104,8 @@ export const ledger: LedgerEntry[] = [
 		role: 'Data pipelines, validation tuning and the evaluation code. With Kinjalk Parth and Yashwin Agrawal.',
 		kind: 'result',
 		showed:
-			"Before trusting any comparison, our evaluation code reproduced SAM2-UNeXT's published scores from its released prediction maps on 45 of 45 dataset and metric pairs.",
-		rest: 'In controlled swaps, DINOv3 beat ViT-L by 0.57 S-measure points on a 0 to 100 scale.',
+			"Before we trusted any comparison, our evaluation code reproduced SAM2-UNeXT's published scores from its released prediction maps on 45 of 45 dataset and metric pairs.",
+		rest: 'In controlled encoder swaps, DINOv3 beat ViT-L by 0.57 S-measure points on a 0 to 100 scale.',
 		diagram: 'grid45',
 		caption: '45 of 45 published scores reproduced before any comparison.',
 		links: [
@@ -178,7 +178,7 @@ export const ledger: LedgerEntry[] = [
 		when: '2024',
 		where: 'LREC-COLING 2024, Torino',
 		tracks: ['nlp'],
-		what: 'Privacy policies bury the details people care about. We built PD-Sum, a dataset of labelled privacy entities, and steered summaries toward those entities with PPO.',
+		what: 'Privacy policies bury the details people care about. We built PD-Sum, a dataset of labelled privacy entities, and steered summaries toward those entities with reinforcement learning (PPO).',
 		role: 'Co-author, with Joykirat Singh, Sehban Fazili and Md. Shad Akhtar.',
 		kind: 'result',
 		showed:

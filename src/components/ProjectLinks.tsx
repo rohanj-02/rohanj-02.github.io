@@ -41,7 +41,7 @@ function ProjectLinks(props: Props) {
 				)}
 				{github && (
 					<SocialBadge
-						iconName="Github"
+						iconName="GitHub"
 						link={githubLink}
 						icon={<SiGithub style={iconStyle} />}
 					/>

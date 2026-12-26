@@ -1,6 +1,6 @@
 {
 	"name": "The Snap Fuel",
-	"description": "A freelance project for a startup for users to book tickets to an event and making a marketplace for enabling the trading of those NFT tickets. Developed the front end using Nextjs. ",
+	"description": "A freelance project for a startup where users book tickets to an event, with a marketplace for trading those NFT tickets. Developed the front end using Next.js.",
 	"images": [
 		"/images/TheSnapFuel/LandingAnimation.gif",
 		"/images/TheSnapFuel/HowItWorksAnimation.gif",
@@ -55,7 +55,7 @@
 			"height": 977
 		}
 	},
-	"technologies": ["Nextjs", "Tailwind"],
+	"technologies": ["Next.js", "Tailwind"],
 	"era": "earlier",
 	"docs": []
 }
