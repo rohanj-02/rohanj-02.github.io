@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <url>
     <loc>https://rohan-jain.com</loc>
-    <dc:description>Rohan Jain is a software engineer moving into AI systems, now an MCS student at UIUC and former Software Engineer II at Goldman Sachs. He co-authored an LREC-COLING 2024 paper and works on LLM evaluation, NLP and robot learning.</dc:description>
+    <dc:description>Rohan Jain is an MCS student at UIUC, a former Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He is a software engineer moving into AI systems and works on LLM evaluation, NLP and robot learning.</dc:description>
   </url>
   <url>
     <loc>https://rohan-jain.com/projects</loc>

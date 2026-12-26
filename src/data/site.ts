@@ -12,9 +12,9 @@ export const profile = {
 	subline:
 		'Software engineer (3 years at Goldman Sachs), now an MCS student at UIUC working on LLM evaluation, NLP and robot learning.',
 	description:
-		'Rohan Jain is a software engineer moving into AI systems, now an MCS student at UIUC and former Software Engineer II at Goldman Sachs. He co-authored an LREC-COLING 2024 paper and works on LLM evaluation, NLP and robot learning.',
+		'Rohan Jain is an MCS student at UIUC, a former Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He is a software engineer moving into AI systems and works on LLM evaluation, NLP and robot learning.',
 	disambiguatingDescription:
-		'Rohan Jain is a Master of Computer Science (MCS) student at the University of Illinois Urbana-Champaign (UIUC) and track-geometry data science researcher at RailTEC (University of Illinois), formerly a Software Engineer II at Goldman Sachs in Bengaluru and a B.Tech Computer Science graduate of IIIT Delhi (LCS2 lab) who co-authored the LREC-COLING 2024 paper EROS: Entity-Driven Controlled Policy Document Summarization.',
+		'Rohan Jain is a Master of Computer Science (MCS) student at the University of Illinois Urbana-Champaign (UIUC) and a track-geometry data science researcher at RailTEC (University of Illinois). He is a former Software Engineer II at Goldman Sachs in Bengaluru and a B.Tech Computer Science graduate of IIIT Delhi (LCS2 lab) who co-authored the LREC-COLING 2024 paper EROS: Entity-Driven Controlled Policy Document Summarization.',
 	alternateNames: ['rohanj-02', 'rohanj02', 'rohanj_02'] as const,
 	location: 'Urbana, IL',
 	email: 'rohan.jain02@gmail.com',

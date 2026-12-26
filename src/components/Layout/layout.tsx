@@ -36,7 +36,7 @@ function getTwitterCreator(): string | undefined {
 
 const TWITTER_CREATOR = getTwitterCreator();
 const OG_IMAGE = `${SITE_URL}/images/og-image.png`;
-const OG_IMAGE_ALT = `${profile.name} — ${profile.tagline}`;
+const OG_IMAGE_ALT = `${profile.name}: ${profile.tagline}`;
 
 export default function Layout({ children }: { children: React.ReactNode }) {
 	return (
