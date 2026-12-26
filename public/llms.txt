@@ -1,16 +1,16 @@
 # Rohan Jain
 
-> Rohan Jain is a software engineer moving into AI systems: MCS student at UIUC, formerly a Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He works on LLM evaluation, NLP and robot learning.
+> Rohan Jain is a software engineer moving into AI systems, now an MCS student at UIUC and former Software Engineer II at Goldman Sachs. He co-authored an LREC-COLING 2024 paper and works on LLM evaluation, NLP and robot learning.
 
 ## Key Pages
 
-- [Home](https://rohan-jain.com): I build AI systems and test whether they still work on real data, not just on the benchmark. Software engineer (3 years at Goldman Sachs), now an MCS student at UIUC working on LLM evaluation, NLP and robot learning.
+- [Home](https://rohan-jain.com): I build AI systems and test whether what works on a benchmark still works on real data. Software engineer (3 years at Goldman Sachs), now an MCS student at UIUC working on LLM evaluation, NLP and robot learning.
 - [Projects](https://rohan-jain.com/projects): Full index of recent AI/ML case studies and earlier software engineering projects.
 
 ## Background & Experience
 
 - **University of Illinois Urbana-Champaign** — Master of Computer Science, AI systems focus (Aug 2026 – May 2028 (expected)). Fall 2026: CS 444 (Deep Learning for Computer Vision) and CS 546 (Advanced NLP). Spring 2027: CS 588 (Autonomous Vehicle System Engineering) and ECE 587 (Robot Learning).
-- **RailTEC, UIUC** — Data science, track geometry (Fall 2026 – present). Forecasting how railway track alignment degrades between maintenance cycles from repeated inspection-car runs. Methods: aligning inspection runs to each other, measuring sensor noise, and gradient-boosted forecasting models across 1 to 12 month horizons.
+- **RailTEC, UIUC** — Data science, track geometry (Fall 2026 – present). Forecasting how railway track alignment degrades between maintenance cycles from repeated inspection-car runs. Aligning inspection runs to each other, measuring sensor noise, and forecasting across 1 to 12 month horizons with gradient-boosted models.
 - **Goldman Sachs** — Software Engineer II (promoted January 2026) (Jul 2023 – Jul 2026). Secure-SDLC engineering: cut p99.9 latency from 60s to 500ms on services handling 1M+ requests a day (multi-level caching, asynchronous processing), and raised availability from 97% to 99.9% by re-architecting HAProxy failover. Shipped the team's security CI/CD check as a Claude Code and GitHub Copilot skill, so developers get feedback in seconds instead of about 4 minutes. Built a retrieval-augmented generation (RAG) service over internal governance policies with OpenAI APIs and FAISS. Cut integration-test time by 70% with a Python regression suite, and moved workloads to AWS with Terraform. As Software Engineer II, led delivery of 6 projects and mentored junior engineers through code and design reviews. Joined after a 2022 summer analyst internship, where I moved 10GB+ of logs a day into BigQuery and made incident response 75% faster.
 - **Memboro** — Founding engineer (Sep 2020 – Mar 2022). Helped build a social platform for the creator economy from the ground up, where creators offer paid subscription tiers to fans, much like Patreon (Django back end, Razorpay payments). Cut page load from 4.26s to 776ms by moving the front end from React to Next.js.
 - **IIIT Delhi** — B.Tech in Computer Science, CGPA 9.26 (Jul 2019 – Jun 2023). NLP research in the LCS2 lab (Jan 2022 – Aug 2023), which led to the EROS paper. Awarded the Chanakya Fellowship for NLP research; won HackPSU 2021.

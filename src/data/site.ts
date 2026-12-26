@@ -8,11 +8,11 @@ export const profile = {
 	name: 'Rohan Jain',
 	// The one opening line used on the site, GitHub and LinkedIn.
 	tagline:
-		'I build AI systems and test whether they still work on real data, not just on the benchmark.',
+		'I build AI systems and test whether what works on a benchmark still works on real data.',
 	subline:
 		'Software engineer (3 years at Goldman Sachs), now an MCS student at UIUC working on LLM evaluation, NLP and robot learning.',
 	description:
-		'Rohan Jain is a software engineer moving into AI systems: MCS student at UIUC, formerly a Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He works on LLM evaluation, NLP and robot learning.',
+		'Rohan Jain is a software engineer moving into AI systems, now an MCS student at UIUC and former Software Engineer II at Goldman Sachs. He co-authored an LREC-COLING 2024 paper and works on LLM evaluation, NLP and robot learning.',
 	disambiguatingDescription:
 		'Rohan Jain is a Master of Computer Science (MCS) student at the University of Illinois Urbana-Champaign (UIUC) and track-geometry data science researcher at RailTEC (University of Illinois), formerly a Software Engineer II at Goldman Sachs in Bengaluru and a B.Tech Computer Science graduate of IIIT Delhi (LCS2 lab) who co-authored the LREC-COLING 2024 paper EROS: Entity-Driven Controlled Policy Document Summarization.',
 	alternateNames: ['rohanj-02', 'rohanj02', 'rohanj_02'] as const,
@@ -100,7 +100,7 @@ export const experience: Role[] = [
 		dates: 'Fall 2026 – present',
 		points: [
 			'Forecasting how railway track alignment degrades between maintenance cycles from repeated inspection-car runs.',
-			'Methods: aligning inspection runs to each other, measuring sensor noise, and gradient-boosted forecasting models across 1 to 12 month horizons.',
+			'Aligning inspection runs to each other, measuring sensor noise, and forecasting across 1 to 12 month horizons with gradient-boosted models.',
 		],
 	},
 	{
