@@ -14,6 +14,7 @@ import MediaCarouselWrapper from '@/components/Projects/MediaCarouselWrapper';
 import ProjectLinks from '@/components/ProjectLinks';
 import { TiersFigure, TraceFigure } from '@/components/ExpenseFigures';
 import { BeamFigure, QuizFigure } from '@/components/JudgeFigures';
+import { LoopFigure, SpotFigure, StrideFigure } from '@/components/RunFigures';
 import Text from '@/components/utils/Placeholder';
 import SeoHead from '@/components/SEO/SeoHead';
 import JsonLd from '@/components/SEO/JsonLd';
@@ -66,6 +67,11 @@ const CASE_FIGURES: Record<
 	Partial<Record<keyof ProjectSlug, ComponentType>>
 > = {
 	'expense-extractor': { approach: TraceFigure, result: TiersFigure },
+	groundwork: {
+		problem: SpotFigure,
+		approach: StrideFigure,
+		result: LoopFigure,
+	},
 	'word-before-the-verdict': { problem: QuizFigure, result: BeamFigure },
 };
 

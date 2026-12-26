@@ -1,0 +1,34 @@
+{
+	"name": "Groundwork",
+	"summary": "Local pipeline that checks side-view treadmill phone video for overstriding and rejects clips it can't judge.",
+	"description": "Tracks body pose with MediaPipe to find each landing, measures how far the ankle is ahead of the hip, and compares that with 327 healthy runners, adjusted for speed. Also checks for a low step rate, and for narrow steps in clips filmed from behind. Outputs a report with landing photos and a 3D replay.",
+	"era": "recent",
+	"year": "2026",
+	"context": "Personal project",
+	"tracks": ["robotics", "ai-engineering"],
+	"problem": "Overstriding is landing with the foot too far ahead of the hips, acting a bit like a brake. Runners cannot see it while running, so checking form normally takes a coach or a motion-capture lab. Existing open-source video tools tend to use fixed cutoffs without saying where they come from, and still return confident verdicts on bad footage.",
+	"approach": [
+		"Landing detection uses whichever foot is furthest forward, so pose-tracker left/right swaps do not break it.",
+		"To compare tall and short runners fairly, measurements are scaled to leg length and checked against speed-adjusted motion-capture data.",
+		"A quality check runs before scoring. Clips are refused with steps to re-film if the camera angle is wrong or tracking is poor, or when too few landings are detected.",
+		"The verdict uses how far the foot lands ahead of the hip, and the shin angle just after landing. If one stands out, or both are fairly high, it is \"possible\". If both stand out and the treadmill speed was entered, it is \"likely\".",
+		"Two smaller checks also run without affecting the overstriding verdict. A step rate below 160 steps per minute is marked low, with a target to try. In clips filmed from behind, steps are marked narrow when the left and right heels overlap by more than half where they land.",
+		"An optional language model can reword the report. A checker rejects wording that does not match the numbers."
+	],
+	"evaluation": "Landing timing was checked against force-plate data from an independent dataset. The app was also tested on a running coach's demo of both styles (same runner, same pace).",
+	"result": [
+		"In the force-plate data, touchdown happens about 30 ms after the foot's furthest forward point on average; the app uses that delay.",
+		"On the coach's clips, it returns \"not detected\" where the coach shows no overstriding and \"likely\" on the clip the coach labels as overstriding.",
+		"On two clips from behind, it found every step that two AI models labelled frame by frame. Each one was within two frames and on the correct foot.",
+		"Mild cases are harder than clear ones, and a tilted camera can change a close result."
+	],
+	"next": [
+		"Measure hip drop and knee position from behind, once hip tracking is good enough.",
+		"Add horizon correction for a tilted camera.",
+		"Test the verdict on runners a coach has already judged."
+	],
+	"images": [],
+	"website": "https://pages.rohan-jain.com/groundwork/",
+	"github": "https://github.com/rohanj-02/groundwork",
+	"technologies": ["Python", "MediaPipe", "NumPy", "SciPy", "React", "three.js"]
+}

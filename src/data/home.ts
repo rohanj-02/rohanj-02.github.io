@@ -42,7 +42,8 @@ export const contactSection = {
 		"Off the clock, I'm training for a marathon by mid-2027 and photographing landscapes wherever I travel.",
 };
 
-export type DiagramKind = 'swap' | 'grid45' | 'runs' | 'merge' | 'overrule';
+export type DiagramKind =
+	'swap' | 'grid45' | 'runs' | 'merge' | 'overrule' | 'landings';
 
 export type LedgerLink = { label: string; href: string; external?: boolean };
 
@@ -125,6 +126,31 @@ export const ledger: LedgerEntry[] = [
 		diagram: 'runs',
 		caption: 'Method sketch, not real data: align the runs, then forecast.',
 		links: [{ label: 'Read the write-up', href: '/projects/railtec' }],
+	},
+	{
+		key: 'groundwork',
+		title: 'Groundwork',
+		when: '2026',
+		where: 'Personal project',
+		tracks: ['robotics', 'ai-engineering'],
+		what: 'Local pipeline that tracks pose in side-view treadmill phone video to check for overstriding against 327 healthy runners, adjusted for speed.',
+		kind: 'status',
+		rest: "On a running coach's demo of both styles, it returns “not detected” where the coach shows no overstriding and “likely” on the clip the coach calls overstriding.",
+		diagram: 'landings',
+		caption: 'Same runner at the same speed, lined up at the hip.',
+		links: [
+			{
+				label: 'Try the demo',
+				href: 'https://pages.rohan-jain.com/groundwork/',
+				external: true,
+			},
+			{ label: 'Read the write-up', href: '/projects/groundwork' },
+			{
+				label: 'Code',
+				href: 'https://github.com/rohanj-02/groundwork',
+				external: true,
+			},
+		],
 	},
 	{
 		key: 'expense-extractor',

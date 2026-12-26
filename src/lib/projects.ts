@@ -8,6 +8,7 @@ const projectsDirectory = path.join(process.cwd(), 'src/projects');
 const RECENT = [
 	'binocular',
 	'word-before-the-verdict',
+	'groundwork',
 	'expense-extractor',
 	'railtec',
 	'ifind',

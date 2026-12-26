@@ -1427,6 +1427,144 @@ nav.top .r a[aria-current] {
 	}
 }
 
+/* ---------- Groundwork figures (RunFigures.tsx) ---------- */
+.fl .run {
+	--runner: var(--ground);
+}
+.fl .run .is-over {
+	--runner: var(--metal);
+}
+.fl .run :is(polyline, path) {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.fl .run .near {
+	stroke: var(--ground);
+}
+.fl .run .far {
+	stroke: var(--topo);
+	opacity: 0.6;
+}
+.fl .run .near circle {
+	fill: var(--ground);
+	stroke: none;
+}
+.fl svg.run .is-over :is(.near, .far) {
+	stroke: var(--metal);
+}
+.fl .run .belt {
+	stroke: var(--ground);
+	stroke-width: 2;
+}
+.fl .run .belt .mark {
+	stroke: var(--topo);
+	stroke-width: 1.6;
+}
+.fl .run .measure {
+	stroke: var(--runner);
+	stroke-width: 3.5;
+}
+.fl .run .measure .plumb {
+	stroke-width: 1.8;
+	stroke-dasharray: 4 4;
+	stroke-linecap: butt;
+}
+.fl .run .measure circle {
+	fill: var(--runner);
+	stroke: none;
+}
+.fl svg.run .pct {
+	font: 400 22px/1 var(--serif);
+}
+.fl .run .is-over :is(.pct, .verdict, .run-num b) {
+	fill: var(--accent-ink);
+	color: var(--accent-ink);
+}
+.fl .run-pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin-top: 14px;
+	text-align: center;
+}
+.fl .run-pair svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.fl .run-num b {
+	display: block;
+	font: 400 28px/1.2 var(--serif);
+	font-variant-numeric: tabular-nums;
+}
+.fl .run-num span {
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--ink2);
+}
+.fl .run-pick {
+	display: none;
+	align-items: center;
+	min-height: 44px;
+	margin-top: 10px;
+	padding: 0 18px;
+	border: 1px solid var(--ground);
+	border-radius: 4px;
+	font: 600 15px/1 var(--sans);
+	color: var(--ink);
+	cursor: pointer;
+}
+.js .fl .run-pick {
+	display: inline-flex;
+}
+.fl .run-pick:hover {
+	border-color: var(--accent-ink);
+	color: var(--accent-ink);
+}
+.fl .run-pick[aria-pressed='true'] {
+	background: var(--ground);
+	border-color: var(--ground);
+	color: var(--on);
+}
+.fl figure.xf .run-out {
+	min-height: 48px;
+	margin-top: 14px;
+}
+.fl .run-slider {
+	display: none;
+	width: 100%;
+	height: 44px;
+	margin-top: 8px;
+	accent-color: var(--metal);
+	cursor: pointer;
+}
+.js .fl .run-slider {
+	display: block;
+}
+.fl .run video {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 4px;
+	background: var(--ground);
+}
+/* Shown even with reduced motion, unlike Replay. */
+.fl .is-kept {
+	display: inline-flex;
+}
+@media (max-width: 600px) {
+	.fl .run-pair {
+		gap: 8px;
+	}
+	.fl figure.xf .run-out {
+		min-height: 72px;
+	}
+	.fl .run-pick {
+		padding: 0 12px;
+	}
+}
+
 /* Related projects section */
 .fl .case-related {
 	margin-top: 56px;
