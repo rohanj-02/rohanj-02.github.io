@@ -127,6 +127,29 @@ export const ledger: LedgerEntry[] = [
 		links: [{ label: 'Read the write-up', href: '/projects/railtec' }],
 	},
 	{
+		key: 'groundwork',
+		title: 'Groundwork',
+		when: '2026',
+		where: 'Personal project',
+		tracks: ['robotics', 'ai-engineering'],
+		what: 'Local pipeline that tracks pose in side-view treadmill phone video to check for overstriding against 327 healthy runners, adjusted for speed.',
+		kind: 'status',
+		rest: "On a running coach's demo of both styles, it returns “not detected” where the coach shows no overstriding and “likely” on the clip the coach calls overstriding. Research prototype; not clinically tested.",
+		links: [
+			{
+				label: 'Try the demo',
+				href: 'https://pages.rohan-jain.com/groundwork/',
+				external: true,
+			},
+			{ label: 'Read the write-up', href: '/projects/groundwork' },
+			{
+				label: 'Code',
+				href: 'https://github.com/rohanj-02/groundwork',
+				external: true,
+			},
+		],
+	},
+	{
 		key: 'expense-extractor',
 		title: 'Expense extractor',
 		when: '2026',

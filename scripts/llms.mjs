@@ -10,6 +10,7 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 const RECENT_ORDER = [
 	'binocular',
 	'word-before-the-verdict',
+	'groundwork',
 	'expense-extractor',
 	'railtec',
 	'ifind',
