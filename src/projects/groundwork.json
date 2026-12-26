@@ -18,7 +18,7 @@
 	"result": [
 		"In the force-plate data, touchdown happens about 30 ms after the foot's furthest forward point on average; the app uses that delay.",
 		"On the coach's clips, it returns \"not detected\" where the coach shows no overstriding and \"likely\" on the clip the coach labels as overstriding.",
-		"Research prototype, not clinically tested. Mild cases are harder than clear ones, and a tilted camera can change a close result."
+		"Mild cases are harder than clear ones, and a tilted camera can change a close result."
 	],
 	"next": [
 		"A rear camera view, starting with feet crossing over.",

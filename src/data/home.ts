@@ -134,7 +134,7 @@ export const ledger: LedgerEntry[] = [
 		tracks: ['robotics', 'ai-engineering'],
 		what: 'Local pipeline that tracks pose in side-view treadmill phone video to check for overstriding against 327 healthy runners, adjusted for speed.',
 		kind: 'status',
-		rest: "On a running coach's demo of both styles, it returns “not detected” where the coach shows no overstriding and “likely” on the clip the coach calls overstriding. Research prototype; not clinically tested.",
+		rest: "On a running coach's demo of both styles, it returns “not detected” where the coach shows no overstriding and “likely” on the clip the coach calls overstriding.",
 		links: [
 			{
 				label: 'Try the demo',
