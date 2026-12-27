@@ -8,13 +8,13 @@ export const profile = {
 	name: 'Rohan Jain',
 	// The one opening line used on the site, GitHub and LinkedIn.
 	tagline:
-		'I build AI systems and test whether they still work on real data, not just on the benchmark.',
+		'I build AI systems and test whether what works on a benchmark still works on real data.',
 	subline:
 		'Software engineer (3 years at Goldman Sachs), now an MCS student at UIUC working on LLM evaluation, NLP and robot learning.',
 	description:
-		'Rohan Jain is a software engineer moving into AI systems: MCS student at UIUC, formerly a Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He works on LLM evaluation, NLP and robot learning.',
+		'Rohan Jain is an MCS student at UIUC, a former Software Engineer II at Goldman Sachs, and co-author of an LREC-COLING 2024 paper. He is a software engineer moving into AI systems and works on LLM evaluation, NLP and robot learning.',
 	disambiguatingDescription:
-		'Rohan Jain is a Master of Computer Science (MCS) student at the University of Illinois Urbana-Champaign (UIUC) and track-geometry data science researcher at RailTEC (University of Illinois), formerly a Software Engineer II at Goldman Sachs in Bengaluru and a B.Tech Computer Science graduate of IIIT Delhi (LCS2 lab) who co-authored the LREC-COLING 2024 paper EROS: Entity-Driven Controlled Policy Document Summarization.',
+		'Rohan Jain is a Master of Computer Science (MCS) student at the University of Illinois Urbana-Champaign (UIUC) and a Graduate Research Assistant in machine learning at RailTEC (University of Illinois), working on track geometry. He is a former Software Engineer II at Goldman Sachs in Bengaluru and a B.Tech Computer Science graduate of IIIT Delhi (LCS2 lab) who co-authored the LREC-COLING 2024 paper EROS: Entity-Driven Controlled Policy Document Summarization.',
 	alternateNames: ['rohanj-02', 'rohanj02', 'rohanj_02'] as const,
 	location: 'Urbana, IL',
 	email: 'rohan.jain02@gmail.com',
@@ -95,12 +95,12 @@ export const experience: Role[] = [
 	},
 	{
 		org: 'RailTEC, UIUC',
-		title: 'Data science, track geometry',
+		title: 'Graduate Research Assistant, Machine Learning',
 		place: 'Urbana, IL',
 		dates: 'Fall 2026 – present',
 		points: [
 			'Forecasting how railway track alignment degrades between maintenance cycles from repeated inspection-car runs.',
-			'Methods: aligning inspection runs to each other, measuring sensor noise, and gradient-boosted forecasting models across 1 to 12 month horizons.',
+			'Aligning inspection runs to each other, measuring sensor noise, and forecasting across 1 to 12 month horizons with gradient-boosted models.',
 		],
 	},
 	{
@@ -135,7 +135,7 @@ export const experience: Role[] = [
 		place: 'New Delhi, India',
 		dates: 'Jul 2019 – Jun 2023',
 		points: [
-			'NLP research in the LCS2 lab (Jan 2022 – Aug 2023), which led to the EROS paper.',
+			'NLP research in the LCS2 lab (Nov 2021 – May 2023), which led to the EROS paper.',
 			'Awarded the Chanakya Fellowship for NLP research; won HackPSU 2021.',
 		],
 	},
@@ -167,7 +167,7 @@ export const publications: Publication[] = [
 export const research = {
 	lab: 'LCS2 (Laboratory for Computational Social Systems), IIIT Delhi',
 	labUrl: 'https://lcs2.in/',
-	dates: 'Jan 2022 – Aug 2023',
+	dates: 'Nov 2021 – May 2023',
 	summary:
 		'Undergraduate research in NLP with Dr. Md. Shad Akhtar, which led to the LREC-COLING 2024 paper above.',
 };

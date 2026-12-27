@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ledger, workSection, LedgerEntry } from '@/data/home';
-import { socials } from '@/data/site';
 import { TRACK_LABELS } from '@/types/project';
 import Diagram from './Diagram';
 import { MergeFigure } from '@/components/ExpenseFigures';
@@ -17,8 +16,6 @@ import {
 	TOTAL,
 } from './tracks';
 import { EASE_IN, EASE_OUT, prefersReducedMotion } from '@/lib/motion';
-
-const github = socials.find(s => s.kind === 'github');
 
 function Row({ e, hidden }: { e: LedgerEntry; hidden: boolean }) {
 	const trackText = e.tracks.map(t => TRACK_LABELS[t]).join(' · ');
@@ -40,9 +37,7 @@ function Row({ e, hidden }: { e: LedgerEntry; hidden: boolean }) {
 				{e.role && <p className="role">My part: {e.role}</p>}
 			</div>
 			<div className="c-show">
-				<p className="lab">
-					{e.kind === 'result' ? 'What it showed' : 'Where it stands'}
-				</p>
+				<p className="lab">{e.kind === 'result' ? 'Result' : 'Status'}</p>
 				{e.showed && <p className="showed">{e.showed}</p>}
 				{e.rest && <p className="rest">{e.rest}</p>}
 				{e.diagram && (
@@ -255,7 +250,7 @@ export default function WorkLedger({
 				<div className="cols" aria-hidden="true">
 					<span>When, where</span>
 					<span>What I did</span>
-					<span>What it showed</span>
+					<span>Result</span>
 				</div>
 				<ol className="ledger" ref={listRef}>
 					{ledger.map(e => (
@@ -266,12 +261,10 @@ export default function WorkLedger({
 					<Link href="/projects" className="more-archive">
 						View all projects <ArrowIcon />
 					</Link>
-					{github && (
-						<span>
-							<span aria-hidden="true">· </span>
-							{workSection.more} <a href={github.href}>GitHub</a>.
-						</span>
-					)}
+					<span>
+						<span aria-hidden="true">· </span>
+						<Link href={workSection.more.href}>{workSection.more.label}</Link>
+					</span>
 				</p>
 			</div>
 		</section>

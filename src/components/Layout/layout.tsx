@@ -3,6 +3,7 @@ import Head from 'next/head';
 import { Besley, Libre_Franklin } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { hero, shareImage } from '@/data/home';
 import { profile, SITE_URL, socials } from '@/data/site';
 import SiteBar from './SiteBar';
 import Footer from './Footer';
@@ -36,7 +37,8 @@ function getTwitterCreator(): string | undefined {
 
 const TWITTER_CREATOR = getTwitterCreator();
 const OG_IMAGE = `${SITE_URL}/images/og-image.png`;
-const OG_IMAGE_ALT = `${profile.name} — ${profile.tagline}`;
+// Describes the image: keep it in step with scripts/og-image/og-image.html.
+const OG_IMAGE_ALT = `Photo of ${profile.name} next to the text: ${hero.greeting} ${profile.name}! ${shareImage.byline.join(', ')}.`;
 
 export default function Layout({ children }: { children: React.ReactNode }) {
 	return (

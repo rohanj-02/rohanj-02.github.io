@@ -22,10 +22,10 @@ export const shareImage = {
 };
 
 export const workSection = {
-	title: 'Work, and what it showed',
+	title: 'Work',
 	intro:
-		'Newest first: what I tested or built, and what it showed. Pick a tab for your track.',
-	more: 'Older projects are on',
+		'Listed newest first, with what I built or tested and the result. Pick a tab for your track.',
+	more: { label: 'Older projects here', href: '/projects#earlier-work-h' },
 };
 
 export const experienceSection = {
@@ -39,7 +39,7 @@ export const contactSection = {
 	title: 'Hiring for Summer 2027?',
 	// One personal line, kept short on purpose.
 	offClock:
-		"Off the clock, I'm training for a marathon by mid-2027 and photographing landscapes wherever I travel.",
+		"Outside work, I'm training for a marathon by mid-2027 and photographing landscapes wherever I travel.",
 };
 
 export type DiagramKind =
