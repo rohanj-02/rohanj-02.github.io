@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ledger, workSection, LedgerEntry } from '@/data/home';
-import { socials } from '@/data/site';
 import { TRACK_LABELS } from '@/types/project';
 import Diagram from './Diagram';
 import { MergeFigure } from '@/components/ExpenseFigures';
@@ -17,8 +16,6 @@ import {
 	TOTAL,
 } from './tracks';
 import { EASE_IN, EASE_OUT, prefersReducedMotion } from '@/lib/motion';
-
-const github = socials.find(s => s.kind === 'github');
 
 function Row({ e, hidden }: { e: LedgerEntry; hidden: boolean }) {
 	const trackText = e.tracks.map(t => TRACK_LABELS[t]).join(' · ');
@@ -264,12 +261,10 @@ export default function WorkLedger({
 					<Link href="/projects" className="more-archive">
 						View all projects <ArrowIcon />
 					</Link>
-					{github && (
-						<span>
-							<span aria-hidden="true">· </span>
-							{workSection.more} <a href={github.href}>GitHub</a>.
-						</span>
-					)}
+					<span>
+						<span aria-hidden="true">· </span>
+						<Link href={workSection.more.href}>{workSection.more.label}</Link>
+					</span>
 				</p>
 			</div>
 		</section>

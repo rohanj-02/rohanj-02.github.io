@@ -25,7 +25,7 @@ export const workSection = {
 	title: 'Work',
 	intro:
 		'Listed newest first, with what I built or tested and the result. Pick a tab for your track.',
-	more: 'Older projects are on',
+	more: { label: 'Older projects here', href: '/projects#earlier-work-h' },
 };
 
 export const experienceSection = {
